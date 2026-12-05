@@ -16,6 +16,8 @@ var _t := 0.0
 
 func _ready() -> void:
 	layer = 7
+	Som.abafar(true)
+	tree_exiting.connect(func(): Som.abafar(false))
 	var fundo := ColorRect.new()
 	fundo.color = Color(0.02, 0.03, 0.05, 0.0)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)

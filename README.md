@@ -31,6 +31,7 @@ godot --path .
 | `godot --headless --path . -s tools/gerar_fases.gd` | Gera os cubículos das fases e mede a dificuldade com o robô |
 | `godot --path . res://tools/captura.tscn -- 7 f7` | Joga a fase 7 sozinho e salva capturas em `tools/capturas/` |
 | `godot --headless --path . -s tools/icone.gd` | Gera os ícones |
+| `godot --headless --path . res://tools/ouvir.tscn` | Salva a música e os efeitos em WAV em `tools/capturas/` |
 | `tools/apk.sh` (ou `tools/apk.sh instalar`) | Gera o APK aqui no computador e, com o celular no USB, instala nele |
 
 O GitHub Actions gera o APK e o build de Linux só quando acionado à mão (aba Actions > build > Run workflow), para poupar os minutos gratuitos.

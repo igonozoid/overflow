@@ -222,8 +222,8 @@ func _chegou(t: Dictionary) -> void:
 		var centro := origem + Vector2(i % r.largura + 0.5, i / r.largura + 0.5) * cel
 		Fx.farelo(_particulas, centro, t["depto"], cel)
 		if _som_coleta <= 0.0:
-			Som.tocar("coleta", -4.0, randf_range(0.85, 1.25))
-			_som_coleta = 0.045
+			Som.coleta()
+			_som_coleta = 0.06
 		t["carga"] = t["depto"]
 		t["volta"] = true
 		var pts: PackedVector2Array = t["pts"]

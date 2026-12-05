@@ -10,6 +10,7 @@ func _ready() -> void:
 	layer = 8
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
+	Som.abafar(true)
 	var fundo := ColorRect.new()
 	fundo.color = Color(0.02, 0.03, 0.05, 0.82)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -47,5 +48,6 @@ func _ready() -> void:
 
 
 func _fecha() -> void:
+	Som.abafar(false)
 	get_tree().paused = false
 	queue_free()
