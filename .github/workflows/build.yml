@@ -106,9 +106,13 @@ jobs:
           test -s "$B/android/OverFlow.apk"
           cp "$B/android/OverFlow.apk" "$B/dist/OverFlow-android.apk"
 
+      # A cota de artefatos da conta é compartilhada com os outros jogos;
+      # se estourar, o APK continua saindo pelo Release das tags v*.
       - name: Guardar os builds
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
+          retention-days: 5
           name: OverFlow-builds
           path: build/dist/*
 
@@ -117,3 +121,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: build/dist/*
+          prerelease: true
