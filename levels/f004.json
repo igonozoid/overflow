@@ -1,0 +1,28 @@
+{
+ "id": "f004",
+ "titulo": "Relógio de Ponto",
+ "andar": 40,
+ "legenda": "Prova 004 — O relógio de ponto marca a mesma hora há 11 anos.",
+ "dica": "Segure o dedo na tela para acelerar o expediente.",
+ "cores": {"k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "...kkkkk...",
+  "..kwwwwwk..",
+  ".kwwwrwwwk.",
+  "kwwwwrwwwwk",
+  "kwwwwrwwwwk",
+  "kwwwwrrrwwk",
+  "kwwwwwwwwwk",
+  "kwwwwwwwwwk",
+  ".kwwwwwwwk.",
+  "..kwwwwwk..",
+  "...kkkkk..."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.85,"caixa_max":8,"caixa_min":4,"colunas":2,"semente":41},
+ "colunas": [
+  [{"cor":"k","qtd":5},{"cor":"k","qtd":5},{"cor":"k","qtd":6},{"cor":"w","qtd":5},{"cor":"k","qtd":5},{"cor":"w","qtd":8},{"cor":"w","qtd":7},{"cor":"w","qtd":5}],
+  [{"cor":"w","qtd":5},{"cor":"w","qtd":8},{"cor":"r","qtd":6},{"cor":"w","qtd":5},{"cor":"k","qtd":7},{"cor":"w","qtd":6},{"cor":"w","qtd":7},{"cor":"w","qtd":7}]
+ ],
+ "robo": {"aleatorio":0.94,"atento":1.0,"semente":52}
+}

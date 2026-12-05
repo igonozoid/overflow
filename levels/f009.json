@@ -1,0 +1,28 @@
+{
+ "id": "f009",
+ "titulo": "Organograma",
+ "andar": 40,
+ "legenda": "Prova 009 — Organograma de 2009. Três caixas foram apagadas com corretivo.",
+ "cores": {"b":"juridico","g":"financeiro","k":"seguranca","r":"diretoria","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  "......bbbb......",
+  "......bbbb......",
+  ".......kk.......",
+  "..kkkkkkkkkkkk..",
+  "..k....k.....k..",
+  ".rrr..yyy...ggg.",
+  ".rrr..yyy...ggg.",
+  "..k....k.....k..",
+  "..k....k.....k..",
+  ".www..www...www.",
+  ".www..www...www."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.6,"caixa_max":8,"caixa_min":3,"colunas":3,"semente":91},
+ "colunas": [
+  [{"cor":"b","qtd":5},{"cor":"k","qtd":8},{"cor":"r","qtd":1},{"cor":"w","qtd":8},{"cor":"y","qtd":1},{"cor":"k","qtd":4}],
+  [{"cor":"b","qtd":3},{"cor":"g","qtd":3},{"cor":"g","qtd":3},{"cor":"w","qtd":2},{"cor":"k","qtd":4}],
+  [{"cor":"r","qtd":5},{"cor":"w","qtd":8},{"cor":"y","qtd":5},{"cor":"k","qtd":7}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":91}
+}

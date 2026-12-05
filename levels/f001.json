@@ -1,0 +1,24 @@
+{
+ "id": "f001",
+ "titulo": "Caneca do Mês",
+ "andar": 40,
+ "legenda": "Prova 001 — A caneca do Funcionário do Mês. Ele não volta desde março.",
+ "dica": "Toque num cubículo para despachar a equipe. Cada um só leva blocos da sua cor.",
+ "cores": {"b":"juridico","w":"limpeza"},
+ "pixels": [
+  "........",
+  ".bbbbb..",
+  ".bwwwbbb",
+  ".bwwwb.b",
+  ".bbbbbbb",
+  ".bbbbb..",
+  ".bbbbb..",
+  "..bbb..."
+ ],
+ "vagas": 5,
+ "gerar": {"alvo":1.0,"caixa_max":7,"caixa_min":4,"colunas":1,"semente":11},
+ "colunas": [
+  [{"cor":"b","qtd":4},{"cor":"w","qtd":6},{"cor":"b","qtd":5},{"cor":"b","qtd":5},{"cor":"b","qtd":6},{"cor":"b","qtd":5},{"cor":"b","qtd":7}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":11}
+}

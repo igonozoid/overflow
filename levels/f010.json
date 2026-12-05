@@ -1,0 +1,33 @@
+{
+ "id": "f010",
+ "titulo": "Elevador de Serviço",
+ "andar": 40,
+ "legenda": "Prova 010 — O elevador de serviço só tem um botão: descer.",
+ "cores": {"a":"arquivo","k":"seguranca","r":"diretoria","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  "kkkkkkkkkkkkkk",
+  "kyyyyyyyyyyyyk",
+  "kyyyyyrryyyyyk",
+  "kyyyrrrrrryyyk",
+  "kyyyyrrrryyyyk",
+  "kyyyyyrryyyyyk",
+  "kkkkkkkkkkkkkk",
+  "kaaaaakkaaaaak",
+  "kaaawakkawaaak",
+  "kaaawakkawaaak",
+  "kaaaaakkaaaaak",
+  "kaaaaakkaaaaak",
+  "kaaawakkawaaak",
+  "kaaaaakkaaaaak",
+  "kaaaaakkaaaaak",
+  "kkkkkkkkkkkkkk"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.55,"caixa_max":16,"caixa_min":8,"colunas":3,"semente":101},
+ "colunas": [
+  [{"cor":"w","qtd":1},{"cor":"a","qtd":12},{"cor":"k","qtd":13},{"cor":"k","qtd":10},{"cor":"a","qtd":16},{"cor":"k","qtd":15},{"cor":"a","qtd":2}],
+  [{"cor":"k","qtd":8},{"cor":"a","qtd":14},{"cor":"w","qtd":3},{"cor":"k","qtd":10},{"cor":"a","qtd":14},{"cor":"y","qtd":8},{"cor":"y","qtd":1},{"cor":"k","qtd":7}],
+  [{"cor":"a","qtd":16},{"cor":"y","qtd":13},{"cor":"k","qtd":10},{"cor":"r","qtd":14},{"cor":"y","qtd":9},{"cor":"y","qtd":15},{"cor":"k","qtd":11},{"cor":"w","qtd":2}]
+ ],
+ "robo": {"aleatorio":0.54,"atento":1.0,"semente":103}
+}

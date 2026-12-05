@@ -1,0 +1,29 @@
+{
+ "id": "f006",
+ "titulo": "Disquete de Backup",
+ "andar": 40,
+ "legenda": "Prova 006 — Backup de 1994. Etiqueta: \"NÃO RESTAURAR\".",
+ "cores": {"a":"arquivo","b":"juridico","k":"seguranca","w":"limpeza"},
+ "pixels": [
+  "bbbbbbbbbbb.",
+  "bbbkkkkkbbbb",
+  "bbbkkkwkbbbb",
+  "bbbkkkwkbbbb",
+  "bbbkkkkkbbbb",
+  "bbbbbbbbbbbb",
+  "baaaaaaaaaab",
+  "bawwwwwwwwab",
+  "baaaaaaaaaab",
+  "bawwwwwwwwab",
+  "baaaaaaaaaab",
+  "bbbbbbbbbbbb"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.75,"caixa_max":9,"caixa_min":4,"colunas":3,"semente":61},
+ "colunas": [
+  [{"cor":"a","qtd":6},{"cor":"b","qtd":7},{"cor":"a","qtd":4},{"cor":"a","qtd":7},{"cor":"k","qtd":2},{"cor":"a","qtd":8},{"cor":"b","qtd":4},{"cor":"b","qtd":7}],
+  [{"cor":"b","qtd":5},{"cor":"k","qtd":8},{"cor":"w","qtd":6},{"cor":"a","qtd":5},{"cor":"b","qtd":5},{"cor":"w","qtd":3},{"cor":"b","qtd":6},{"cor":"b","qtd":7}],
+  [{"cor":"b","qtd":4},{"cor":"a","qtd":4},{"cor":"w","qtd":9},{"cor":"k","qtd":8},{"cor":"b","qtd":5},{"cor":"b","qtd":9},{"cor":"b","qtd":8},{"cor":"b","qtd":6}]
+ ],
+ "robo": {"aleatorio":0.74,"atento":1.0,"semente":67}
+}

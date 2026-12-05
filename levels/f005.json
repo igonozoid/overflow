@@ -1,0 +1,27 @@
+{
+ "id": "f005",
+ "titulo": "Câmera do Corredor",
+ "andar": 40,
+ "legenda": "Prova 005 — A câmera do corredor B. A luz vermelha nunca apaga.",
+ "cores": {"a":"arquivo","b":"juridico","k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "............",
+  ".kkkkkkkkk..",
+  ".kwwwwwwwkk.",
+  ".kwbbbwwwkkr",
+  ".kwbbbwwwkk.",
+  ".kwwwwwwwkk.",
+  ".kkkkkkkkk..",
+  ".....aa.....",
+  ".....aa.....",
+  "...aaaaaa..."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.8,"caixa_max":7,"caixa_min":3,"colunas":3,"semente":51},
+ "colunas": [
+  [{"cor":"k","qtd":3},{"cor":"k","qtd":5},{"cor":"k","qtd":5},{"cor":"w","qtd":5},{"cor":"k","qtd":7}],
+  [{"cor":"a","qtd":6},{"cor":"r","qtd":1},{"cor":"w","qtd":7},{"cor":"k","qtd":6},{"cor":"k","qtd":4}],
+  [{"cor":"w","qtd":4},{"cor":"b","qtd":4},{"cor":"a","qtd":4},{"cor":"b","qtd":2},{"cor":"w","qtd":6}]
+ ],
+ "robo": {"aleatorio":0.95,"atento":1.0,"semente":57}
+}

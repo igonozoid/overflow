@@ -1,0 +1,26 @@
+{
+ "id": "f003",
+ "titulo": "Vaso da Recepção",
+ "andar": 40,
+ "legenda": "Prova 003 — O vaso da recepção. Ninguém rega, e ele cresce.",
+ "cores": {"g":"financeiro","m":"almoxarifado","o":"marketing"},
+ "pixels": [
+  "....g.....",
+  "..g.gg.g..",
+  ".ggggggg..",
+  "..ggggggg.",
+  "...gggg...",
+  "....gg....",
+  "..oooooo..",
+  "..ommmmo..",
+  "...oooo...",
+  "...oooo..."
+ ],
+ "vagas": 5,
+ "gerar": {"alvo":0.9,"caixa_max":7,"caixa_min":3,"colunas":2,"semente":31},
+ "colunas": [
+  [{"cor":"g","qtd":4},{"cor":"m","qtd":4},{"cor":"o","qtd":5},{"cor":"o","qtd":5},{"cor":"o","qtd":1}],
+  [{"cor":"o","qtd":5},{"cor":"g","qtd":5},{"cor":"g","qtd":7},{"cor":"g","qtd":9}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":31}
+}

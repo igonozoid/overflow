@@ -1,0 +1,30 @@
+# Godot
+.godot/
+*.import.tmp
+
+# Builds
+build/
+builds/
+exports/
+
+# Referência de análise: nunca entra no repositório nem no jogo
+origem/
+
+# Assinatura e segredos
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# Ferramentas locais
+android/
+local.properties
+.idea/
+.vscode/
+*.log
+*.tmp
+.DS_Store
+tools/capturas/

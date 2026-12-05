@@ -1,0 +1,89 @@
+extends SceneTree
+## Testes das regras. Uso: godot --headless --path . -s tests/rodar.gd
+
+var falhas := 0
+
+
+func _init() -> void:
+	_teste_alcance()
+	_teste_bolsao_fechado()
+	_teste_vitoria()
+	_teste_overflow()
+	_teste_fases()
+	print("FALHAS: %d" % falhas if falhas else "Todos os testes passaram.")
+	quit(1 if falhas else 0)
+
+
+func _confere(ok: bool, msg: String) -> void:
+	if not ok:
+		falhas += 1
+		printerr("FALHOU: " + msg)
+
+
+func _grade(linhas: Array, letras: String) -> Array:
+	var g := PackedInt32Array()
+	for l in linhas:
+		for ch in l:
+			g.append(letras.find(ch))
+	return [linhas[0].length(), linhas.size(), g]
+
+
+func _teste_alcance() -> void:
+	var d := _grade(["aaa", "aba", "aaa"], "ab")
+	var r := Regras.new(d[0], d[1], d[2], ["rh", "ti"], [], 5)
+	_confere(r.alcancavel(0), "canto alcançável")
+	_confere(not r.alcancavel(4), "centro coberto não é alcançável")
+	r.coletar(1)
+	_confere(r.alcancavel(4), "centro fica alcançável depois de abrir em cima")
+
+
+func _teste_bolsao_fechado() -> void:
+	# O vazio do meio está fechado: o bloco b só abre quando o anel abre.
+	var d := _grade(["aaaaa", "a...a", "a.b.a", "a...a", "aaaaa"], "ab")
+	var r := Regras.new(d[0], d[1], d[2], ["rh", "ti"], [], 5)
+	_confere(not r.alcancavel(12), "bloco dentro de bolsão fechado não é alcançável")
+	r.coletar(r.idx(2, 0))
+	_confere(r.alcancavel(12), "bolsão aberto expõe o bloco")
+
+
+func _teste_vitoria() -> void:
+	var d := _grade(["ab", "ab"], "ab")
+	var cols := [[{"cor": 0, "qtd": 2}], [{"cor": 1, "qtd": 2}]]
+	var r := Regras.new(d[0], d[1], d[2], ["rh", "ti"], cols, 2)
+	r.despachar(0)
+	r.despachar(1)
+	r.resolver_instantaneo()
+	_confere(r.venceu(), "despachar tudo vence")
+	_confere(r.vaga_livre() == 0, "vagas liberadas no fim")
+
+
+func _teste_overflow() -> void:
+	# b está coberto por a; com 1 vaga, despachar b primeiro trava.
+	var d := _grade(["aaa", "aba", "aaa"], "ab")
+	var cols := [[{"cor": 1, "qtd": 1}], [{"cor": 0, "qtd": 8}]]
+	var r := Regras.new(d[0], d[1], d[2], ["rh", "ti"], cols, 1)
+	r.despachar(0)
+	r.resolver_instantaneo()
+	_confere(r.sem_saida(), "esteira cheia sem trabalho é overflow")
+	var r2 := Regras.new(d[0], d[1], d[2], ["rh", "ti"], cols, 1)
+	r2.despachar(1)
+	r2.resolver_instantaneo()
+	_confere(not r2.sem_saida(), "ordem certa não trava")
+	r2.despachar(0)
+	r2.resolver_instantaneo()
+	_confere(r2.venceu(), "ordem certa vence")
+
+
+func _teste_fases() -> void:
+	var lista := Fase.lista()
+	_confere(lista.size() >= 10, "há pelo menos 10 fases")
+	for arq in lista:
+		var f := Fase.carregar(arq)
+		_confere(f != null, arq + " carrega")
+		if f == null:
+			continue
+		var e := f.consistente()
+		_confere(e == "", e)
+		var r := f.regras()
+		# A ordem gerada sempre tem saída: o robô atento precisa vencer alguma vez.
+		_confere(Robo.taxa(r, 60, 3, "atento") > 0.0, arq + " tem solução")

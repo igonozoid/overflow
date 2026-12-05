@@ -1,0 +1,46 @@
+# OVERFLOW
+
+**Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir.**
+
+Você é o supervisor de turno da Vellum Corp. Despache as equipes dos cubículos para
+desmontar cada arquivo em pixels, bloco a bloco, antes que a esteira de pendências
+transborde. Cada arquivo concluído vira uma prova do que a empresa esconde.
+
+![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
+![Android](https://img.shields.io/badge/Android%20·%20Linux-grey)
+
+## Como jogar
+
+1. Toque no cubículo da frente de uma coluna. Ele vai para uma vaga da esteira.
+2. Os funcionários saem e levam os blocos alcançáveis da cor do departamento.
+3. Um bloco é alcançável quando encosta na borda ou num vazio aberto para fora.
+4. Cubículo sem trabalho fica parado na vaga. Esteira cheia e ninguém trabalhando: **OVERFLOW**.
+5. Segure o dedo na tela para acelerar.
+
+## Rodar
+
+```bash
+godot --path .
+```
+
+## Ferramentas
+
+| Comando | O que faz |
+| --- | --- |
+| `godot --headless --path . -s tests/rodar.gd` | Testes das regras e de todas as fases |
+| `godot --headless --path . -s tools/gerar_fases.gd` | Gera os cubículos das fases e mede a dificuldade com o robô |
+| `godot --path . res://tools/captura.tscn -- 7 f7` | Joga a fase 7 sozinho e salva capturas em `tools/capturas/` |
+| `godot --headless --path . -s tools/icone.gd` | Gera os ícones |
+
+O GitHub Actions gera o APK de teste e o build de Linux a cada push (aba Actions, artefato `OverFlow-builds`).
+
+## Estrutura
+
+- `core/` regras puras (sem desenho), fases, gerador, robô, configurações
+- `game/` a cena da fase
+- `gfx/` desenho por código, partículas, fundo e pós-processamento
+- `ui/` menu, pausa e telas de fim
+- `audio/` sons sintetizados por código
+- `levels/` fases em JSON (esquema em `core/fase.gd`)
+
+Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) · [SCOPE](SCOPE.md) · [DECISIONS](DECISIONS.md) · [TASKS](TASKS.md) · [QUALITY_GATES](QUALITY_GATES.md) · [CHANGELOG](CHANGELOG.md)
