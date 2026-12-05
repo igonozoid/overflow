@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://7pmvnigma7wm"
+
+[deps]
+
+files=["res://docs/traducao/modelo.portugues.translation", "res://docs/traducao/modelo.english.translation"]
+
+source_file="res://docs/traducao/modelo.csv"
+dest_files=["res://docs/traducao/modelo.portugues.translation", "res://docs/traducao/modelo.english.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

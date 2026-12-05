@@ -38,7 +38,7 @@ func _ready() -> void:
 		c.fechou.connect(func(_l): mudou.emit())
 		add_child(c))
 	caixa.add_child(conf)
-	var m := Tema.botao("MENU")
+	var m := Tema.botao(tr("MENU"))
 	m.pressed.connect(func(): _fecha(); menu.emit())
 	caixa.add_child(m)
 

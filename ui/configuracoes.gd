@@ -6,6 +6,7 @@ signal fechou(mudou_idioma: bool)
 signal mudou
 
 const Sobre := preload("res://ui/sobre.gd")
+const Idiomas := preload("res://ui/idiomas.gd")
 
 var _mudou_idioma := false
 var _caixa: VBoxContainer
@@ -30,15 +31,20 @@ func _monta() -> void:
 	for filho in _caixa.get_children():
 		filho.queue_free()
 	_caixa.add_child(Tema.rotulo(tr("CONFIGURAÇÕES"), 32, Color("8fd9c2"), Config.fonte_titulo))
-	var lingua := Tema.botao("%s: %s" % [tr("IDIOMA"), Textos.NOMES[Textos.atual()]], 360, 18)
+	var atual := tr("AUTOMÁTICO (IDIOMA DO CELULAR)") if Config.idioma == "auto" else Textos.nome(Config.idioma)
+	var lingua := Tema.botao("%s: %s" % [tr("IDIOMA"), atual], 360, 16)
 	lingua.custom_minimum_size.y = 52
 	lingua.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	lingua.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	lingua.pressed.connect(func():
-		Config.idioma = Textos.proximo()
-		Textos.aplicar(Config.idioma)
-		Config.salva()
-		_mudou_idioma = true
-		_monta.call_deferred())
+		var lista := Idiomas.new()
+		lista.escolheu.connect(func(codigo):
+			Config.idioma = codigo
+			Textos.aplicar(codigo)
+			Config.salva()
+			_mudou_idioma = true
+			_monta.call_deferred())
+		add_child(lista))
 	_caixa.add_child(lingua)
 	for op in [["som", "SOM"], ["vibrar", "VIBRAÇÃO"], ["simbolos", "SÍMBOLOS DAS CORES"], ["efeitos_tela", "EFEITOS DE TELA"]]:
 		var b := Tema.botao("", 360, 18)

@@ -493,8 +493,8 @@ def main():
             d["dica"] = "Fichas sigilosas: na fila, alguns cubículos escondem a cor até chegarem à frente."
             en["dica"] = "Classified files: some cubicles in line hide their color until they reach the front."
         if n == 26:
-            d["dica"] = "39º andar. Agora são quatro colunas e mais departamentos."
-            en["dica"] = "39th floor. Four columns now, and more departments."
+            d["dica"] = "39º andar. Daqui para baixo, mais departamentos e mais fichas sigilosas."
+            en["dica"] = "39th floor. From here down, more departments and more classified files."
         d["en"] = en
         d["cores"] = cores
         d["pixels"] = img.linhas()

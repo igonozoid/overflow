@@ -85,7 +85,7 @@ func _ready() -> void:
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(func(): repetir.emit())
 		caixa.add_child(b)
-	var m := Tema.botao("MENU", 300, 18)
+	var m := Tema.botao(tr("MENU"), 300, 18)
 	m.custom_minimum_size.y = 48
 	m.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	m.pressed.connect(func(): menu.emit())

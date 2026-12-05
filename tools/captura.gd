@@ -9,8 +9,8 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var fase := int(args[0]) if args.size() > 0 else 1
 	var pref := args[1] if args.size() > 1 else "cap"
-	if args.has("en"):
-		Textos.aplicar("en")
+	if args.size() > 3:
+		Textos.aplicar(args[3])
 	main = load("res://main.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(main)
 	await _espera(40)

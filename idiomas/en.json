@@ -1,0 +1,319 @@
+{
+ "codigo": "en",
+ "nome": "English",
+ "prova": "Exhibit",
+ "interface": {
+  "%dº ANDAR · FASE %d": "FLOOR %d · LEVEL %d",
+  "BATER O PONTO": "CLOCK IN",
+  "PRÉDIO": "BUILDING",
+  "LOJA": "SHOP",
+  "SAIR": "QUIT",
+  "IDIOMA": "LANGUAGE",
+  "CONFIGURAÇÕES": "SETTINGS",
+  "SOBRE": "ABOUT",
+  "ESPAÇO PUBLICITÁRIO": "ADVERTISEMENT",
+  "VÍDEO DO PATROCINADOR": "SPONSOR VIDEO",
+  "(simulação: o anúncio de verdade entra com o SDK)": "(simulation: the real ad comes with the SDK)",
+  "FECHAR SEM PRÊMIO": "CLOSE WITHOUT REWARD",
+  "ASSISTIR VÍDEO · +%d CLIPES": "WATCH A VIDEO · +%d CLIPS",
+  "CONTRATO VITALÍCIO": "LIFETIME CONTRACT",
+  "Tira o banner de propaganda para sempre. Compra única.": "Removes the ad banner forever. One-time purchase.",
+  "EM BREVE": "COMING SOON",
+  "Nenhum vídeo disponível agora. Tente de novo em instantes.": "No video available right now. Try again in a moment.",
+  "Saldo: %d clipes": "Balance: %d clips",
+  "Clipes se ganham concluindo fases (%d na primeira vez, %d nas repetidas) e assistindo vídeos.": "Earn clips by finishing levels (%d the first time, %d on replays) and by watching videos.",
+  "versão %s": "version %s",
+  "Desenvolvido por": "Developed by",
+  "SUPORTE E CONTATO": "SUPPORT AND CONTACT",
+  "TORRE CENTRAL": "CENTRAL TOWER",
+  "40 andares acima da rua. 13 abaixo. Você desce.": "40 floors above the street. 13 below. You are going down.",
+  "VOLTAR": "BACK",
+  "ALMOXARIFADO": "SUPPLY ROOM",
+  "Clipes se ganham concluindo fases: %d na primeira vez, %d nas repetidas.": "Earn paper clips by finishing levels: %d the first time, %d on replays.",
+  "COMPRAR · %d": "BUY · %d",
+  "No estoque: %d": "In stock: %d",
+  "Temporário": "Temp Worker",
+  "Mais uma vaga na esteira nesta fase. Também salva um OVERFLOW.": "One more slot on the belt for this level. Also saves you from an OVERFLOW.",
+  "Arquivo Morto": "Dead Files",
+  "Devolve às colunas os cubículos parados na esteira.": "Sends idle cubicles on the belt back to the columns.",
+  "Reestruturação": "Restructuring",
+  "Reorganiza as colunas numa ordem que ainda tem saída.": "Reorders the columns into a sequence that can still be won.",
+  "EXPEDIENTE CONCLUÍDO": "SHIFT COMPLETE",
+  "+%d clipes": "+%d clips",
+  "FIM DO TURNO": "END OF SHIFT",
+  "PRÓXIMA FASE": "NEXT LEVEL",
+  "A esteira de pendências transbordou.\nO RH foi notificado.": "The backlog belt overflowed.\nHR has been notified.",
+  "CONTRATAR TEMPORÁRIO (×%d)": "HIRE A TEMP (×%d)",
+  "CONTRATAR TEMPORÁRIO · %d clipes": "HIRE A TEMP · %d clips",
+  "Mais uma vaga na esteira, e o expediente continua.": "One more slot on the belt, and the shift goes on.",
+  "TENTAR DE NOVO": "TRY AGAIN",
+  "ARQUIVADO · %s": "FILED · %s",
+  "SIGILOSO": "CONFIDENTIAL",
+  "INTERVALO": "BREAK",
+  "CONTINUAR": "RESUME",
+  "REINICIAR FASE": "RESTART LEVEL",
+  "SOM": "SOUND",
+  "VIBRAÇÃO": "VIBRATION",
+  "SÍMBOLOS DAS CORES": "COLOR SYMBOLS",
+  "EFEITOS DE TELA": "SCREEN EFFECTS",
+  "LIGADO": "ON",
+  "DESLIGADO": "OFF",
+  "ANDAR %d": "FLOOR %d",
+  "FASE %d": "LEVEL %d",
+  ">> ACELERADO": ">> FAST FORWARD",
+  "VAGA": "SLOT",
+  "VAZIO": "EMPTY",
+  "+1 VAGA": "+1 SLOT",
+  "ARQUIVAR": "ARCHIVE",
+  "REORGANIZAR": "RESHUFFLE",
+  "%s  %d clipes": "%s  %d clips",
+  "%dº ANDAR": "FLOOR %d",
+  "SUBSOLO %d": "BASEMENT %d",
+  "fase %d de %d": "level %d of %d",
+  "RUA": "STREET",
+  "SUBSOLO -13": "BASEMENT -13",
+  "SETOR DE PENDÊNCIAS": "BACKLOG DEPARTMENT",
+  "MENU": "MENU",
+  "AUTOMÁTICO (IDIOMA DO CELULAR)": "AUTOMATIC (PHONE LANGUAGE)",
+  "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "Want the game in your language? See how to translate it on the game's GitHub."
+ },
+ "fases": {
+  "f001": {
+   "titulo": "Mug of the Month",
+   "legenda": "Exhibit 001 — The Employee of the Month's mug. He hasn't been back since March.",
+   "dica": "Tap a cubicle to dispatch its team. Each team only takes blocks of its own color."
+  },
+  "f002": {
+   "titulo": "Temporary Badge",
+   "legenda": "Exhibit 002 — A temporary badge. The photo matches no one on staff.",
+   "dica": "The belt has 5 slots. If it fills up with no work left to do, it's OVERFLOW."
+  },
+  "f003": {
+   "titulo": "Lobby Plant",
+   "legenda": "Exhibit 003 — The lobby plant. Nobody waters it, and it keeps growing."
+  },
+  "f004": {
+   "titulo": "Time Clock",
+   "legenda": "Exhibit 004 — The time clock has shown the same hour for 11 years.",
+   "dica": "Hold your finger on the screen to speed up the shift."
+  },
+  "f005": {
+   "titulo": "Hallway Camera",
+   "legenda": "Exhibit 005 — The camera in hallway B. The red light never goes out."
+  },
+  "f006": {
+   "titulo": "Backup Floppy",
+   "legenda": "Exhibit 006 — A backup from 1994. Label: \"DO NOT RESTORE\"."
+  },
+  "f007": {
+   "titulo": "Smiling Mascot",
+   "legenda": "Exhibit 007 — Vellie, the company mascot. Same smile in every photo."
+  },
+  "f008": {
+   "titulo": "Watching Monitor",
+   "legenda": "Exhibit 008 — The default screensaver. It blinks when you blink."
+  },
+  "f009": {
+   "titulo": "Org Chart",
+   "legenda": "Exhibit 009 — The 2009 org chart. Three boxes were covered in correction fluid."
+  },
+  "f010": {
+   "titulo": "Service Elevator",
+   "legenda": "Exhibit 010 — The service elevator has only one button: down."
+  },
+  "f011": {
+   "titulo": "Stapler",
+   "legenda": "Exhibit 011 — The front desk stapler. Nobody knows what it staples at night."
+  },
+  "f012": {
+   "titulo": "Breakroom Coffee",
+   "legenda": "Exhibit 012 — The breakroom coffee. Always hot, and nobody ever made it."
+  },
+  "f013": {
+   "titulo": "Calendar",
+   "legenda": "Exhibit 013 — A calendar page. Every day of the month is Friday the 13th."
+  },
+  "f014": {
+   "titulo": "Computer Mouse",
+   "legenda": "Exhibit 014 — A corded mouse. The cord isn't plugged into anything."
+  },
+  "f015": {
+   "titulo": "Desk Lamp",
+   "legenda": "Exhibit 015 — A desk lamp. It turns itself on at 3 a.m.",
+   "dica": "Classified files: some cubicles in line hide their color until they reach the front."
+  },
+  "f016": {
+   "titulo": "Trophy of the Year",
+   "legenda": "Exhibit 016 — Employee of the Year trophy. The name plate was ripped off."
+  },
+  "f017": {
+   "titulo": "Desk Phone",
+   "legenda": "Exhibit 017 — Extension 1313 rings every night. On the other end, only breathing."
+  },
+  "f018": {
+   "titulo": "Filing Cabinet",
+   "legenda": "Exhibit 018 — A steel filing cabinet. The bottom drawer is locked from the inside."
+  },
+  "f019": {
+   "titulo": "Paper Shredder",
+   "legenda": "Exhibit 019 — The paper shredder. The strips always spell the same name."
+  },
+  "f020": {
+   "titulo": "Water Cooler",
+   "legenda": "Exhibit 020 — The water cooler gurgles whenever someone lies near it."
+  },
+  "f021": {
+   "titulo": "Fire Extinguisher",
+   "legenda": "Exhibit 021 — A fire extinguisher. The inspection tag is dated 1911."
+  },
+  "f022": {
+   "titulo": "Emergency Exit",
+   "legenda": "Exhibit 022 — The exit sign. The arrow points at the wall."
+  },
+  "f023": {
+   "titulo": "Swivel Chair",
+   "legenda": "Exhibit 023 — A swivel chair. It's still warm. Nobody sat in it."
+  },
+  "f024": {
+   "titulo": "Briefcase",
+   "legenda": "Exhibit 024 — The board's briefcase. It weighs more than it should."
+  },
+  "f025": {
+   "titulo": "Umbrella",
+   "legenda": "Exhibit 025 — Left in the lobby. It drips even on sunny days."
+  },
+  "f026": {
+   "titulo": "Wall Clock",
+   "legenda": "Exhibit 026 — The wall clock has no hands, but it still ticks.",
+   "dica": "39th floor. From here down, more departments and more classified files."
+  },
+  "f027": {
+   "titulo": "Desk Cactus",
+   "legenda": "Exhibit 027 — A desk cactus. The spines grow inward."
+  },
+  "f028": {
+   "titulo": "Coffee Machine",
+   "legenda": "Exhibit 028 — The coffee machine serves a single flavor: \"Loyalty\"."
+  },
+  "f029": {
+   "titulo": "Paper Clips",
+   "legenda": "Exhibit 029 — Paper clips. The official currency of the 39th floor."
+  },
+  "f030": {
+   "titulo": "Scissors",
+   "legenda": "Exhibit 030 — HR's scissors. Used to cut costs. And other things."
+  },
+  "f031": {
+   "titulo": "Sealed Envelope",
+   "legenda": "Exhibit 031 — Interoffice envelope. Recipient: you. Sender: you."
+  },
+  "f032": {
+   "titulo": "Pie Chart",
+   "legenda": "Exhibit 032 — Quarterly report. The biggest slice is labeled \"human losses\"."
+  },
+  "f033": {
+   "titulo": "Falling Chart",
+   "legenda": "Exhibit 033 — Productivity chart. It falls until it leaves the paper."
+  },
+  "f034": {
+   "titulo": "Master Key",
+   "legenda": "Exhibit 034 — The master key. It opens every door except the way out."
+  },
+  "f035": {
+   "titulo": "Padlock",
+   "legenda": "Exhibit 035 — The padlock on room 13. From inside, someone knocks back."
+  },
+  "f036": {
+   "titulo": "Door 13",
+   "legenda": "Exhibit 036 — The door to room 13 isn't on the building's floor plan."
+  },
+  "f037": {
+   "titulo": "Elevator Panel",
+   "legenda": "Exhibit 037 — The elevator panel. Below L, the buttons go down to -13."
+  },
+  "f038": {
+   "titulo": "Burnt-out Bulb",
+   "legenda": "Exhibit 038 — A burnt-out bulb. It still glows when no one is looking."
+  },
+  "f039": {
+   "titulo": "Low Battery",
+   "legenda": "Exhibit 039 — The average employee's energy level at the end of the shift."
+  },
+  "f040": {
+   "titulo": "Hourglass",
+   "legenda": "Exhibit 040 — The conference room hourglass. The sand flows upward."
+  },
+  "f041": {
+   "titulo": "Glasses",
+   "legenda": "Exhibit 041 — Glasses found in the dead files. The lenses show a different room."
+  },
+  "f042": {
+   "titulo": "Necktie",
+   "legenda": "Exhibit 042 — The uniform tie. It gets a little tighter with every promotion."
+  },
+  "f043": {
+   "titulo": "Confidential Folder",
+   "legenda": "Exhibit 043 — A red folder. Inside, your file, with a photo taken tomorrow."
+  },
+  "f044": {
+   "titulo": "The Eye",
+   "legenda": "Exhibit 044 — The eye from the old logo. Replaced in 1974. It keeps watching."
+  },
+  "f045": {
+   "titulo": "Eyeless Mascot",
+   "legenda": "Exhibit 045 — Vellie again. Someone erased the eyes. He's still smiling."
+  },
+  "f046": {
+   "titulo": "Twin Cameras",
+   "legenda": "Exhibit 046 — Two cameras at the end of the hall. One watches the other."
+  },
+  "f047": {
+   "titulo": "New Org Chart",
+   "legenda": "Exhibit 047 — The updated org chart. Your job title sits alone in a box, with no line."
+  },
+  "f048": {
+   "titulo": "Time Card",
+   "legenda": "Exhibit 048 — Your time card. Tomorrow's clock-in is already stamped."
+  },
+  "f049": {
+   "titulo": "Rubber Stamp",
+   "legenda": "Exhibit 049 — The \"APPROVED\" stamp. The ink is a little too red."
+  },
+  "f050": {
+   "titulo": "Open Elevator",
+   "legenda": "Exhibit 050 — The elevator opened on the 39th. Inside, only a red light."
+  }
+ },
+ "fabrica": {
+  "titulos": [
+   "Badge %s",
+   "File %s",
+   "Report %s",
+   "Attachment %s",
+   "Memo %s",
+   "Protocol %s",
+   "Record %s",
+   "Work Order %s",
+   "Inventory %s",
+   "Audit %s"
+  ],
+  "legendas": [
+   "Nobody signed this document. It was approved anyway.",
+   "Found in a drawer that had no bottom.",
+   "The copy came out before anyone pressed the button.",
+   "HR asks that this item not be discussed.",
+   "It was on the desk of someone who was never hired.",
+   "The received stamp is dated tomorrow.",
+   "The floor lights flickered three times when it was filed.",
+   "Listed in the inventory since before the building was founded.",
+   "The elevator stopped on this floor without anyone calling it.",
+   "It's in your handwriting. You don't remember writing it.",
+   "The air conditioning here blows a little warm, like breath.",
+   "Someone scratched out the department's name, hard.",
+   "The floor plan shows one extra room.",
+   "It was found in the basement. It was still warm.",
+   "The printer printed this by itself at 3:13 a.m.",
+   "The employee in charge resigned mid-sentence."
+  ]
+ }
+}

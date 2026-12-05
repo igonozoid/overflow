@@ -9,7 +9,7 @@ var som := true
 var vibrar := true
 var simbolos := true
 var efeitos_tela := true
-## "auto" segue o idioma do celular; senão um código de Textos.IDIOMAS.
+## "auto" segue o idioma do celular; senão o código de um arquivo em idiomas/
 var idioma := "auto"
 ## Índice da próxima fase a jogar (0 = primeira).
 var fase := 0

@@ -81,12 +81,18 @@ static func criar(indice: int) -> Fase:
 	var titulo: Array = TITULOS[rng.randi() % TITULOS.size()]
 	var codigo := "%d-%03d" % [andar, n]
 	var legenda: Array = LEGENDAS[rng.randi() % LEGENDAS.size()]
+	# Textos no idioma atual (listas dos arquivos de idioma), senão em português.
+	var it := TITULOS.find(titulo)
+	var il := LEGENDAS.find(legenda)
+	var titulos_lingua := Textos.fabrica("titulos")
+	var legendas_lingua := Textos.fabrica("legendas")
+	var t_txt: String = titulos_lingua[it] if it < titulos_lingua.size() else titulo[0]
+	var l_txt: String = legendas_lingua[il] if il < legendas_lingua.size() else legenda[0]
 	var dados := {
 		"id": "f%04d" % n,
-		"titulo": titulo[0] % codigo,
+		"titulo": t_txt % codigo,
 		"andar": andar,
-		"legenda": "Prova %03d — %s" % [n, legenda[0]],
-		"en": {"titulo": titulo[1] % codigo, "legenda": "Exhibit %03d — %s" % [n, legenda[1]]},
+		"legenda": "%s %03d — %s" % [Textos.palavra_prova(), n, l_txt],
 		"cores": cores,
 		"pixels": g.linhas(),
 	}

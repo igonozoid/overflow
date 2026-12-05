@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-05
+
+- Anúncios de verdade pelo AdMob: banner no topo (fora da jogada) e vídeo opcional que dá 10 clipes.
+- APK assinado com a chave de release do jogo. Quem tem uma versão anterior instalada precisa desinstalá-la antes.
+- Espanhol, além de português e inglês. Idiomas agora são arquivos em `idiomas/`, e há um modelo de tradução para a comunidade em `docs/traducao/`.
+- Escolha de idioma em lista, com opção automática pelo idioma do celular.
+- Botão Sair fecha o app sem erro no Android.
+
 ## 0.4.0 — 2026-12-05
 
 - 1.000 fases até o térreo: depois das 50 desenhadas à mão, a fábrica de fases cria cada uma pelo número dela (crachás, objetos de escritório, mandalas, padrões, criaturas e a porta do andar no fim de cada andar), 25 por andar.

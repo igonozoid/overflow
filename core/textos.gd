@@ -1,111 +1,91 @@
 class_name Textos
 extends RefCounted
-## Traduções da interface. A chave é o texto em português, que é o idioma
-## de origem; cada idioma novo é só mais um dicionário aqui. Os textos das
-## fases (título, legenda, dica) ficam em cada arquivo de fase, no campo
-## do idioma ("en": {...}).
+## Idiomas do jogo. O português é a língua de origem: as chaves de tradução
+## são o próprio texto em português. Cada outro idioma é um arquivo JSON em
+## res://idiomas/ (que vem no jogo) ou em user://idiomas/ (para testar uma
+## tradução nova sem gerar outra versão). Formato e modelo para a comunidade:
+## docs/traducao/.
 
-const IDIOMAS := ["pt", "en"]
-const NOMES := {"pt": "PORTUGUÊS", "en": "ENGLISH"}
-
-const EN := {
-	"%dº ANDAR · FASE %d": "FLOOR %d · LEVEL %d",
-	"BATER O PONTO": "CLOCK IN",
-	"PRÉDIO": "BUILDING",
-	"LOJA": "SHOP",
-	"SAIR": "QUIT",
-	"IDIOMA": "LANGUAGE",
-	"CONFIGURAÇÕES": "SETTINGS",
-	"SOBRE": "ABOUT",
-	"ESPAÇO PUBLICITÁRIO": "ADVERTISEMENT",
-	"VÍDEO DO PATROCINADOR": "SPONSOR VIDEO",
-	"(simulação: o anúncio de verdade entra com o SDK)": "(simulation: the real ad comes with the SDK)",
-	"FECHAR SEM PRÊMIO": "CLOSE WITHOUT REWARD",
-	"ASSISTIR VÍDEO · +%d CLIPES": "WATCH A VIDEO · +%d CLIPS",
-	"CONTRATO VITALÍCIO": "LIFETIME CONTRACT",
-	"Tira o banner de propaganda para sempre. Compra única.": "Removes the ad banner forever. One-time purchase.",
-	"EM BREVE": "COMING SOON",
-	"Nenhum vídeo disponível agora. Tente de novo em instantes.": "No video available right now. Try again in a moment.",
-	"Saldo: %d clipes": "Balance: %d clips",
-	"Clipes se ganham concluindo fases (%d na primeira vez, %d nas repetidas) e assistindo vídeos.": "Earn clips by finishing levels (%d the first time, %d on replays) and by watching videos.",
-	"versão %s": "version %s",
-	"Desenvolvido por": "Developed by",
-	"SUPORTE E CONTATO": "SUPPORT AND CONTACT",
-	"TORRE CENTRAL": "CENTRAL TOWER",
-	"40 andares acima da rua. 13 abaixo. Você desce.": "40 floors above the street. 13 below. You are going down.",
-	"VOLTAR": "BACK",
-	"ALMOXARIFADO": "SUPPLY ROOM",
-	"Clipes se ganham concluindo fases: %d na primeira vez, %d nas repetidas.": "Earn paper clips by finishing levels: %d the first time, %d on replays.",
-	"COMPRAR · %d": "BUY · %d",
-	"No estoque: %d": "In stock: %d",
-	"Temporário": "Temp Worker",
-	"Mais uma vaga na esteira nesta fase. Também salva um OVERFLOW.": "One more slot on the belt for this level. Also saves you from an OVERFLOW.",
-	"Arquivo Morto": "Dead Files",
-	"Devolve às colunas os cubículos parados na esteira.": "Sends idle cubicles on the belt back to the columns.",
-	"Reestruturação": "Restructuring",
-	"Reorganiza as colunas numa ordem que ainda tem saída.": "Reorders the columns into a sequence that can still be won.",
-	"EXPEDIENTE CONCLUÍDO": "SHIFT COMPLETE",
-	"+%d clipes": "+%d clips",
-	"FIM DO TURNO": "END OF SHIFT",
-	"PRÓXIMA FASE": "NEXT LEVEL",
-	"A esteira de pendências transbordou.\nO RH foi notificado.": "The backlog belt overflowed.\nHR has been notified.",
-	"CONTRATAR TEMPORÁRIO (×%d)": "HIRE A TEMP (×%d)",
-	"CONTRATAR TEMPORÁRIO · %d clipes": "HIRE A TEMP · %d clips",
-	"Mais uma vaga na esteira, e o expediente continua.": "One more slot on the belt, and the shift goes on.",
-	"TENTAR DE NOVO": "TRY AGAIN",
-	"ARQUIVADO · %s": "FILED · %s",
-	"SIGILOSO": "CONFIDENTIAL",
-	"INTERVALO": "BREAK",
-	"CONTINUAR": "RESUME",
-	"REINICIAR FASE": "RESTART LEVEL",
-	"SOM": "SOUND",
-	"VIBRAÇÃO": "VIBRATION",
-	"SÍMBOLOS DAS CORES": "COLOR SYMBOLS",
-	"EFEITOS DE TELA": "SCREEN EFFECTS",
-	"LIGADO": "ON",
-	"DESLIGADO": "OFF",
-	"ANDAR %d": "FLOOR %d",
-	"FASE %d": "LEVEL %d",
-	">> ACELERADO": ">> FAST FORWARD",
-	"VAGA": "SLOT",
-	"VAZIO": "EMPTY",
-	"+1 VAGA": "+1 SLOT",
-	"ARQUIVAR": "ARCHIVE",
-	"REORGANIZAR": "RESHUFFLE",
-	"%s  %d clipes": "%s  %d clips",
-	"%dº ANDAR": "FLOOR %d",
-	"SUBSOLO %d": "BASEMENT %d",
-	"fase %d de %d": "level %d of %d",
-	"RUA": "STREET",
-	"SUBSOLO -13": "BASEMENT -13",
-	"SETOR DE PENDÊNCIAS": "BACKLOG DEPARTMENT",
-}
+static var idiomas := {}  # código -> dados do arquivo
+static var _carregado := false
 
 
-## Registra as traduções e aplica o idioma escolhido ("auto" segue o celular).
-static func aplicar(idioma: String) -> void:
-	# O português é a língua de origem: o texto das chaves já é o texto final.
-	# (O projeto usa "pt" como idioma reserva, senão o Godot cairia no inglês.)
-	if TranslationServer.get_translation_object("en") == null:
+static func carregar() -> void:
+	if _carregado:
+		return
+	_carregado = true
+	for pasta in ["res://idiomas", "user://idiomas"]:
+		var d := DirAccess.open(pasta)
+		if d == null:
+			continue
+		for arq in d.get_files():
+			var nome := arq.trim_suffix(".remap")
+			if not nome.ends_with(".json"):
+				continue
+			var j = JSON.parse_string(FileAccess.get_file_as_string(pasta + "/" + nome))
+			if typeof(j) != TYPE_DICTIONARY or not j.has("codigo"):
+				continue
+			idiomas[str(j["codigo"])] = j
+	if not idiomas.has("pt"):
+		idiomas["pt"] = {"codigo": "pt", "nome": "Português", "prova": "Prova"}
+	for codigo in idiomas:
+		var dados: Dictionary = idiomas[codigo]
+		if codigo == "pt" or not dados.has("interface"):
+			continue
 		var t := Translation.new()
-		t.locale = "en"
-		for k in EN:
-			t.add_message(k, EN[k])
+		t.locale = codigo
+		var ui: Dictionary = dados["interface"]
+		for k in ui:
+			t.add_message(k, ui[k])
 		TranslationServer.add_translation(t)
+
+
+## Códigos disponíveis, português primeiro e o resto em ordem alfabética do nome.
+static func lista() -> Array:
+	carregar()
+	var r := idiomas.keys()
+	r.sort_custom(func(a, b):
+		if a == "pt":
+			return true
+		if b == "pt":
+			return false
+		return str(idiomas[a]["nome"]) < str(idiomas[b]["nome"]))
+	return r
+
+
+static func nome(codigo: String) -> String:
+	carregar()
+	return str(idiomas.get(codigo, {}).get("nome", codigo))
+
+
+## Aplica o idioma escolhido ("auto" segue o celular; sem tradução, inglês).
+static func aplicar(idioma: String) -> void:
+	carregar()
 	var loc := idioma
-	if loc == "auto" or not IDIOMAS.has(loc):
+	if loc == "auto" or not idiomas.has(loc):
 		loc = OS.get_locale_language()
-		if not IDIOMAS.has(loc):
-			loc = "en"
+		if not idiomas.has(loc):
+			loc = "en" if idiomas.has("en") else "pt"
 	TranslationServer.set_locale(loc)
 
 
 static func atual() -> String:
+	carregar()
 	var l := TranslationServer.get_locale().substr(0, 2)
-	return l if IDIOMAS.has(l) else "pt"
+	return l if idiomas.has(l) else "pt"
 
 
-## O próximo idioma da lista (para o botão que alterna).
-static func proximo() -> String:
-	var i := IDIOMAS.find(atual())
-	return IDIOMAS[(i + 1) % IDIOMAS.size()]
+## Texto de uma fase desenhada à mão no idioma atual, ou `padrao`.
+static func fase(id: String, campo: String, padrao: String) -> String:
+	var d: Dictionary = idiomas.get(atual(), {})
+	return str(d.get("fases", {}).get(id, {}).get(campo, padrao))
+
+
+## Listas de títulos e legendas da fábrica no idioma atual (vazio = usar o português).
+static func fabrica(lista_nome: String) -> Array:
+	var d: Dictionary = idiomas.get(atual(), {})
+	return d.get("fabrica", {}).get(lista_nome, [])
+
+
+static func palavra_prova() -> String:
+	return str(idiomas.get(atual(), {}).get("prova", "Prova"))

@@ -3,8 +3,8 @@
  "titulo": "Relógio de Parede",
  "andar": 39,
  "legenda": "Prova 026 — O relógio de parede não tem ponteiros, mas faz tique-taque.",
- "dica": "39º andar. Agora são quatro colunas e mais departamentos.",
- "en": {"dica":"39th floor. Four columns now, and more departments.","legenda":"Exhibit 026 — The wall clock has no hands, but it still ticks.","titulo":"Wall Clock"},
+ "dica": "39º andar. Daqui para baixo, mais departamentos e mais fichas sigilosas.",
+ "en": {"dica":"39th floor. From here down, more departments and more classified files.","legenda":"Exhibit 026 — The wall clock has no hands, but it still ticks.","titulo":"Wall Clock"},
  "cores": {"k":"seguranca","r":"diretoria","w":"limpeza"},
  "pixels": [
   "...................",

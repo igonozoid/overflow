@@ -47,6 +47,12 @@ O GitHub Actions gera o APK e o build de Linux só quando acionado à mão (aba 
 - `audio/` sons sintetizados por código
 - `levels/` fases em JSON (esquema em `core/fase.gd`)
 
+## Traduções
+
+O jogo está em português, inglês e espanhol, e cada idioma é um arquivo em `idiomas/`.
+Quer traduzir para o seu? Veja [docs/traducao/COMO_TRADUZIR.md](docs/traducao/COMO_TRADUZIR.md) e use o
+[modelo](docs/traducao/modelo.csv). / Want to translate it? See the same guide (in English too).
+
 iPhone: veja [docs/IOS.md](docs/IOS.md).
 
 Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) · [SCOPE](SCOPE.md) · [DECISIONS](DECISIONS.md) · [TASKS](TASKS.md) · [QUALITY_GATES](QUALITY_GATES.md) · [CHANGELOG](CHANGELOG.md)
