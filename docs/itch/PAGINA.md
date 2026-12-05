@@ -33,7 +33,7 @@ Cada arquivo concluído vira uma **prova** do que a empresa esconde.
 - Cubículo sem trabalho fica parado na esteira. Esteira cheia: **OVERFLOW**.
 - Segure o dedo na tela para acelerar o expediente.
 
-**Versão 0.1 (teste):** 10 fases, Android, Windows e Linux. Feito em Godot 4.7, todo desenhado e sintetizado por código.
+**Versão 0.4:** 1.000 fases, do 40º andar até o térreo. Android, Windows e Linux. Português e inglês. Feito em Godot 4.7, todo desenhado e sintetizado por código.
 
 Código: https://github.com/igonozoid/overflow
 

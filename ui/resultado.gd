@@ -7,6 +7,7 @@ signal menu
 signal continuar
 
 const Foto := preload("res://ui/foto.gd")
+const Menu := preload("res://ui/menu.gd")
 
 var venceu := true
 var fase: Fase
@@ -43,6 +44,21 @@ func _ready() -> void:
 		caixa.add_child(leg)
 		if premio > 0:
 			caixa.add_child(Tema.rotulo(tr("+%d clipes") % premio, 20, Color("e8c76a"), Config.fonte_titulo))
+		var video := Tema.botao(tr("ASSISTIR VÍDEO · +%d CLIPES") % Config.PREMIO_VIDEO, 380, 16)
+		video.custom_minimum_size.y = 48
+		video.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		video.add_theme_color_override("font_color", Color("e8c76a"))
+		video.pressed.connect(func(): Anuncios.video(func(ok):
+			if ok:
+				Config.clipes += Config.PREMIO_VIDEO
+				Config.salva()
+				Som.tocar("livre", -4.0)
+				video.disabled = true
+			queue_redraw_clipes()))
+		caixa.add_child(video)
+		_saldo_txt = Tema.rotulo("", 14, Color("8a93a6"))
+		caixa.add_child(_saldo_txt)
+		queue_redraw_clipes()
 		var b := Tema.botao(tr("FIM DO TURNO") if ultima else tr("PRÓXIMA FASE"))
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(func(): seguir.emit())
@@ -82,3 +98,12 @@ func _process(delta: float) -> void:
 		var falha := fmod(_t, 1.7) < 0.12
 		_titulo.position.x = randf_range(-6, 6) if falha else 0.0
 		_titulo.add_theme_color_override("font_color", Color("4fd6e0") if falha else Color("e04848"))
+
+
+
+func queue_redraw_clipes() -> void:
+	if _saldo_txt:
+		_saldo_txt.text = tr("Saldo: %d clipes") % Config.clipes
+
+
+var _saldo_txt: Label

@@ -7,6 +7,7 @@ const Jogo := preload("res://game/jogo.gd")
 const Resultado := preload("res://ui/resultado.gd")
 const Mapa := preload("res://ui/mapa.gd")
 const Loja := preload("res://ui/loja.gd")
+const Oficina := preload("res://ui/oficina.gd")
 const Configuracoes := preload("res://ui/configuracoes.gd")
 
 var fases: PackedStringArray
@@ -15,6 +16,7 @@ var _resultado: CanvasLayer
 
 
 func _ready() -> void:
+	add_child(Oficina.new())
 	get_tree().set_auto_accept_quit(false)
 	get_tree().set_quit_on_go_back(false)
 	fases = PackedStringArray()
@@ -51,6 +53,10 @@ func _voltar() -> void:
 	_menu()
 
 
+func _total() -> int:
+	return maxi(fases.size(), Fabrica.TOTAL)
+
+
 func _troca(novo: Node) -> void:
 	get_tree().paused = false
 	if _resultado:
@@ -63,9 +69,10 @@ func _troca(novo: Node) -> void:
 
 
 func _menu() -> void:
+	Anuncios.banner(true)
 	var m := Menu.new()
-	m.total_fases = fases.size()
-	m.jogar.connect(func(): _jogar(mini(Config.fase, fases.size() - 1)))
+	m.total_fases = _total()
+	m.jogar.connect(func(): _jogar(mini(Config.fase, _total() - 1)))
 	m.predio.connect(_mapa)
 	m.loja.connect(_loja)
 	m.sair.connect(func(): get_tree().quit())
@@ -77,19 +84,23 @@ func _menu() -> void:
 
 
 func _mapa() -> void:
+	Anuncios.banner(true)
 	var m := Mapa.new()
 	m.voltar.connect(_menu)
 	_troca(m)
 
 
 func _loja() -> void:
+	Anuncios.banner(true)
 	var l := Loja.new()
 	l.voltar.connect(_menu)
 	_troca(l)
 
 
 func _jogar(i: int) -> void:
-	var f := Fase.carregar(fases[i])
+	Anuncios.banner(false)
+	# Fases desenhadas à mão vêm dos arquivos; depois delas, da fábrica.
+	var f := Fase.carregar(fases[i]) if i < fases.size() else Fabrica.criar(i)
 	var j := Jogo.new()
 	j.iniciar(f, i + 1)
 	j.terminou.connect(func(venceu): _fim(i, f, venceu))
@@ -110,7 +121,7 @@ func _fim(i: int, f: Fase, venceu: bool) -> void:
 	r.venceu = venceu
 	r.fase = f
 	r.premio = premio
-	r.ultima = i >= fases.size() - 1
+	r.ultima = i >= _total() - 1
 	r.seguir.connect(func(): _menu() if r.ultima else _jogar(i + 1))
 	r.repetir.connect(func(): _jogar(i))
 	r.menu.connect(_menu)
@@ -118,6 +129,9 @@ func _fim(i: int, f: Fase, venceu: bool) -> void:
 		if Config.gastar("temporario"):
 			_resultado.queue_free()
 			_resultado = null
+			Anuncios.banner(false)
 			_tela.continuar())
 	_resultado = r
 	add_child(r)
+	Anuncios.banner(true)
+

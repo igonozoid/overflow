@@ -14,6 +14,7 @@ const Fundo := preload("res://gfx/fundo.gd")
 const PosProcesso := preload("res://gfx/pos_processo.gd")
 const Pausa := preload("res://ui/pausa.gd")
 const Luz := preload("res://gfx/luz.gd")
+const Menu := preload("res://ui/menu.gd")
 const ESCURO := Color(0.13, 0.14, 0.18)
 
 var fase: Fase
@@ -507,6 +508,7 @@ func _desenha_atores() -> void:
 
 func _desenha_hud() -> void:
 	_desenha_topo(_topo)
+	Menu._desenha_clipes(_topo, Vector2(tela.x - 92, 30))
 	_desenha_dica(_topo)
 	if not _despachou and numero == 1 and not rect_colunas.is_empty():
 		var rc := rect_colunas[0]
@@ -627,7 +629,7 @@ func _desenha_topo(ci: Node2D) -> void:
 		if g >= 0:
 			total += 1
 	var feito := 1.0 - float(r.restantes) / float(maxi(1, total))
-	var barra := Rect2(150, 34, tela.x - 250, 10)
+	var barra := Rect2(150, 34, tela.x - 320, 10)
 	ci.draw_rect(barra, Color("1d222c"))
 	ci.draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
 	if velocidade > 1.2:

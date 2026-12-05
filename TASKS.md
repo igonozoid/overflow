@@ -1,6 +1,8 @@
 # Tarefas
 
 ## Agora
+- [ ] SDK de anúncios (AdMob) no lugar da simulação: banner e vídeo premiado
+- [ ] Compra única (Google Play Billing) para o Contrato Vitalício
 - [x] APK testado no Infinix X6852 (Android 15)
 - [x] Fases 11 a 50 (andares 40 e 39)
 - [ ] Andar 38 em diante; algumas fases ficaram fáceis demais (o robô vence sempre): rever desenhos com poucas cores

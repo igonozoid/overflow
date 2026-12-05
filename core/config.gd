@@ -18,14 +18,18 @@ var provas: PackedStringArray = []
 var clipes := 40
 ## Vantagens guardadas, usáveis durante a fase.
 var vantagens := {"temporario": 1, "arquivo": 1, "reestruturacao": 1}
+## Compra única "Contrato Vitalício": tira o banner (a loja de verdade entra com o SDK).
+var sem_anuncios := false
 
 const LOJA := {
 	"temporario": {"nome": "Temporário", "descricao": "Mais uma vaga na esteira nesta fase. Também salva um OVERFLOW.", "preco": 30},
 	"arquivo": {"nome": "Arquivo Morto", "descricao": "Devolve às colunas os cubículos parados na esteira.", "preco": 25},
 	"reestruturacao": {"nome": "Reestruturação", "descricao": "Reorganiza as colunas numa ordem que ainda tem saída.", "preco": 20},
 }
-const PREMIO_PRIMEIRA := 15
-const PREMIO_REPETIDA := 5
+const PREMIO_PRIMEIRA := 3
+const PREMIO_REPETIDA := 1
+## Clipes por vídeo de patrocinador assistido até o fim.
+const PREMIO_VIDEO := 10
 
 var fonte_titulo: FontFile
 var fonte: FontFile
@@ -45,6 +49,7 @@ func _ready() -> void:
 		fase = int(cfg.get_value("progresso", "fase", 0))
 		provas = PackedStringArray(cfg.get_value("progresso", "provas", []))
 		clipes = int(cfg.get_value("progresso", "clipes", clipes))
+		sem_anuncios = bool(cfg.get_value("progresso", "sem_anuncios", sem_anuncios))
 		var v: Dictionary = cfg.get_value("progresso", "vantagens", vantagens)
 		for k in vantagens:
 			vantagens[k] = int(v.get(k, vantagens[k]))
@@ -58,6 +63,7 @@ func salva() -> void:
 	cfg.set_value("progresso", "fase", fase)
 	cfg.set_value("progresso", "provas", Array(provas))
 	cfg.set_value("progresso", "clipes", clipes)
+	cfg.set_value("progresso", "sem_anuncios", sem_anuncios)
 	cfg.set_value("progresso", "vantagens", vantagens)
 	cfg.save(ARQUIVO)
 	mudou.emit()

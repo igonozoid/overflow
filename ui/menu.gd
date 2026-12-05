@@ -30,7 +30,7 @@ func _ready() -> void:
 	_fundo.marca = false
 	add_child(_fundo)
 	var topo_predio := 262.0 + Config.margens_seguras(get_viewport()).x * 0.6
-	_rect_predio = Rect2(_tela.x * 0.5 - 120, topo_predio, 240, _tela.y - topo_predio - 330 - Config.margens_seguras(get_viewport()).y)
+	_rect_predio = Rect2(_tela.x * 0.5 - 120, topo_predio, 240, _tela.y - topo_predio - 330 - Config.margens_seguras(get_viewport()).y - Anuncios.reserva())
 	_predio = Predio.new()
 	_predio.area = _rect_predio
 	_predio.indice_fase = Config.fase
@@ -51,7 +51,7 @@ func _ready() -> void:
 	caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	caixa.alignment = BoxContainer.ALIGNMENT_END
 	caixa.add_theme_constant_override("separation", 10)
-	caixa.offset_bottom = -40 - seguro.y
+	caixa.offset_bottom = -24 - seguro.y - Anuncios.reserva()
 	ui.add_child(caixa)
 	var n := mini(Config.fase, total_fases - 1) + 1
 	var andar := Config.andar_da_fase(Config.fase)

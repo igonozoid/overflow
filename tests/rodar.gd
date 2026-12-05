@@ -11,6 +11,7 @@ func _init() -> void:
 	_teste_overflow()
 	_teste_vantagens()
 	_teste_fases()
+	_teste_fabrica()
 	print("FALHAS: %d" % falhas if falhas else "Todos os testes passaram.")
 	quit(1 if falhas else 0)
 
@@ -116,3 +117,13 @@ func _teste_fases() -> void:
 		var r := f.regras()
 		# A ordem gerada sempre tem saída: o robô atento precisa vencer alguma vez.
 		_confere(Robo.taxa(r, 60, 3, "atento") > 0.0, arq + " tem solução")
+
+
+func _teste_fabrica() -> void:
+	for i in [50, 124, 499, 777, 999]:
+		var a := Fabrica.criar(i)
+		var b := Fabrica.criar(i)
+		_confere(a.consistente() == "", "fábrica %d consistente: %s" % [i, a.consistente()])
+		_confere(a.grade == b.grade and a.n_vagas == b.n_vagas, "fábrica %d é sempre igual" % i)
+		_confere(Robo.taxa(a.regras(), 20, 1, "atento") > 0.0, "fábrica %d tem solução" % i)
+	_confere(Fabrica.criar(999).andar == 1, "fase 1000 fica no 1º andar")

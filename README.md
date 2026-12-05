@@ -2,7 +2,7 @@
 
 **Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir.**
 
-Você é o supervisor de turno da Vellum Corp. Despache as equipes dos cubículos para
+Você é o supervisor de turno da Vellum Corp, do 40º andar até o térreo: 1.000 fases. Despache as equipes dos cubículos para
 desmontar cada arquivo em pixels, bloco a bloco, antes que a esteira de pendências
 transborde. Cada arquivo concluído vira uma prova do que a empresa esconde.
 
@@ -16,6 +16,7 @@ transborde. Cada arquivo concluído vira uma prova do que a empresa esconde.
 3. Um bloco é alcançável quando encosta na borda ou num vazio aberto para fora.
 4. Cubículo sem trabalho fica parado na vaga. Esteira cheia e ninguém trabalhando: **OVERFLOW**.
 5. Segure o dedo na tela para acelerar.
+6. Clipes de papel, ganhos nas fases e em vídeos opcionais, compram vantagens no Almoxarifado.
 
 ## Rodar
 

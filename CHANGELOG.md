@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-05
+
+- 1.000 fases até o térreo: depois das 50 desenhadas à mão, a fábrica de fases cria cada uma pelo número dela (crachás, objetos de escritório, mandalas, padrões, criaturas e a porta do andar no fim de cada andar), 25 por andar.
+- Dificuldade das fases da fábrica por fórmula em dente de serra, com conferência rápida de justiça pelo robô.
+- Clipes mais escassos (3 por fase nova, 1 por repetida) e vídeo opcional de patrocinador que dá 10 clipes (simulado até entrar o SDK de anúncios).
+- Saldo de clipes na fase, na loja, no prédio, no menu e no fim de fase.
+- Banner embaixo só no menu, na loja, no prédio e entre fases (simulado); Contrato Vitalício na loja, para tirar o banner (em breve).
+- Sobre: só IGNF LAB, CNPJ, cidade e botão de suporte.
+
 ## 0.3.2 — 2026-12-05
 
 - Margem segura mínima no celular: espaço para a câmera em cima e para a barra de gestos embaixo, em todas as telas.

@@ -5,6 +5,7 @@ signal voltar
 
 const Predio := preload("res://gfx/predio.gd")
 const PosProcesso := preload("res://gfx/pos_processo.gd")
+const Menu := preload("res://ui/menu.gd")
 
 
 func _ready() -> void:
@@ -26,7 +27,10 @@ func _ready() -> void:
 	sub.position = Vector2(20, 56 + seguro.x)
 	sub.size = Vector2(tela.x - 40, 30)
 	ui.add_child(sub)
+	var saldo := Node2D.new()
+	saldo.draw.connect(func(): Menu._desenha_clipes(saldo, Vector2(tela.x - 24, 34 + Config.margens_seguras(get_viewport()).x)))
+	ui.add_child(saldo)
 	var b := Tema.botao(tr("VOLTAR"), 300, 20)
-	b.position = Vector2(tela.x * 0.5 - 150, tela.y - 86 - Config.margens_seguras(get_viewport()).y)
+	b.position = Vector2(tela.x * 0.5 - 150, tela.y - 86 - Config.margens_seguras(get_viewport()).y - Anuncios.reserva())
 	b.pressed.connect(func(): voltar.emit())
 	ui.add_child(b)
