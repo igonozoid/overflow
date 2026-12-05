@@ -25,6 +25,7 @@ const EN := {
 	"CONTRATO VITALÍCIO": "LIFETIME CONTRACT",
 	"Tira o banner de propaganda para sempre. Compra única.": "Removes the ad banner forever. One-time purchase.",
 	"EM BREVE": "COMING SOON",
+	"Nenhum vídeo disponível agora. Tente de novo em instantes.": "No video available right now. Try again in a moment.",
 	"Saldo: %d clipes": "Balance: %d clips",
 	"Clipes se ganham concluindo fases (%d na primeira vez, %d nas repetidas) e assistindo vídeos.": "Earn clips by finishing levels (%d the first time, %d on replays) and by watching videos.",
 	"versão %s": "version %s",

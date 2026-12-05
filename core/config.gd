@@ -93,6 +93,14 @@ var _efeito_classe = null
 var _atributos_classe = null
 
 
+## Solta os objetos Java do vibrador antes de fechar o app.
+func encerrar() -> void:
+	_vibrador = null
+	_efeito_classe = null
+	_atributos_classe = null
+	_vibrador_falhou = true
+
+
 func _prepara_vibrador() -> void:
 	_vibrador_falhou = true
 	if not Engine.has_singleton("AndroidRuntime"):

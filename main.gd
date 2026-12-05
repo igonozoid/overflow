@@ -32,7 +32,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_voltar()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
-		get_tree().quit()
+		_sair()
 
 
 func _voltar() -> void:
@@ -41,7 +41,7 @@ func _voltar() -> void:
 			filho.fechar()
 			return
 	if _tela is Menu:
-		get_tree().quit()
+		_sair()
 		return
 	if _tela.get_script() == Jogo and _resultado == null:
 		for filho in _tela.get_children():
@@ -75,7 +75,7 @@ func _menu() -> void:
 	m.jogar.connect(func(): _jogar(mini(Config.fase, _total() - 1)))
 	m.predio.connect(_mapa)
 	m.loja.connect(_loja)
-	m.sair.connect(func(): get_tree().quit())
+	m.sair.connect(func(): _sair())
 	m.configuracoes.connect(func():
 		var c := Configuracoes.new()
 		c.fechou.connect(func(mudou_idioma): if mudou_idioma: _menu())
@@ -132,6 +132,26 @@ func _fim(i: int, f: Fase, venceu: bool) -> void:
 			Anuncios.banner(false)
 			_tela.continuar())
 	_resultado = r
-	add_child(r)
 	Anuncios.banner(true)
+	add_child(r)
 
+
+
+## Fecha o app soltando antes o que é nativo (anúncios, vibrador).
+func _sair() -> void:
+	Config.salva()
+	Anuncios.encerrar()
+	Config.encerrar()
+	if OS.get_name() == "Android":
+		# No Android, o desligamento normal do Godot com os plugins de anúncio
+		# ainda ativos abortava o processo (mutex destruído). Como tudo já
+		# está salvo, o app vai para o fundo e o processo é encerrado direto.
+		if Engine.has_singleton("AndroidRuntime"):
+			var atividade = Engine.get_singleton("AndroidRuntime").getActivity()
+			if atividade:
+				atividade.moveTaskToBack(true)
+		await get_tree().create_timer(0.2).timeout
+		OS.kill(OS.get_process_id())
+		return
+	await get_tree().process_frame
+	get_tree().quit()

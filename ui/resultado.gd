@@ -28,6 +28,7 @@ func _ready() -> void:
 	create_tween().tween_property(fundo, "color:a", 0.86, 0.35)
 	var caixa := VBoxContainer.new()
 	caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	caixa.offset_top = Anuncios.reserva() * 2.0
 	caixa.alignment = BoxContainer.ALIGNMENT_CENTER
 	caixa.add_theme_constant_override("separation", 16)
 	fundo.add_child(caixa)

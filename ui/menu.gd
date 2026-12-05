@@ -29,8 +29,8 @@ func _ready() -> void:
 	_fundo.piso_y = _tela.y - 300
 	_fundo.marca = false
 	add_child(_fundo)
-	var topo_predio := 262.0 + Config.margens_seguras(get_viewport()).x * 0.6
-	_rect_predio = Rect2(_tela.x * 0.5 - 120, topo_predio, 240, _tela.y - topo_predio - 330 - Config.margens_seguras(get_viewport()).y - Anuncios.reserva())
+	var topo_predio := 262.0 + Config.margens_seguras(get_viewport()).x * 0.6 + Anuncios.reserva()
+	_rect_predio = Rect2(_tela.x * 0.5 - 120, topo_predio, 240, _tela.y - topo_predio - 330 - Config.margens_seguras(get_viewport()).y)
 	_predio = Predio.new()
 	_predio.area = _rect_predio
 	_predio.indice_fase = Config.fase
@@ -40,7 +40,7 @@ func _ready() -> void:
 	logo.tamanho_fonte = 78
 	logo.subtitulo = "VELLUM CORP"
 	var seguro := Config.margens_seguras(get_viewport())
-	logo.position = Vector2(0, 26 + seguro.x * 0.6)
+	logo.position = Vector2(0, 26 + seguro.x * 0.6 + Anuncios.reserva())
 	logo.size = Vector2(_tela.x, 220)
 	add_child(logo)
 	add_child(PosProcesso.new())
@@ -51,7 +51,7 @@ func _ready() -> void:
 	caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	caixa.alignment = BoxContainer.ALIGNMENT_END
 	caixa.add_theme_constant_override("separation", 10)
-	caixa.offset_bottom = -24 - seguro.y - Anuncios.reserva()
+	caixa.offset_bottom = -24 - seguro.y
 	ui.add_child(caixa)
 	var n := mini(Config.fase, total_fases - 1) + 1
 	var andar := Config.andar_da_fase(Config.fase)
@@ -109,7 +109,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	_desenha_clipes(self, Vector2(_tela.x - 20, 30 + Config.margens_seguras(get_viewport()).x))
+	_desenha_clipes(self, Vector2(_tela.x - 20, 30 + Config.margens_seguras(get_viewport()).x + Anuncios.reserva()))
 	_passantes.sort_custom(func(a, b): return a["y"] < b["y"])
 	for p in _passantes:
 		Desenho.funcionario(self, Vector2(p["x"], p["y"]), 26, p["depto"], p["passo"], signf(p["vel"]), "")

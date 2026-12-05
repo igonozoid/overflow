@@ -28,3 +28,5 @@ local.properties
 *.tmp
 .DS_Store
 tools/capturas/
+addons/admob/ios/bin/
+addons/admob/downloads/

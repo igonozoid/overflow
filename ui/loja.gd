@@ -24,7 +24,7 @@ func _ready() -> void:
 	var seguro := Config.margens_seguras(get_viewport())
 	# Conteúdo rolável: cabe em telas baixas e não esconde o VOLTAR.
 	var rolagem := ScrollContainer.new()
-	rolagem.position = Vector2(30, 40 + seguro.x)
+	rolagem.position = Vector2(30, 40 + seguro.x + Anuncios.reserva())
 	rolagem.size = Vector2(_tela.x - 60, _tela.y - 130 - seguro.x - seguro.y - Anuncios.reserva())
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	ui.add_child(rolagem)
@@ -108,7 +108,7 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_SHRINK_END
 	vv.add_child(vb)
 	var volta := Tema.botao(tr("VOLTAR"), 300, 20)
-	volta.position = Vector2(_tela.x * 0.5 - 150, _tela.y - 80 - seguro.y - Anuncios.reserva())
+	volta.position = Vector2(_tela.x * 0.5 - 150, _tela.y - 80 - seguro.y)
 	volta.pressed.connect(func(): voltar.emit())
 	ui.add_child(volta)
 	_atualiza()
@@ -121,4 +121,4 @@ func _atualiza() -> void:
 
 
 func _draw() -> void:
-	Menu._desenha_clipes(self, Vector2(_tela.x - 30, 60 + Config.margens_seguras(get_viewport()).x))
+	Menu._desenha_clipes(self, Vector2(_tela.x - 30, 60 + Config.margens_seguras(get_viewport()).x + Anuncios.reserva()))
