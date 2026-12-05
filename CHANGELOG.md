@@ -1,6 +1,8 @@
 # Changelog
 
-## Em andamento
+## 0.1.2 — 2026-12-05
+
+- Corrige o fechamento na abertura no Android: sons em loop agora terminam antes do fim do áudio, com uma folga que repete o começo (o mixador do Android lia além do fim e o app caía).
 
 - Sons refeitos: timbres FM suaves, reverb de sala, coletas subindo numa escala.
 - Música ambiente sintetizada (pad sombrio, baixo, piano elétrico, tique de relógio), guardada em cache.

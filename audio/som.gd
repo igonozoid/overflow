@@ -10,7 +10,7 @@ extends Node
 ## thread na primeira vez e guardada em user:// para abrir rápido depois.
 
 const RATE := 22050
-const CACHE := "user://musica_v1.bin"
+const CACHE := "user://musica_v2.bin"
 const BPM := 72.0
 
 var _sfx := {}
@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 		_pcm = PackedFloat32Array()
 		var f := FileAccess.open(CACHE, FileAccess.WRITE)
 		if f:
-			f.store_buffer(w.data)
+			f.store_buffer(w.data.slice(0, w.loop_end * 2))
 		_musica.stream = w
 		_toca_musica()
 
@@ -327,12 +327,26 @@ func _wav(amostras: PackedFloat32Array, loop: bool = false) -> AudioStreamWAV:
 	return _wav_bytes(bytes, loop)
 
 
+## Folga no fim de um som em loop: cópia do começo, depois de loop_end.
+const FOLGA := 64
+
+
 func _wav_bytes(bytes: PackedByteArray, loop: bool) -> AudioStreamWAV:
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
 	w.mix_rate = RATE
-	w.data = bytes
 	if loop:
+		# No Android, um loop que termina exatamente no último quadro faz o
+		# mixador ler além do fim do áudio e o app cai (SIGSEGV na thread
+		# AudioTrack). Por isso o loop termina antes do fim, e a folga
+		# repete o começo para a emenda continuar perfeita.
+		var quadros := bytes.size() / 2
+		var com_folga := bytes.duplicate()
+		com_folga.append_array(bytes.slice(0, FOLGA * 2))
+		w.data = com_folga
 		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		w.loop_end = bytes.size() / 2
+		w.loop_begin = 0
+		w.loop_end = quadros
+	else:
+		w.data = bytes
 	return w
