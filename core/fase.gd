@@ -90,7 +90,7 @@ func colunas_indexadas() -> Array:
 	for c in dados.get("colunas", []):
 		var col: Array = []
 		for cx in c:
-			col.append({"cor": letras.find(str(cx["cor"])), "qtd": int(cx["qtd"])})
+			col.append({"cor": letras.find(str(cx["cor"])), "qtd": int(cx["qtd"]), "secreta": bool(cx.get("secreta", false))})
 		r.append(col)
 	return r
 

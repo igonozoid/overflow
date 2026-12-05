@@ -1,0 +1,38 @@
+{
+ "id": "f026",
+ "titulo": "Relógio de Parede",
+ "andar": 39,
+ "legenda": "Prova 026 — O relógio de parede não tem ponteiros, mas faz tique-taque.",
+ "dica": "39º andar. Agora são quatro colunas e mais departamentos.",
+ "en": {"dica":"39th floor. Four columns now, and more departments.","legenda":"Exhibit 026 — The wall clock has no hands, but it still ticks.","titulo":"Wall Clock"},
+ "cores": {"k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "...................",
+  "......kkkkkkk......",
+  "....kkkwwwwwkkk....",
+  "...kkwwwwkwwwwkk...",
+  "..kkwwwwwwwwwwwkk..",
+  "..kwwkwwwwwwwkwwk..",
+  ".kkwwwwwwwwwwwwwkk.",
+  ".kwwwwwwwwwwwwwwwk.",
+  ".kwwwwwwwrwwwwwwwk.",
+  ".kwkwwwwrrrwwwwkwk.",
+  ".kwwwwwwwrwwwwwwwk.",
+  ".kwwwwwwwwwwwwwwwk.",
+  ".kkwwwwwwwwwwwwwkk.",
+  "..kwwkwwwwwwwkwwk..",
+  "..kkwwwwwwwwwwwkk..",
+  "...kkwwwwkwwwwkk...",
+  "....kkkwwwwwkkk....",
+  "......kkkkkkk......",
+  "..................."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.8,"caixa_max":12,"caixa_min":5,"colunas":3,"secretas":0.25,"semente":261},
+ "colunas": [
+  [{"cor":"k","qtd":5},{"cor":"k","qtd":9},{"cor":"k","qtd":6},{"cor":"k","qtd":10},{"cor":"k","qtd":11},{"cor":"w","qtd":9},{"cor":"w","qtd":11},{"cor":"w","qtd":7},{"cor":"w","qtd":10}],
+  [{"cor":"w","qtd":6},{"cor":"w","qtd":7},{"cor":"k","qtd":11},{"cor":"w","qtd":8,"secreta":true},{"cor":"k","qtd":5,"secreta":true},{"cor":"w","qtd":9},{"cor":"w","qtd":12},{"cor":"w","qtd":11,"secreta":true},{"cor":"r","qtd":5},{"cor":"w","qtd":5}],
+  [{"cor":"w","qtd":8},{"cor":"w","qtd":8},{"cor":"w","qtd":10},{"cor":"k","qtd":5},{"cor":"w","qtd":5},{"cor":"k","qtd":10,"secreta":true},{"cor":"w","qtd":8},{"cor":"w","qtd":6},{"cor":"w","qtd":8},{"cor":"w","qtd":5},{"cor":"w","qtd":11}]
+ ],
+ "robo": {"aleatorio":0.88,"atento":1.0,"semente":268}
+}

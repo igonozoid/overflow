@@ -1,0 +1,38 @@
+{
+ "id": "f020",
+ "titulo": "Bebedouro",
+ "andar": 40,
+ "legenda": "Prova 020 — O bebedouro faz um gorgolejo quando alguém mente perto dele.",
+ "en": {"legenda":"Exhibit 020 — The water cooler gurgles whenever someone lies near it.","titulo":"Water Cooler"},
+ "cores": {"a":"arquivo","b":"juridico","r":"diretoria","s":"ti","w":"limpeza"},
+ "pixels": [
+  "...sssssss...",
+  "...swwssss...",
+  "...swwssss...",
+  "...swwssss...",
+  "...swwssss...",
+  "...swwssss...",
+  "...swwssss...",
+  "...sssssss...",
+  ".....sss.....",
+  "..wwwwwwwww..",
+  "..wwwwwwwww..",
+  "..wbbwwwrrw..",
+  "..wbbwwwrrw..",
+  "..wwwwwwwww..",
+  "..wwwwwwwww..",
+  "..waaaaaaaw..",
+  "..waaaaaaaw..",
+  "..wwwwwwwww..",
+  "..wwwwwwwww..",
+  "..wwwwwwwww.."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.7,"caixa_max":11,"caixa_min":4,"colunas":3,"secretas":0.21,"semente":201},
+ "colunas": [
+  [{"cor":"w","qtd":5},{"cor":"w","qtd":7,"secreta":true},{"cor":"b","qtd":4},{"cor":"s","qtd":11},{"cor":"w","qtd":9},{"cor":"w","qtd":6,"secreta":true},{"cor":"w","qtd":9,"secreta":true}],
+  [{"cor":"s","qtd":5},{"cor":"r","qtd":4},{"cor":"s","qtd":5},{"cor":"w","qtd":7},{"cor":"w","qtd":6},{"cor":"s","qtd":9},{"cor":"w","qtd":10},{"cor":"w","qtd":5}],
+  [{"cor":"a","qtd":8},{"cor":"w","qtd":7},{"cor":"a","qtd":6,"secreta":true},{"cor":"s","qtd":6},{"cor":"w","qtd":8},{"cor":"s","qtd":11},{"cor":"w","qtd":6,"secreta":true},{"cor":"w","qtd":4}]
+ ],
+ "robo": {"aleatorio":0.7,"atento":1.0,"semente":201}
+}

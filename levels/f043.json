@@ -1,0 +1,35 @@
+{
+ "id": "f043",
+ "titulo": "Pasta Confidencial",
+ "andar": 39,
+ "legenda": "Prova 043 — Pasta vermelha. Dentro, a sua ficha, com foto de amanhã.",
+ "en": {"legenda":"Exhibit 043 — A red folder. Inside, your file, with a photo taken tomorrow.","titulo":"Confidential Folder"},
+ "cores": {"h":"rh","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  ".....................",
+  ".....................",
+  "rrrrrrrr.............",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rhhhhhhhhhhhhhhhhhhhr",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rrrrwwwwwwwwwwwwwrrrr",
+  "rrrrwrrrrrrrrrrrwrrrr",
+  "rrrrwrrrrrrrrrrrwrrrr",
+  "rrrrwwwwwwwwwwwwwrrrr",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrr"
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.56,"caixa_max":16,"caixa_min":7,"colunas":4,"secretas":0.36,"semente":431},
+ "colunas": [
+  [{"cor":"r","qtd":15},{"cor":"w","qtd":14},{"cor":"w","qtd":6,"secreta":true},{"cor":"r","qtd":14,"secreta":true},{"cor":"r","qtd":10},{"cor":"r","qtd":17}],
+  [{"cor":"h","qtd":3},{"cor":"r","qtd":13},{"cor":"w","qtd":10,"secreta":true},{"cor":"r","qtd":8,"secreta":true},{"cor":"r","qtd":15}],
+  [{"cor":"r","qtd":15},{"cor":"r","qtd":11,"secreta":true},{"cor":"r","qtd":10},{"cor":"r","qtd":13},{"cor":"r","qtd":11},{"cor":"r","qtd":10,"secreta":true},{"cor":"r","qtd":7,"secreta":true}],
+  [{"cor":"h","qtd":16},{"cor":"r","qtd":10},{"cor":"r","qtd":10},{"cor":"r","qtd":10},{"cor":"r","qtd":15},{"cor":"r","qtd":8,"secreta":true},{"cor":"r","qtd":10}]
+ ],
+ "robo": {"aleatorio":0.53,"atento":1.0,"semente":431}
+}

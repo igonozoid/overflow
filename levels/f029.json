@@ -1,0 +1,36 @@
+{
+ "id": "f029",
+ "titulo": "Clipes de Papel",
+ "andar": 39,
+ "legenda": "Prova 029 — Clipes de papel. A moeda corrente do 39º andar.",
+ "en": {"legenda":"Exhibit 029 — Paper clips. The official currency of the 39th floor.","titulo":"Paper Clips"},
+ "cores": {"a":"arquivo","h":"rh","s":"ti"},
+ "pixels": [
+  "..................",
+  ".sssss............",
+  ".s...s.......hhhhh",
+  ".sssss.......h...h",
+  ".ss.ss.aaaaa.hhhhh",
+  ".ss.ss.a...a.hh.hh",
+  ".ss.ss.aaaaa.hh.hh",
+  ".ss.ss.aa.aa.hh.hh",
+  ".ss.ss.aa.aa.hh.hh",
+  ".ss.ss.aa.aa.hh.hh",
+  ".sssss.aa.aa.hh.hh",
+  ".s...s.aa.aa.hhhhh",
+  ".sss.s.aa.aa.h...h",
+  ".......aaaaa.hhh.h",
+  ".......a...a......",
+  ".......aaa.a......",
+  "..................",
+  ".................."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.71,"caixa_max":13,"caixa_min":5,"colunas":3,"secretas":0.27,"semente":291},
+ "colunas": [
+  [{"cor":"a","qtd":10},{"cor":"h","qtd":6},{"cor":"h","qtd":11},{"cor":"s","qtd":12},{"cor":"s","qtd":9}],
+  [{"cor":"a","qtd":9},{"cor":"h","qtd":6},{"cor":"h","qtd":12},{"cor":"s","qtd":7},{"cor":"a","qtd":3,"secreta":true}],
+  [{"cor":"h","qtd":6},{"cor":"a","qtd":13},{"cor":"a","qtd":12},{"cor":"s","qtd":9},{"cor":"h","qtd":6},{"cor":"s","qtd":10,"secreta":true}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":291}
+}

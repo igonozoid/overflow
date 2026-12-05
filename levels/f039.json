@@ -1,0 +1,31 @@
+{
+ "id": "f039",
+ "titulo": "Bateria Fraca",
+ "andar": 39,
+ "legenda": "Prova 039 — Nível de energia do funcionário médio no fim do expediente.",
+ "en": {"legenda":"Exhibit 039 — The average employee's energy level at the end of the shift.","titulo":"Low Battery"},
+ "cores": {"k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "kkkkkkkkkkkkkkkkkkk..",
+  "kkkkkkkkkkkkkkkkkkk..",
+  "kkrrr............kk..",
+  "kkrrr...wwww.....kkkk",
+  "kkrrr...w..w.....kkkk",
+  "kkrrr...w..w.www.kkkk",
+  "kkrrr...w..w.www.kkkk",
+  "kkrrr...w..w.....kkkk",
+  "kkrrr...wwww.....kkkk",
+  "kkrrr............kk..",
+  "kkkkkkkkkkkkkkkkkkk..",
+  "kkkkkkkkkkkkkkkkkkk.."
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.6,"caixa_max":15,"caixa_min":6,"colunas":4,"secretas":0.33,"semente":391},
+ "colunas": [
+  [{"cor":"w","qtd":15},{"cor":"k","qtd":11},{"cor":"r","qtd":12},{"cor":"r","qtd":5,"secreta":true},{"cor":"k","qtd":9}],
+  [{"cor":"r","qtd":7},{"cor":"w","qtd":7,"secreta":true},{"cor":"k","qtd":7},{"cor":"k","qtd":8}],
+  [{"cor":"k","qtd":9},{"cor":"k","qtd":6},{"cor":"k","qtd":15,"secreta":true},{"cor":"k","qtd":12}],
+  [{"cor":"k","qtd":7},{"cor":"k","qtd":7},{"cor":"k","qtd":9},{"cor":"k","qtd":8},{"cor":"k","qtd":12}]
+ ],
+ "robo": {"aleatorio":0.62,"atento":1.0,"semente":391}
+}

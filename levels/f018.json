@@ -1,0 +1,37 @@
+{
+ "id": "f018",
+ "titulo": "Arquivo de Aço",
+ "andar": 40,
+ "legenda": "Prova 018 — Arquivo de aço. A gaveta de baixo está trancada por dentro.",
+ "en": {"legenda":"Exhibit 018 — A steel filing cabinet. The bottom drawer is locked from the inside.","titulo":"Filing Cabinet"},
+ "cores": {"a":"arquivo","k":"seguranca","m":"almoxarifado","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  ".kkkkkkkkkkk.",
+  ".kaaaaaaaaak.",
+  ".kaaawwwaaak.",
+  ".kaaaaaaaaak.",
+  ".kaammmmmaak.",
+  ".kaaaaaaaaak.",
+  ".kkkkkkkkkkk.",
+  ".kaaaaaaaaak.",
+  ".kaaawwwaaak.",
+  ".kaaaaaaaaak.",
+  ".kaammmmmaak.",
+  ".kaaaaaaaaak.",
+  ".kkkkkkkkkkk.",
+  ".kaaaaaaaaak.",
+  ".kaaawwwaaak.",
+  ".kaaarrraaak.",
+  ".kaamrrrmaak.",
+  ".kaaaaaaaaak.",
+  ".kkkkkkkkkkk."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.82,"caixa_max":10,"caixa_min":4,"colunas":3,"secretas":0.19,"semente":181},
+ "colunas": [
+  [{"cor":"m","qtd":1},{"cor":"w","qtd":3},{"cor":"a","qtd":9},{"cor":"w","qtd":3},{"cor":"k","qtd":6},{"cor":"a","qtd":6},{"cor":"k","qtd":4},{"cor":"a","qtd":5},{"cor":"k","qtd":6,"secreta":true},{"cor":"a","qtd":4,"secreta":true},{"cor":"a","qtd":8},{"cor":"a","qtd":9}],
+  [{"cor":"k","qtd":5},{"cor":"a","qtd":6,"secreta":true},{"cor":"k","qtd":6},{"cor":"m","qtd":6},{"cor":"a","qtd":8},{"cor":"k","qtd":9,"secreta":true},{"cor":"k","qtd":9},{"cor":"k","qtd":7,"secreta":true},{"cor":"a","qtd":4},{"cor":"k","qtd":7},{"cor":"a","qtd":4}],
+  [{"cor":"k","qtd":5},{"cor":"r","qtd":6},{"cor":"a","qtd":9},{"cor":"k","qtd":10,"secreta":true},{"cor":"m","qtd":5},{"cor":"a","qtd":10},{"cor":"w","qtd":3},{"cor":"a","qtd":9},{"cor":"a","qtd":7,"secreta":true},{"cor":"a","qtd":5},{"cor":"a","qtd":5}]
+ ],
+ "robo": {"aleatorio":0.85,"atento":1.0,"semente":186}
+}

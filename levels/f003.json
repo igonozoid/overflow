@@ -3,7 +3,7 @@
  "titulo": "Vaso da Recepção",
  "andar": 40,
  "legenda": "Prova 003 — O vaso da recepção. Ninguém rega, e ele cresce.",
- "en": {"titulo": "Lobby Plant", "legenda": "Exhibit 003 — The lobby plant. Nobody waters it, and it keeps growing."},
+ "en": {"legenda":"Exhibit 003 — The lobby plant. Nobody waters it, and it keeps growing.","titulo":"Lobby Plant"},
  "cores": {"g":"financeiro","m":"almoxarifado","o":"marketing"},
  "pixels": [
   "....g.....",

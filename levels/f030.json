@@ -1,0 +1,37 @@
+{
+ "id": "f030",
+ "titulo": "Tesoura",
+ "andar": 39,
+ "legenda": "Prova 030 — A tesoura do RH. Usada para cortar custos. E outras coisas.",
+ "en": {"legenda":"Exhibit 030 — HR's scissors. Used to cut costs. And other things.","titulo":"Scissors"},
+ "cores": {"a":"arquivo","k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "...ww.......aa...",
+  "....ww.....aa....",
+  "....ww.....aa....",
+  ".....ww...aa.....",
+  "......ww.aa......",
+  "......ww.aa......",
+  ".......waa.......",
+  ".......waa.......",
+  ".......aaw.......",
+  "......aa.ww......",
+  "......aakww......",
+  "....raakkkwwr....",
+  "..rrrrr.k.rrrrr..",
+  ".rr...rr.rr...rr.",
+  ".r.....r.r.....r.",
+  ".r.....r.r.....r.",
+  ".rr...rr.rr...rr.",
+  "..rrrrr...rrrrr.."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.6,"caixa_max":13,"caixa_min":5,"colunas":4,"secretas":0.27,"semente":301},
+ "colunas": [
+  [{"cor":"k","qtd":5},{"cor":"w","qtd":9,"secreta":true},{"cor":"a","qtd":8},{"cor":"r","qtd":10}],
+  [{"cor":"w","qtd":9},{"cor":"w","qtd":3}],
+  [{"cor":"r","qtd":10},{"cor":"a","qtd":7},{"cor":"r","qtd":6}],
+  [{"cor":"r","qtd":8},{"cor":"a","qtd":9},{"cor":"r","qtd":12}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":301}
+}

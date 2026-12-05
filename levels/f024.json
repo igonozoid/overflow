@@ -1,0 +1,32 @@
+{
+ "id": "f024",
+ "titulo": "Maleta Executiva",
+ "andar": 40,
+ "legenda": "Prova 024 — A maleta da diretoria. Pesa mais do que deveria.",
+ "en": {"legenda":"Exhibit 024 — The board's briefcase. It weighs more than it should.","titulo":"Briefcase"},
+ "cores": {"k":"seguranca","m":"almoxarifado","o":"marketing","y":"operacoes"},
+ "pixels": [
+  "......kkkkkk......",
+  "......k....k......",
+  "......k....k......",
+  "mmmmmmmmmmmmmmmmmm",
+  "moooooooooooooooom",
+  "mmmmmmmmmmmmmmmmmm",
+  "mmmmmmmyyyymmmmmmm",
+  "kkkkkkkyyyykkkkkkk",
+  "mmmmmmmyyyymmmmmmm",
+  "mmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmm"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.76,"caixa_max":12,"caixa_min":5,"colunas":3,"secretas":0.23,"semente":241},
+ "colunas": [
+  [{"cor":"m","qtd":6},{"cor":"y","qtd":10},{"cor":"o","qtd":8},{"cor":"o","qtd":3},{"cor":"m","qtd":11},{"cor":"m","qtd":12},{"cor":"m","qtd":9,"secreta":true},{"cor":"m","qtd":6,"secreta":true},{"cor":"m","qtd":11}],
+  [{"cor":"k","qtd":10},{"cor":"k","qtd":12},{"cor":"m","qtd":8},{"cor":"m","qtd":5},{"cor":"m","qtd":9,"secreta":true},{"cor":"m","qtd":8},{"cor":"m","qtd":7},{"cor":"m","qtd":12}],
+  [{"cor":"k","qtd":2},{"cor":"o","qtd":5},{"cor":"y","qtd":2},{"cor":"m","qtd":11},{"cor":"m","qtd":8},{"cor":"m","qtd":10},{"cor":"m","qtd":9},{"cor":"m","qtd":7,"secreta":true},{"cor":"m","qtd":7}]
+ ],
+ "robo": {"aleatorio":0.78,"atento":1.0,"semente":244}
+}

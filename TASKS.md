@@ -2,7 +2,9 @@
 
 ## Agora
 - [x] APK testado no Infinix X6852 (Android 15)
-- [ ] Mais fases (andares 40 a 38)
+- [x] Fases 11 a 50 (andares 40 e 39)
+- [ ] Andar 38 em diante; algumas fases ficaram fáceis demais (o robô vence sempre): rever desenhos com poucas cores
+- [ ] Crachá (fase ~60), Reunião, Câmera de Vigilância
 - [ ] Tradução de novos textos sempre em `core/textos.gd` e no campo "en" das fases
 
 ## M2 — Visual e sensação

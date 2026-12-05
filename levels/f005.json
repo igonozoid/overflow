@@ -3,7 +3,7 @@
  "titulo": "Câmera do Corredor",
  "andar": 40,
  "legenda": "Prova 005 — A câmera do corredor B. A luz vermelha nunca apaga.",
- "en": {"titulo": "Hallway Camera", "legenda": "Exhibit 005 — The camera in hallway B. The red light never goes out."},
+ "en": {"legenda":"Exhibit 005 — The camera in hallway B. The red light never goes out.","titulo":"Hallway Camera"},
  "cores": {"a":"arquivo","b":"juridico","k":"seguranca","r":"diretoria","w":"limpeza"},
  "pixels": [
   "............",

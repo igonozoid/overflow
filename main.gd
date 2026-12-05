@@ -16,7 +16,12 @@ var _resultado: CanvasLayer
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	get_tree().set_quit_on_go_back(false)
-	fases = Fase.lista()
+	fases = PackedStringArray()
+	# Só entram fases já calibradas (com cubículos gerados).
+	for arq in Fase.lista():
+		var f := Fase.carregar(arq)
+		if f and not f.colunas_indexadas().is_empty():
+			fases.append(arq)
 	_menu()
 
 

@@ -1,0 +1,40 @@
+{
+ "id": "f040",
+ "titulo": "Ampulheta",
+ "andar": 39,
+ "legenda": "Prova 040 — A ampulheta da sala de reuniões. A areia sobe.",
+ "en": {"legenda":"Exhibit 040 — The conference room hourglass. The sand flows upward.","titulo":"Hourglass"},
+ "cores": {"a":"arquivo","m":"almoxarifado","s":"ti"},
+ "pixels": [
+  "mmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmm",
+  "..sssssssssss..",
+  "...saaaaaaas...",
+  "...ssaaaaass...",
+  "....saaaaas....",
+  ".....saaas.....",
+  ".....ssass.....",
+  "......sss......",
+  "......sas......",
+  ".......a.......",
+  "......sas......",
+  "......sas......",
+  ".....sssss.....",
+  ".....sssss.....",
+  "....sssssss....",
+  "...sssssssss...",
+  "...ssaaaaass...",
+  "..sssssssssss..",
+  "mmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmm"
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.49,"caixa_max":15,"caixa_min":6,"colunas":4,"secretas":0.34,"semente":401},
+ "colunas": [
+  [{"cor":"m","qtd":8},{"cor":"s","qtd":15},{"cor":"m","qtd":9,"secreta":true},{"cor":"s","qtd":6,"secreta":true},{"cor":"s","qtd":14}],
+  [{"cor":"a","qtd":4},{"cor":"a","qtd":10,"secreta":true},{"cor":"m","qtd":13}],
+  [{"cor":"s","qtd":7},{"cor":"s","qtd":11,"secreta":true},{"cor":"a","qtd":5},{"cor":"s","qtd":10,"secreta":true}],
+  [{"cor":"m","qtd":7},{"cor":"a","qtd":11},{"cor":"s","qtd":12},{"cor":"m","qtd":8,"secreta":true},{"cor":"m","qtd":15}]
+ ],
+ "robo": {"aleatorio":0.47,"atento":1.0,"semente":401}
+}

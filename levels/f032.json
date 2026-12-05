@@ -1,0 +1,38 @@
+{
+ "id": "f032",
+ "titulo": "Gráfico de Pizza",
+ "andar": 39,
+ "legenda": "Prova 032 — Relatório trimestral. A maior fatia se chama \"perdas humanas\".",
+ "en": {"legenda":"Exhibit 032 — Quarterly report. The biggest slice is labeled \"human losses\".","titulo":"Pie Chart"},
+ "cores": {"b":"juridico","g":"financeiro","k":"seguranca","r":"diretoria","y":"operacoes"},
+ "pixels": [
+  ".........k.........",
+  "......rrrkyyy......",
+  "....rrrrrkyyyyy....",
+  "...rrrrrrkyyyyyy...",
+  "..rrrrrrrkyyyyyyy..",
+  "..rrrrrrrkyyyyyyy..",
+  ".bbrrrrrrkyyyyyyyy.",
+  ".bbbbrrrrkyyyyyyyy.",
+  ".bbbbbbrrkyyyyyyyy.",
+  ".bbbbbbbbkkyyyyyyy.",
+  ".bbbbbbbbggkkyyyyy.",
+  ".bbbbbbbbggggkkggy.",
+  ".bbbbbbbgggggggkkg.",
+  "..bbbbbbgggggggggkk",
+  "..bbbbbbggggggggg..",
+  "...bbbbggggggggg...",
+  "....bbbgggggggg....",
+  "......bgggggg......",
+  "..................."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.67,"caixa_max":13,"caixa_min":6,"colunas":4,"secretas":0.28,"semente":321},
+ "colunas": [
+  [{"cor":"g","qtd":9},{"cor":"g","qtd":10},{"cor":"k","qtd":9},{"cor":"b","qtd":6,"secreta":true},{"cor":"g","qtd":8},{"cor":"y","qtd":6}],
+  [{"cor":"y","qtd":10},{"cor":"b","qtd":8},{"cor":"r","qtd":13},{"cor":"b","qtd":10},{"cor":"y","qtd":12},{"cor":"b","qtd":10},{"cor":"b","qtd":7}],
+  [{"cor":"g","qtd":9},{"cor":"g","qtd":13},{"cor":"b","qtd":13,"secreta":true},{"cor":"r","qtd":12},{"cor":"y","qtd":11},{"cor":"y","qtd":6},{"cor":"r","qtd":6}],
+  [{"cor":"k","qtd":8},{"cor":"y","qtd":11},{"cor":"k","qtd":2,"secreta":true},{"cor":"r","qtd":9,"secreta":true},{"cor":"g","qtd":8},{"cor":"y","qtd":9},{"cor":"b","qtd":9}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":321}
+}

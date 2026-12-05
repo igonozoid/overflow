@@ -1,0 +1,40 @@
+{
+ "id": "f038",
+ "titulo": "Lâmpada Queimada",
+ "andar": 39,
+ "legenda": "Prova 038 — Lâmpada queimada. Ainda brilha quando ninguém olha.",
+ "en": {"legenda":"Exhibit 038 — A burnt-out bulb. It still glows when no one is looking.","titulo":"Burnt-out Bulb"},
+ "cores": {"a":"arquivo","k":"seguranca","o":"marketing","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  "...............",
+  "....yyyyyyy....",
+  "...yyyyyyyyy...",
+  "..yyywwwwwyyy..",
+  ".yyywwyyywwyyy.",
+  ".yywwyyyyywwyy.",
+  ".yywyyyoyyywyy.",
+  ".yywyyyoyyywyy.",
+  ".yywyyoyoyywyy.",
+  ".yywwyoyoywwyy.",
+  ".yyywwyyywwyyy.",
+  "..yyywwwwwyyy..",
+  "...yyyyyyyyy...",
+  "....yyyyyyy....",
+  ".....yyyyy.....",
+  ".....kkkkk.....",
+  ".....aaaaa.....",
+  ".....kkkkk.....",
+  ".....aaaaa.....",
+  ".....kkkkk.....",
+  "......kkk......"
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.61,"caixa_max":15,"caixa_min":6,"colunas":4,"secretas":0.32,"semente":381},
+ "colunas": [
+  [{"cor":"k","qtd":14},{"cor":"y","qtd":10},{"cor":"y","qtd":14},{"cor":"o","qtd":2,"secreta":true},{"cor":"y","qtd":6},{"cor":"y","qtd":14}],
+  [{"cor":"w","qtd":9},{"cor":"w","qtd":8},{"cor":"y","qtd":11},{"cor":"y","qtd":8},{"cor":"y","qtd":7}],
+  [{"cor":"k","qtd":4},{"cor":"y","qtd":14},{"cor":"w","qtd":9},{"cor":"o","qtd":4},{"cor":"y","qtd":6}],
+  [{"cor":"a","qtd":10},{"cor":"w","qtd":6},{"cor":"y","qtd":13},{"cor":"y","qtd":9,"secreta":true}]
+ ],
+ "robo": {"aleatorio":0.67,"atento":1.0,"semente":389}
+}

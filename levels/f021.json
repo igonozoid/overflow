@@ -1,0 +1,38 @@
+{
+ "id": "f021",
+ "titulo": "Extintor",
+ "andar": 40,
+ "legenda": "Prova 021 — Extintor. A etiqueta de inspeção é de 1911.",
+ "en": {"legenda":"Exhibit 021 — A fire extinguisher. The inspection tag is dated 1911.","titulo":"Fire Extinguisher"},
+ "cores": {"h":"rh","k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  ".....kkk....",
+  ".....kkk....",
+  ".....kkkkk..",
+  "...rhrrrr.k.",
+  "...rhrrrr.k.",
+  "...rhrrrr.k.",
+  "...rhrrrr.k.",
+  "...rhrrrr.k.",
+  "...rhrrrr.k.",
+  "...wwwwww...",
+  "...wkkkkw...",
+  "...wwwwww...",
+  "...wwwwww...",
+  "...rhrrrr...",
+  "...rhrrrr...",
+  "...rhrrrr...",
+  "...rhrrrr...",
+  "...rhrrrr...",
+  "...rhrrrr...",
+  "...rrrrrr..."
+ ],
+ "vagas": 5,
+ "gerar": {"alvo":0.85,"caixa_max":11,"caixa_min":5,"colunas":3,"secretas":0.21,"semente":211},
+ "colunas": [
+  [{"cor":"r","qtd":7},{"cor":"w","qtd":11,"secreta":true},{"cor":"k","qtd":8},{"cor":"w","qtd":2,"secreta":true},{"cor":"r","qtd":8},{"cor":"r","qtd":8}],
+  [{"cor":"k","qtd":7},{"cor":"h","qtd":7},{"cor":"r","qtd":10,"secreta":true},{"cor":"k","qtd":6},{"cor":"r","qtd":7}],
+  [{"cor":"r","qtd":8},{"cor":"w","qtd":7,"secreta":true},{"cor":"r","qtd":10,"secreta":true},{"cor":"h","qtd":5,"secreta":true},{"cor":"r","qtd":8}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":211}
+}

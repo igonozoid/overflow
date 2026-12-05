@@ -1,0 +1,36 @@
+{
+ "id": "f016",
+ "titulo": "Troféu do Ano",
+ "andar": 40,
+ "legenda": "Prova 016 — Troféu de Funcionário do Ano. A placa com o nome foi arrancada.",
+ "en": {"legenda":"Exhibit 016 — Employee of the Year trophy. The name plate was ripped off.","titulo":"Trophy of the Year"},
+ "cores": {"k":"seguranca","m":"almoxarifado","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  ".................",
+  "....yyyyyyyyy....",
+  "..yyywwyyyyyyyy..",
+  "..yyywwyyyyyyyy..",
+  "..yyywwyyyyyyyy..",
+  "..yyywwyyyyyyyy..",
+  "...yyyyyyyyyyy...",
+  "....yyyyyyyyy....",
+  ".....yyyyyyy.....",
+  ".....yyyyyyy.....",
+  ".......yyy.......",
+  ".......yyy.......",
+  ".......yyy.......",
+  "....mmmmmmmmm....",
+  "....mmmmmmmmm....",
+  "....mmkkkkkmm....",
+  "....mmmmmmmmm....",
+  "....mmmmmmmmm...."
+ ],
+ "vagas": 5,
+ "gerar": {"alvo":0.91,"caixa_max":10,"caixa_min":4,"colunas":3,"secretas":0.18,"semente":161},
+ "colunas": [
+  [{"cor":"k","qtd":5},{"cor":"m","qtd":5},{"cor":"y","qtd":4},{"cor":"m","qtd":3},{"cor":"w","qtd":4,"secreta":true},{"cor":"y","qtd":4,"secreta":true},{"cor":"y","qtd":8},{"cor":"y","qtd":8}],
+  [{"cor":"y","qtd":10},{"cor":"y","qtd":5},{"cor":"m","qtd":7},{"cor":"y","qtd":6},{"cor":"y","qtd":4},{"cor":"y","qtd":9},{"cor":"y","qtd":4}],
+  [{"cor":"m","qtd":6},{"cor":"m","qtd":10},{"cor":"m","qtd":9},{"cor":"y","qtd":6},{"cor":"w","qtd":4},{"cor":"y","qtd":10},{"cor":"y","qtd":9},{"cor":"y","qtd":9}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":161}
+}

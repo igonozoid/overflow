@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-05
+
+- 40 fases novas (11 a 50): o fim do 40º andar e o 39º inteiro, com legendas em português e inglês.
+- Ficha Sigilosa a partir da fase 15: cubículos da fila escondem a cor até chegar à frente.
+- A partir do 39º andar, quatro colunas de cubículos.
+- Curva de dificuldade em dente de serra, calibrada pelo robô, que agora também ajusta o número de vagas.
+- Imagens das fases desenhadas por formas em `tools/desenhos/`.
+
 ## 0.2.0 — 2026-12-05
 
 - Visual sombrio: escritório no escuro, iluminado por lâmpadas que falham, com cones de luz e poeira no ar; luz âmbar na esteira; alerta vermelho quando ela aperta.

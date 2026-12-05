@@ -40,7 +40,7 @@ func _init(w: int = 0, h: int = 0, grade: PackedInt32Array = PackedInt32Array(),
 	for c in cols:
 		var col: Array = []
 		for cx in c:
-			col.append({"cor": int(cx["cor"]), "qtd": int(cx["qtd"])})
+			col.append({"cor": int(cx["cor"]), "qtd": int(cx["qtd"]), "secreta": bool(cx.get("secreta", false))})
 		colunas.append(col)
 	vagas = []
 	vagas.resize(n_vagas)
@@ -223,7 +223,7 @@ func arquivar_parados() -> Array[int]:
 		for c in colunas.size():
 			if colunas[c].size() < colunas[menor].size():
 				menor = c
-		colunas[menor].append({"cor": int(s["cor"]), "qtd": int(s["restante"])})
+		colunas[menor].append({"cor": int(s["cor"]), "qtd": int(s["restante"]), "secreta": false})
 		vagas[v] = null
 		livres.append(v)
 	return livres

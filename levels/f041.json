@@ -1,0 +1,29 @@
+{
+ "id": "f041",
+ "titulo": "Óculos",
+ "andar": 39,
+ "legenda": "Prova 041 — Óculos achados no arquivo morto. As lentes mostram outra sala.",
+ "en": {"legenda":"Exhibit 041 — Glasses found in the dead files. The lenses show a different room.","titulo":"Glasses"},
+ "cores": {"k":"seguranca","s":"ti","w":"limpeza"},
+ "pixels": [
+  "......................",
+  "..kkkkkkkk..kkkkkkkk..",
+  "kkkwwssssk..kwwsssskkk",
+  "..kwwsssskkkkwwssssk..",
+  "..kssssssk..kssssssk..",
+  "..kssssssk..kssssssk..",
+  "..kssssssk..kssssssk..",
+  "..kssssssk..kssssssk..",
+  "..kkkkkkkk..kkkkkkkk..",
+  "......................"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.64,"caixa_max":15,"caixa_min":7,"colunas":4,"secretas":0.34,"semente":411},
+ "colunas": [
+  [{"cor":"s","qtd":7},{"cor":"s","qtd":15},{"cor":"s","qtd":14}],
+  [{"cor":"w","qtd":8},{"cor":"k","qtd":15,"secreta":true},{"cor":"k","qtd":11,"secreta":true},{"cor":"k","qtd":4}],
+  [{"cor":"k","qtd":13},{"cor":"s","qtd":11},{"cor":"s","qtd":9,"secreta":true}],
+  [{"cor":"s","qtd":8},{"cor":"k","qtd":12},{"cor":"k","qtd":7}]
+ ],
+ "robo": {"aleatorio":0.87,"atento":1.0,"semente":414}
+}

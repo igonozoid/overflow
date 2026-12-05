@@ -28,6 +28,7 @@ godot --path .
 | Comando | O que faz |
 | --- | --- |
 | `godot --headless --path . -s tests/rodar.gd` | Testes das regras e de todas as fases |
+| `python3 tools/desenhos/fases_andar_40_39.py` | Desenha as imagens das fases 11 a 50 e grava os arquivos das fases |
 | `godot --headless --path . -s tools/gerar_fases.gd` | Gera os cubículos das fases e mede a dificuldade com o robô |
 | `godot --path . res://tools/captura.tscn -- 7 f7` | Joga a fase 7 sozinho e salva capturas em `tools/capturas/` |
 | `godot --path . res://tools/arte.tscn` | Gera o ícone (512, 192 e 1024) e o logo a partir do emblema |

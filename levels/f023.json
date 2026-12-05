@@ -1,0 +1,38 @@
+{
+ "id": "f023",
+ "titulo": "Cadeira Giratória",
+ "andar": 40,
+ "legenda": "Prova 023 — Cadeira giratória. Ainda está morna. Ninguém sentou.",
+ "en": {"legenda":"Exhibit 023 — A swivel chair. It's still warm. Nobody sat in it.","titulo":"Swivel Chair"},
+ "cores": {"a":"arquivo","k":"seguranca","p":"pesquisa"},
+ "pixels": [
+  "....kkkkkkkk....",
+  "....kppppppk....",
+  "....kppppppk....",
+  "....kppppppk....",
+  "....kppppppk....",
+  "....kppppppk....",
+  "....kppppppk....",
+  "....kppppppk....",
+  "....kkkkkkkk....",
+  "..kppppppppppk..",
+  "..kppppppppppk..",
+  "..kkkkkkkkkkkk..",
+  ".......kk.......",
+  ".......kk.......",
+  ".......kk.......",
+  ".......kk.......",
+  "......kkkk......",
+  "....kk.kk.kk....",
+  "..kk...kk...kk..",
+  "..a....ak....a.."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.77,"caixa_max":11,"caixa_min":5,"colunas":3,"secretas":0.23,"semente":231},
+ "colunas": [
+  [{"cor":"k","qtd":11},{"cor":"a","qtd":3},{"cor":"k","qtd":5},{"cor":"k","qtd":6},{"cor":"k","qtd":11,"secreta":true},{"cor":"p","qtd":9},{"cor":"p","qtd":3}],
+  [{"cor":"k","qtd":6},{"cor":"p","qtd":10},{"cor":"k","qtd":7},{"cor":"p","qtd":10},{"cor":"k","qtd":11},{"cor":"p","qtd":5}],
+  [{"cor":"k","qtd":7},{"cor":"p","qtd":11},{"cor":"p","qtd":6,"secreta":true},{"cor":"p","qtd":8},{"cor":"k","qtd":7}]
+ ],
+ "robo": {"aleatorio":0.73,"atento":1.0,"semente":231}
+}

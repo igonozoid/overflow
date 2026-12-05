@@ -1,0 +1,40 @@
+{
+ "id": "f036",
+ "titulo": "Porta 13",
+ "andar": 39,
+ "legenda": "Prova 036 — A porta da sala 13 não aparece na planta do prédio.",
+ "en": {"legenda":"Exhibit 036 — The door to room 13 isn't on the building's floor plan.","titulo":"Door 13"},
+ "cores": {"k":"seguranca","m":"almoxarifado","o":"marketing","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  "kkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkk",
+  "kkmmmmmmmmmmkk",
+  "kkmoooooooomkk",
+  "kkmoowowwwomkk",
+  "kkmoowooowomkk",
+  "kkmoowoowwomkk",
+  "kkmoowooowomkk",
+  "kkmoowowwwomkk",
+  "kkmoooooooomkk",
+  "kkmmmmmmmmmmkk",
+  "kkmoooooooomkk",
+  "kkmoooooooomkk",
+  "kkmooooooyymkk",
+  "kkmooooooyymkk",
+  "kkmoooooooomkk",
+  "kkmoooooooomkk",
+  "kkmoooooooomkk",
+  "kkmoooooooomkk",
+  "kkmmmmmmmmmmkk",
+  "kkmmmmmmmmmmkk"
+ ],
+ "vagas": 5,
+ "gerar": {"alvo":0.69,"caixa_max":14,"caixa_min":6,"colunas":4,"secretas":0.31,"semente":361},
+ "colunas": [
+  [{"cor":"o","qtd":12},{"cor":"m","qtd":8},{"cor":"o","qtd":9,"secreta":true},{"cor":"o","qtd":8},{"cor":"w","qtd":9,"secreta":true},{"cor":"o","qtd":14},{"cor":"m","qtd":9},{"cor":"k","qtd":4,"secreta":true}],
+  [{"cor":"k","qtd":9},{"cor":"m","qtd":6,"secreta":true},{"cor":"o","qtd":11,"secreta":true},{"cor":"k","qtd":7},{"cor":"m","qtd":9,"secreta":true},{"cor":"o","qtd":9},{"cor":"o","qtd":6},{"cor":"k","qtd":11},{"cor":"m","qtd":10}],
+  [{"cor":"k","qtd":11},{"cor":"k","qtd":11},{"cor":"k","qtd":11,"secreta":true},{"cor":"k","qtd":13},{"cor":"y","qtd":4},{"cor":"o","qtd":8,"secreta":true},{"cor":"k","qtd":7},{"cor":"k","qtd":14,"secreta":true}],
+  [{"cor":"o","qtd":14},{"cor":"m","qtd":10},{"cor":"o","qtd":9},{"cor":"k","qtd":6},{"cor":"w","qtd":6},{"cor":"m","qtd":10},{"cor":"o","qtd":1},{"cor":"m","qtd":8}]
+ ],
+ "robo": {"aleatorio":0.69,"atento":0.96,"semente":369}
+}

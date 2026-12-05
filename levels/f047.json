@@ -1,0 +1,36 @@
+{
+ "id": "f047",
+ "titulo": "Organograma Novo",
+ "andar": 39,
+ "legenda": "Prova 047 — Organograma atualizado. O seu cargo está numa caixa sozinha, sem linha.",
+ "en": {"legenda":"Exhibit 047 — The updated org chart. Your job title sits alone in a box, with no line.","titulo":"New Org Chart"},
+ "cores": {"b":"juridico","g":"financeiro","k":"seguranca","o":"marketing","r":"diretoria"},
+ "pixels": [
+  ".........rrrrr.........",
+  ".........rrrrr.........",
+  ".........rrrrr.........",
+  "...........k...........",
+  "...kkkkkkkkkkkkkkkkk...",
+  "...k.......k.......k...",
+  "...k.......k.......k...",
+  ".bbbbb...bbbbb...bbbbb.",
+  ".bbbbb...bbbbb...bbbbb.",
+  ".bbbbb...bbbbb...bbbbb.",
+  "...k...............k...",
+  "...k...............k...",
+  ".ggggg...........ggggg.",
+  ".ggggg...........ggggg.",
+  ".........ooooo.........",
+  ".........ooooo.........",
+  ".........ooooo........."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.51,"caixa_max":17,"caixa_min":7,"colunas":4,"secretas":0.38,"semente":471},
+ "colunas": [
+  [{"cor":"b","qtd":11},{"cor":"g","qtd":8}],
+  [{"cor":"o","qtd":1},{"cor":"k","qtd":13},{"cor":"r","qtd":6},{"cor":"b","qtd":5}],
+  [{"cor":"o","qtd":14},{"cor":"g","qtd":12,"secreta":true},{"cor":"k","qtd":14},{"cor":"k","qtd":1}],
+  [{"cor":"b","qtd":9},{"cor":"r","qtd":9,"secreta":true},{"cor":"b","qtd":12},{"cor":"b","qtd":8,"secreta":true}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":471}
+}

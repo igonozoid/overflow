@@ -3,7 +3,7 @@
  "titulo": "Elevador de Serviço",
  "andar": 40,
  "legenda": "Prova 010 — O elevador de serviço só tem um botão: descer.",
- "en": {"titulo": "Service Elevator", "legenda": "Exhibit 010 — The service elevator has only one button: down."},
+ "en": {"legenda":"Exhibit 010 — The service elevator has only one button: down.","titulo":"Service Elevator"},
  "cores": {"a":"arquivo","k":"seguranca","r":"diretoria","w":"limpeza","y":"operacoes"},
  "pixels": [
   "kkkkkkkkkkkkkk",

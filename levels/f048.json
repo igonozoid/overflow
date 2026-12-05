@@ -1,0 +1,41 @@
+{
+ "id": "f048",
+ "titulo": "Cartão de Ponto",
+ "andar": 39,
+ "legenda": "Prova 048 — Seu cartão de ponto. A entrada já está marcada para amanhã.",
+ "en": {"legenda":"Exhibit 048 — Your time card. Tomorrow's clock-in is already stamped.","titulo":"Time Card"},
+ "cores": {"a":"arquivo","b":"juridico","m":"almoxarifado","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "aaaaaaaaaaaaaa",
+  "ammmmmmmmmmmma",
+  "ammmmmmmmmmmma",
+  "ammmmmmmmmmmma",
+  "aaaaaaaaaaaaaa",
+  "awwwwwwwwwwwwa",
+  "aabbbbaabbbbaa",
+  "awwwwwwwwwwwwa",
+  "aabbbbaabbbbaa",
+  "awwwwwwwwwwwwa",
+  "aabbbbaabbbbaa",
+  "awwwwwwwwwwwwa",
+  "aarrrraarrrraa",
+  "awwwwwwwwwwwwa",
+  "aaaaaaaaaaaaaa",
+  "awwwwwwwwwwwwa",
+  "aaaaaaaaaaaaaa",
+  "awwwwwwwwwwwwa",
+  "aaaaaaaaaaaaaa",
+  "awwwwwwwwwwwwa",
+  "aaaaaaaaaaaaaa",
+  "aaaaaaaaaaaaaa"
+ ],
+ "vagas": 6,
+ "gerar": {"alvo":0.5,"caixa_max":17,"caixa_min":7,"colunas":4,"secretas":0.39,"semente":481},
+ "colunas": [
+  [{"cor":"w","qtd":7},{"cor":"m","qtd":9},{"cor":"w","qtd":11,"secreta":true},{"cor":"w","qtd":14},{"cor":"a","qtd":7,"secreta":true},{"cor":"w","qtd":14,"secreta":true}],
+  [{"cor":"a","qtd":15},{"cor":"a","qtd":14,"secreta":true},{"cor":"a","qtd":16},{"cor":"a","qtd":11,"secreta":true},{"cor":"a","qtd":10},{"cor":"w","qtd":16,"secreta":true}],
+  [{"cor":"m","qtd":15},{"cor":"b","qtd":14},{"cor":"m","qtd":2},{"cor":"r","qtd":8},{"cor":"b","qtd":10,"secreta":true},{"cor":"w","qtd":17}],
+  [{"cor":"a","qtd":9},{"cor":"m","qtd":10,"secreta":true},{"cor":"a","qtd":16},{"cor":"a","qtd":17},{"cor":"w","qtd":17,"secreta":true},{"cor":"a","qtd":11},{"cor":"a","qtd":18}]
+ ],
+ "robo": {"aleatorio":0.51,"atento":1.0,"semente":489}
+}

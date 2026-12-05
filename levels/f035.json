@@ -1,0 +1,37 @@
+{
+ "id": "f035",
+ "titulo": "Cadeado",
+ "andar": 39,
+ "legenda": "Prova 035 — O cadeado da sala 13. Por dentro, alguém bate de volta.",
+ "en": {"legenda":"Exhibit 035 — The padlock on room 13. From inside, someone knocks back.","titulo":"Padlock"},
+ "cores": {"a":"arquivo","k":"seguranca","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  "......aaa......",
+  "....aaaaaaa....",
+  "...aaaaaaaaa...",
+  "..aaa.....aaa..",
+  "..aa.......aa..",
+  ".aaa.......aaa.",
+  ".aaa.......aaa.",
+  ".yyyyyyyyyyyyy.",
+  ".ywwwwwwwwwwwy.",
+  ".yyyyyyyyyyyyy.",
+  ".yyyyyykyyyyyy.",
+  ".yyyyykkkyyyyy.",
+  ".yyyyykkkyyyyy.",
+  ".yyyyyykyyyyyy.",
+  ".yyyyyykyyyyyy.",
+  ".yyyyyykyyyyyy.",
+  ".yyyyyyyyyyyyy.",
+  ".yyyyyyyyyyyyy."
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.54,"caixa_max":14,"caixa_min":6,"colunas":4,"secretas":0.3,"semente":351},
+ "colunas": [
+  [{"cor":"y","qtd":6},{"cor":"a","qtd":12},{"cor":"y","qtd":8,"secreta":true},{"cor":"y","qtd":6},{"cor":"y","qtd":7,"secreta":true}],
+  [{"cor":"a","qtd":10},{"cor":"a","qtd":5},{"cor":"k","qtd":7},{"cor":"k","qtd":3,"secreta":true},{"cor":"y","qtd":11,"secreta":true}],
+  [{"cor":"y","qtd":7},{"cor":"y","qtd":8},{"cor":"y","qtd":12},{"cor":"y","qtd":7},{"cor":"y","qtd":8},{"cor":"y","qtd":13,"secreta":true},{"cor":"y","qtd":7,"secreta":true}],
+  [{"cor":"w","qtd":11},{"cor":"a","qtd":14,"secreta":true},{"cor":"y","qtd":7,"secreta":true},{"cor":"y","qtd":7},{"cor":"y","qtd":8,"secreta":true}]
+ ],
+ "robo": {"aleatorio":0.88,"atento":1.0,"semente":352}
+}

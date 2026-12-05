@@ -1,0 +1,37 @@
+{
+ "id": "f027",
+ "titulo": "Cacto da Mesa",
+ "andar": 39,
+ "legenda": "Prova 027 — Um cacto de mesa. Os espinhos crescem para dentro.",
+ "en": {"legenda":"Exhibit 027 — A desk cactus. The spines grow inward.","titulo":"Desk Cactus"},
+ "cores": {"g":"financeiro","h":"rh","m":"almoxarifado","o":"marketing","w":"limpeza"},
+ "pixels": [
+  "......ghg......",
+  ".....ggggg.....",
+  ".....ggggg.....",
+  ".....gwggg.ggg.",
+  ".ggg.ggggg.gwg.",
+  ".gwg.gggwg.ggg.",
+  ".ggg.ggggggggg.",
+  ".ggggggggggggg.",
+  ".gggggwggg.....",
+  ".....ggggg.....",
+  ".....gggwg.....",
+  ".....ggggg.....",
+  ".....ggggg.....",
+  "...mmmmmmmmm...",
+  "...mmmmmmmmm...",
+  "...ooooooooo...",
+  "....ooooooo....",
+  "....ooooooo....",
+  "..............."
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.73,"caixa_max":12,"caixa_min":5,"colunas":3,"secretas":0.25,"semente":271},
+ "colunas": [
+  [{"cor":"g","qtd":10},{"cor":"h","qtd":1},{"cor":"o","qtd":9},{"cor":"w","qtd":4,"secreta":true},{"cor":"g","qtd":8},{"cor":"w","qtd":1},{"cor":"g","qtd":9,"secreta":true}],
+  [{"cor":"m","qtd":10},{"cor":"m","qtd":1,"secreta":true},{"cor":"g","qtd":9},{"cor":"g","qtd":9},{"cor":"g","qtd":9},{"cor":"g","qtd":6},{"cor":"g","qtd":15}],
+  [{"cor":"o","qtd":10},{"cor":"m","qtd":7,"secreta":true},{"cor":"o","qtd":4},{"cor":"w","qtd":1},{"cor":"g","qtd":9},{"cor":"g","qtd":6,"secreta":true}]
+ ],
+ "robo": {"aleatorio":0.73,"atento":1.0,"semente":276}
+}

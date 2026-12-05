@@ -1,0 +1,31 @@
+{
+ "id": "f034",
+ "titulo": "Chave Mestra",
+ "andar": 39,
+ "legenda": "Prova 034 — A chave mestra. Abre todas as portas, menos a de saída.",
+ "en": {"legenda":"Exhibit 034 — The master key. It opens every door except the way out.","titulo":"Master Key"},
+ "cores": {"w":"limpeza","y":"operacoes"},
+ "pixels": [
+  ".....................",
+  ".....................",
+  "..wwyyy..............",
+  ".ywwyyyy.............",
+  "yyyy.yyyyyyyyyyyyyyy.",
+  "yyy...yyyyyyyyyyyyyy.",
+  "yyy...yyyyyyyyyyyyyy.",
+  "yyyy.yyyy......yy.yy.",
+  ".yyyyyyy.......yy.yy.",
+  "..yyyyy........yy.yy.",
+  "..................yy.",
+  "....................."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.65,"caixa_max":14,"caixa_min":6,"colunas":4,"secretas":0.3,"semente":341},
+ "colunas": [
+  [{"cor":"y","qtd":14},{"cor":"y","qtd":7,"secreta":true},{"cor":"y","qtd":15}],
+  [{"cor":"y","qtd":6},{"cor":"y","qtd":14}],
+  [{"cor":"w","qtd":4},{"cor":"y","qtd":13},{"cor":"y","qtd":13,"secreta":true}],
+  [{"cor":"y","qtd":13}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":341}
+}

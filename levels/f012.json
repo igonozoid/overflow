@@ -1,0 +1,33 @@
+{
+ "id": "f012",
+ "titulo": "Café da Copa",
+ "andar": 40,
+ "legenda": "Prova 012 — O café da copa. Está sempre quente, e ninguém nunca fez.",
+ "en": {"legenda":"Exhibit 012 — The breakroom coffee. Always hot, and nobody ever made it.","titulo":"Breakroom Coffee"},
+ "cores": {"a":"arquivo","m":"almoxarifado","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  ".....w.........",
+  "......w.w......",
+  ".....w...w.....",
+  "........w......",
+  "...............",
+  "...wwwwwwwww...",
+  "...wmmmmmmmw...",
+  "...wmmmmmmmwww.",
+  "...wwwwwwwww.w.",
+  "...wwrrrrrww.w.",
+  "...wwrrrrrww.w.",
+  "...wwrrrrrwwww.",
+  "...wwwwwwwww...",
+  "...wwwwwwwww...",
+  "..aaaaaaaaaaa.."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.89,"caixa_max":9,"caixa_min":4,"colunas":3,"secretas":0.0,"semente":121},
+ "colunas": [
+  [{"cor":"w","qtd":7},{"cor":"a","qtd":6},{"cor":"m","qtd":6},{"cor":"r","qtd":8},{"cor":"w","qtd":8},{"cor":"w","qtd":9}],
+  [{"cor":"a","qtd":5},{"cor":"w","qtd":8},{"cor":"r","qtd":7},{"cor":"w","qtd":7},{"cor":"w","qtd":5},{"cor":"w","qtd":7}],
+  [{"cor":"m","qtd":7},{"cor":"m","qtd":1},{"cor":"w","qtd":5},{"cor":"w","qtd":9}]
+ ],
+ "robo": {"aleatorio":0.89,"atento":1.0,"semente":123}
+}

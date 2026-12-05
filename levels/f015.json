@@ -1,0 +1,36 @@
+{
+ "id": "f015",
+ "titulo": "Luminária de Mesa",
+ "andar": 40,
+ "legenda": "Prova 015 — Luminária de mesa. Acende sozinha às 3h da manhã.",
+ "dica": "Fichas sigilosas: na fila, alguns cubículos escondem a cor até chegarem à frente.",
+ "en": {"dica":"Classified files: some cubicles in line hide their color until they reach the front.","legenda":"Exhibit 015 — A desk lamp. It turns itself on at 3 a.m.","titulo":"Desk Lamp"},
+ "cores": {"g":"financeiro","k":"seguranca","y":"operacoes"},
+ "pixels": [
+  ".................",
+  ".........g.......",
+  "........gggg.....",
+  ".......ggggggg...",
+  "......ggggggggg..",
+  ".......ggggggg...",
+  ".......kkgggyy...",
+  "......kk...gyy...",
+  "......kk.........",
+  ".....kk......y...",
+  ".....kk....y.....",
+  "....kk........y..",
+  ".....k......y....",
+  "......k........y.",
+  ".......k.........",
+  "..kkkkkkkkk......",
+  "..kkkkkkkkk......"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.76,"caixa_max":9,"caixa_min":4,"colunas":3,"secretas":0.18,"semente":151},
+ "colunas": [
+  [{"cor":"k","qtd":4},{"cor":"y","qtd":5},{"cor":"g","qtd":6},{"cor":"g","qtd":8},{"cor":"g","qtd":4}],
+  [{"cor":"y","qtd":4},{"cor":"g","qtd":6},{"cor":"k","qtd":7},{"cor":"g","qtd":8,"secreta":true},{"cor":"k","qtd":2}],
+  [{"cor":"k","qtd":6},{"cor":"k","qtd":6},{"cor":"k","qtd":8}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":151}
+}

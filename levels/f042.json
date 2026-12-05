@@ -1,0 +1,41 @@
+{
+ "id": "f042",
+ "titulo": "Gravata",
+ "andar": 39,
+ "legenda": "Prova 042 — A gravata do uniforme. Aperta um pouco mais a cada promoção.",
+ "en": {"legenda":"Exhibit 042 — The uniform tie. It gets a little tighter with every promotion.","titulo":"Necktie"},
+ "cores": {"r":"diretoria","w":"limpeza","y":"operacoes"},
+ "pixels": [
+  "wwrrrrrrrrww.",
+  ".wwrrrrrrww..",
+  "..wrrrrrrw...",
+  "...wrrrrw....",
+  "....rrrr.....",
+  "....rrrr.....",
+  "...rrrrrr....",
+  "...rrrrrr....",
+  "...rrryrr....",
+  "...rryyyr....",
+  "...rrryrr....",
+  "..rrrrrrrr...",
+  "..rrrrrrrr...",
+  "..rrrrrrrr...",
+  "..rrrrrrrr...",
+  ".rrrrrrrrrr..",
+  ".rrrrrrrrrr..",
+  "..rrrrrrrr...",
+  "...rrrrrr....",
+  "....rrrr.....",
+  ".....rr......",
+  "............."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.57,"caixa_max":16,"caixa_min":7,"colunas":4,"secretas":0.35,"semente":421},
+ "colunas": [
+  [{"cor":"y","qtd":5},{"cor":"r","qtd":11},{"cor":"r","qtd":13,"secreta":true}],
+  [{"cor":"w","qtd":10},{"cor":"r","qtd":13},{"cor":"r","qtd":8,"secreta":true},{"cor":"r","qtd":7,"secreta":true}],
+  [{"cor":"r","qtd":14},{"cor":"r","qtd":11,"secreta":true},{"cor":"r","qtd":12}],
+  [{"cor":"w","qtd":2},{"cor":"r","qtd":11,"secreta":true},{"cor":"r","qtd":13},{"cor":"r","qtd":16,"secreta":true}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":421}
+}

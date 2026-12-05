@@ -3,7 +3,7 @@
  "titulo": "Mascote Sorridente",
  "andar": 40,
  "legenda": "Prova 007 — O Vellinho, mascote da empresa. Sorri igual em todas as fotos.",
- "en": {"titulo": "Smiling Mascot", "legenda": "Exhibit 007 — Vellie, the company mascot. Same smile in every photo."},
+ "en": {"legenda":"Exhibit 007 — Vellie, the company mascot. Same smile in every photo.","titulo":"Smiling Mascot"},
  "cores": {"b":"juridico","k":"seguranca","r":"rh","y":"operacoes"},
  "pixels": [
   "....yyyyyy....",

@@ -1,0 +1,36 @@
+{
+ "id": "f019",
+ "titulo": "Fragmentadora",
+ "andar": 40,
+ "legenda": "Prova 019 — A fragmentadora. Nas tiras, sempre o mesmo nome.",
+ "en": {"legenda":"Exhibit 019 — The paper shredder. The strips always spell the same name.","titulo":"Paper Shredder"},
+ "cores": {"a":"arquivo","k":"seguranca","r":"diretoria","s":"ti","w":"limpeza"},
+ "pixels": [
+  "...wwwwwwwwww...",
+  "...waaaaaaaaw...",
+  "...wwwwwwwwww...",
+  "...waaaaaawww...",
+  "...wwwwwwwwww...",
+  "...wwwwwwwwww...",
+  ".kkkkkkkkkkkkkk.",
+  ".krrrrrrrrrrrrk.",
+  ".kkkkkkkkkkkkkk.",
+  ".kkkkkkkkkkkkkk.",
+  "..swswswswswss..",
+  "..swswswswswss..",
+  "..swswswswswss..",
+  "..swssswswswss..",
+  "..swssswswssss..",
+  "..swssssswssss..",
+  "..ssssssswssss..",
+  "..ssssssssssss.."
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.81,"caixa_max":10,"caixa_min":4,"colunas":3,"secretas":0.2,"semente":191},
+ "colunas": [
+  [{"cor":"k","qtd":6},{"cor":"k","qtd":7},{"cor":"a","qtd":5},{"cor":"w","qtd":6},{"cor":"w","qtd":6},{"cor":"w","qtd":5},{"cor":"k","qtd":9},{"cor":"w","qtd":6},{"cor":"w","qtd":5},{"cor":"s","qtd":4},{"cor":"s","qtd":9}],
+  [{"cor":"w","qtd":8},{"cor":"a","qtd":7},{"cor":"r","qtd":8},{"cor":"k","qtd":10},{"cor":"s","qtd":9},{"cor":"a","qtd":2},{"cor":"s","qtd":4,"secreta":true},{"cor":"k","qtd":1},{"cor":"s","qtd":8},{"cor":"w","qtd":8},{"cor":"s","qtd":9}],
+  [{"cor":"r","qtd":4},{"cor":"w","qtd":6},{"cor":"k","qtd":4},{"cor":"k","qtd":7,"secreta":true},{"cor":"w","qtd":9,"secreta":true},{"cor":"s","qtd":7},{"cor":"w","qtd":8},{"cor":"s","qtd":4},{"cor":"w","qtd":4},{"cor":"s","qtd":8},{"cor":"s","qtd":9,"secreta":true}]
+ ],
+ "robo": {"aleatorio":0.79,"atento":1.0,"semente":197}
+}

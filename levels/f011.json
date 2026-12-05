@@ -1,0 +1,29 @@
+{
+ "id": "f011",
+ "titulo": "Grampeador",
+ "andar": 40,
+ "legenda": "Prova 011 — O grampeador da recepção. Ninguém sabe o que ele grampeia à noite.",
+ "en": {"legenda":"Exhibit 011 — The front desk stapler. Nobody knows what it staples at night.","titulo":"Stapler"},
+ "cores": {"a":"arquivo","h":"rh","k":"seguranca","r":"diretoria","w":"limpeza"},
+ "pixels": [
+  "................",
+  "...rrrrrrrrrrr..",
+  "..rrrrrrrrrrrrr.",
+  ".rrrhhhhhhhrrrr.",
+  ".rrrrrrrrrrrrrr.",
+  ".rrrrrrrrrrrrrr.",
+  ".kkkkkkkkkkkwww.",
+  ".kkkkkkkkkkkwww.",
+  ".kkkkkkkkkkkkkk.",
+  ".kkkkkkkkkkkkkk.",
+  ".aaaaaaaaaaaaaaa"
+ ],
+ "vagas": 5,
+ "gerar": {"alvo":0.95,"caixa_max":9,"caixa_min":4,"colunas":3,"secretas":0.0,"semente":111},
+ "colunas": [
+  [{"cor":"w","qtd":5},{"cor":"r","qtd":5},{"cor":"k","qtd":7},{"cor":"a","qtd":5},{"cor":"r","qtd":9},{"cor":"k","qtd":6},{"cor":"r","qtd":7},{"cor":"k","qtd":9}],
+  [{"cor":"h","qtd":5},{"cor":"h","qtd":2},{"cor":"r","qtd":6},{"cor":"a","qtd":2},{"cor":"k","qtd":4},{"cor":"r","qtd":7}],
+  [{"cor":"r","qtd":8},{"cor":"w","qtd":1},{"cor":"a","qtd":8},{"cor":"r","qtd":9},{"cor":"r","qtd":8},{"cor":"k","qtd":8},{"cor":"k","qtd":9},{"cor":"k","qtd":7}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":111}
+}

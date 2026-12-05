@@ -1,0 +1,29 @@
+{
+ "id": "f022",
+ "titulo": "Saída de Emergência",
+ "andar": 40,
+ "legenda": "Prova 022 — A placa de saída. A seta aponta para a parede.",
+ "en": {"legenda":"Exhibit 022 — The exit sign. The arrow points at the wall.","titulo":"Emergency Exit"},
+ "cores": {"g":"financeiro","k":"seguranca","w":"limpeza"},
+ "pixels": [
+  "kkkkkkkkkkkkkkkkkkkk",
+  "kggggggggggggggggggk",
+  "kgggwwwgggggggwggggk",
+  "kgggwwwgggggggwwgggk",
+  "kggggwggggggggwwwggk",
+  "kgggwwwwgwwwwwwwwwgk",
+  "kgggwgggggggggwwwggk",
+  "kgggwgggggggggwwgggk",
+  "kggwgwggggggggwggggk",
+  "kgwgggwggggggggggggk",
+  "kkkkkkkkkkkkkkkkkkkk"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.78,"caixa_max":11,"caixa_min":5,"colunas":3,"secretas":0.22,"semente":221},
+ "colunas": [
+  [{"cor":"k","qtd":10},{"cor":"w","qtd":1,"secreta":true},{"cor":"k","qtd":10},{"cor":"k","qtd":7,"secreta":true},{"cor":"w","qtd":11},{"cor":"g","qtd":5},{"cor":"k","qtd":9,"secreta":true},{"cor":"g","qtd":8},{"cor":"g","qtd":11}],
+  [{"cor":"g","qtd":8},{"cor":"g","qtd":8},{"cor":"w","qtd":8},{"cor":"g","qtd":8,"secreta":true},{"cor":"k","qtd":10,"secreta":true},{"cor":"k","qtd":11},{"cor":"k","qtd":1},{"cor":"g","qtd":5,"secreta":true},{"cor":"g","qtd":6,"secreta":true},{"cor":"g","qtd":5}],
+  [{"cor":"w","qtd":3},{"cor":"g","qtd":9},{"cor":"w","qtd":9},{"cor":"g","qtd":7},{"cor":"w","qtd":6,"secreta":true},{"cor":"g","qtd":5},{"cor":"g","qtd":8},{"cor":"g","qtd":9},{"cor":"g","qtd":11,"secreta":true},{"cor":"g","qtd":11,"secreta":true}]
+ ],
+ "robo": {"aleatorio":0.82,"atento":1.0,"semente":223}
+}

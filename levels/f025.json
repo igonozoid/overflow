@@ -1,0 +1,37 @@
+{
+ "id": "f025",
+ "titulo": "Guarda-chuva",
+ "andar": 40,
+ "legenda": "Prova 025 — Esquecido no saguão. Pinga mesmo em dia de sol.",
+ "en": {"legenda":"Exhibit 025 — Left in the lobby. It drips even on sunny days.","titulo":"Umbrella"},
+ "cores": {"b":"juridico","k":"seguranca","s":"ti"},
+ "pixels": [
+  "...................",
+  "........bs.........",
+  ".....bbbbsbbb......",
+  "....bbbbbsbbbb.....",
+  "...bbsbbbsbbbsb....",
+  "...bbsbbbsbbbsb....",
+  "..bbbsbbbsbbbsbb...",
+  "..bbsbbbbsbbbbsb...",
+  ".bbbsbbbbsbbbbsbb..",
+  ".bbbsbbbbsbbbbsbb..",
+  "..bb..bb.kbb..bb...",
+  ".........k.........",
+  ".........k.........",
+  "...s.....k.........",
+  ".........k.....s...",
+  "......k..k.........",
+  "......kkkk.........",
+  "......kkk...s......",
+  "..................."
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.65,"caixa_max":12,"caixa_min":5,"colunas":3,"secretas":0.24,"semente":251},
+ "colunas": [
+  [{"cor":"s","qtd":3},{"cor":"s","qtd":3},{"cor":"b","qtd":7},{"cor":"k","qtd":6},{"cor":"b","qtd":10},{"cor":"b","qtd":10}],
+  [{"cor":"k","qtd":8},{"cor":"s","qtd":3},{"cor":"s","qtd":3},{"cor":"b","qtd":11},{"cor":"b","qtd":11,"secreta":true}],
+  [{"cor":"s","qtd":12},{"cor":"b","qtd":5},{"cor":"b","qtd":12,"secreta":true},{"cor":"b","qtd":12},{"cor":"b","qtd":8},{"cor":"b","qtd":5}]
+ ],
+ "robo": {"aleatorio":0.94,"atento":1.0,"semente":264}
+}

@@ -674,8 +674,14 @@ func _desenha_colunas() -> void:
 		for k in range(atras, 0, -1):
 			var cx: Dictionary = col[k]
 			var rr := Rect2(rc.position + Vector2(k * 5.0, rc.size.y - 10.0 + k * 22.0), Vector2(rc.size.x - k * 10.0, 26.0))
-			var cor := Paleta.cor(r.cores[cx["cor"]]).darkened(0.25 + 0.12 * k)
 			draw_rect(rr, Color("232833"))
+			if cx.get("secreta", false):
+				# Ficha sigilosa: pasta parda com tarja, sem cor nem símbolo.
+				draw_rect(rr.grow(-4), Color("3a3530").darkened(0.12 * k))
+				draw_rect(Rect2(rr.position + Vector2(6, rr.size.y * 0.5 - 2), Vector2(rr.size.x - 12, 4)), Color(0.55, 0.12, 0.12, 0.9))
+				Desenho.texto(self, Config.fonte_titulo, rr.get_center() + Vector2(0, -1), "?", 14, Color("c9c4b8"), false)
+				continue
+			var cor := Paleta.cor(r.cores[cx["cor"]]).darkened(0.25 + 0.12 * k)
 			draw_rect(rr.grow(-4), cor)
 			if Config.simbolos:
 				Desenho.marca(self, Paleta.simbolo(r.cores[cx["cor"]]), rr.get_center() + Vector2(0, 2), 5.0, cor.darkened(0.5))

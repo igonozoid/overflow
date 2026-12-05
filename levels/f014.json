@@ -1,0 +1,35 @@
+{
+ "id": "f014",
+ "titulo": "Mouse do Computador",
+ "andar": 40,
+ "legenda": "Prova 014 — Um mouse com fio. O fio não está ligado em nada.",
+ "en": {"legenda":"Exhibit 014 — A corded mouse. The cord isn't plugged into anything.","titulo":"Computer Mouse"},
+ "cores": {"a":"arquivo","k":"seguranca","s":"ti"},
+ "pixels": [
+  "......kkkk...",
+  "......k......",
+  "......k......",
+  "......k......",
+  ".....aka.....",
+  "...aaakaaa...",
+  "..aaasssaaa..",
+  "..aaasssaaa..",
+  ".aaaaakaaaaa.",
+  ".akkkkkkkkka.",
+  ".aaaaaaaaaaa.",
+  ".aaaaaaaaaaa.",
+  ".aaaaaaaaaaa.",
+  "..aaaaaaaaa..",
+  "..aaaaaaaaa..",
+  "...aaaaaaa...",
+  ".....aaa....."
+ ],
+ "vagas": 3,
+ "gerar": {"alvo":0.87,"caixa_max":9,"caixa_min":4,"colunas":3,"secretas":0.0,"semente":141},
+ "colunas": [
+  [{"cor":"a","qtd":8},{"cor":"a","qtd":6},{"cor":"k","qtd":4},{"cor":"k","qtd":1},{"cor":"a","qtd":6},{"cor":"a","qtd":9},{"cor":"a","qtd":9},{"cor":"a","qtd":5}],
+  [{"cor":"a","qtd":4},{"cor":"s","qtd":4},{"cor":"k","qtd":5},{"cor":"a","qtd":8},{"cor":"a","qtd":5},{"cor":"a","qtd":8}],
+  [{"cor":"k","qtd":7},{"cor":"k","qtd":2},{"cor":"a","qtd":6},{"cor":"s","qtd":2},{"cor":"a","qtd":8},{"cor":"a","qtd":7},{"cor":"a","qtd":4}]
+ ],
+ "robo": {"aleatorio":0.93,"atento":1.0,"semente":145}
+}

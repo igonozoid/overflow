@@ -1,0 +1,35 @@
+{
+ "id": "f033",
+ "titulo": "Gráfico em Queda",
+ "andar": 39,
+ "legenda": "Prova 033 — Gráfico de produtividade. Desce até sair do papel.",
+ "en": {"legenda":"Exhibit 033 — Productivity chart. It falls until it leaves the paper.","titulo":"Falling Chart"},
+ "cores": {"g":"financeiro","k":"seguranca","o":"marketing","r":"diretoria"},
+ "pixels": [
+  "k...................",
+  "k...................",
+  "k.o.................",
+  "k.goo...............",
+  "k.gg.o..gg..........",
+  "k.gg.googg..........",
+  "k.gg.gg.og..........",
+  "k.gg.gg.go..........",
+  "k.gg.gg.ggoog.......",
+  "k.gg.gg.gg.go.......",
+  "k.gg.gg.gg.ggoo.....",
+  "k.gg.gg.gg.gg.ro....",
+  "k.gg.gg.gg.gg.rroo..",
+  "k.gg.gg.gg.gg.rr.ro.",
+  "k.gg.gg.gg.gg.rr.rr.",
+  "kkkkkkkkkkkkkkkkkkkk"
+ ],
+ "vagas": 4,
+ "gerar": {"alvo":0.66,"caixa_max":14,"caixa_min":6,"colunas":4,"secretas":0.29,"semente":331},
+ "colunas": [
+  [{"cor":"o","qtd":10},{"cor":"g","qtd":9,"secreta":true},{"cor":"g","qtd":7,"secreta":true}],
+  [{"cor":"k","qtd":7},{"cor":"g","qtd":9,"secreta":true},{"cor":"g","qtd":9}],
+  [{"cor":"k","qtd":10},{"cor":"r","qtd":10},{"cor":"k","qtd":12},{"cor":"g","qtd":11}],
+  [{"cor":"o","qtd":7},{"cor":"g","qtd":8,"secreta":true},{"cor":"k","qtd":6},{"cor":"g","qtd":7},{"cor":"g","qtd":14}]
+ ],
+ "robo": {"aleatorio":1.0,"atento":1.0,"semente":331}
+}
