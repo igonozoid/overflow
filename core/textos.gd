@@ -15,6 +15,7 @@ const EN := {
 	"LOJA": "SHOP",
 	"SAIR": "QUIT",
 	"IDIOMA": "LANGUAGE",
+	"CONFIGURAÇÕES": "SETTINGS",
 	"TORRE CENTRAL": "CENTRAL TOWER",
 	"40 andares acima da rua. 13 abaixo. Você desce.": "40 floors above the street. 13 below. You are going down.",
 	"VOLTAR": "BACK",

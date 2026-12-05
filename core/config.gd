@@ -63,9 +63,44 @@ func salva() -> void:
 	mudou.emit()
 
 
+## Vibra. No Android, pede a vibração com uso "mídia" (como jogos e vídeos):
+## o Input.vibrate_handheld do Godot usa o uso "toque", que muitos celulares
+## descartam quando a vibração ao toque está desligada nas configurações.
 func vibra(ms: int) -> void:
-	if vibrar:
-		Input.vibrate_handheld(ms)
+	if not vibrar:
+		return
+	ms = maxi(ms, 25)
+	if _vibrador == null and not _vibrador_falhou and OS.get_name() == "Android":
+		_prepara_vibrador()
+	if _vibrador != null:
+		var efeito = _efeito_classe.createOneShot(ms, 255)
+		var atributos = _atributos_classe.createForUsage(19)  # VibrationAttributes.USAGE_MEDIA
+		if efeito != null and atributos != null:
+			_vibrador.vibrate(efeito, atributos)
+			return
+	Input.vibrate_handheld(ms)
+
+
+var _vibrador = null
+var _vibrador_falhou := false
+var _efeito_classe = null
+var _atributos_classe = null
+
+
+func _prepara_vibrador() -> void:
+	_vibrador_falhou = true
+	if not Engine.has_singleton("AndroidRuntime"):
+		return
+	var atividade = Engine.get_singleton("AndroidRuntime").getActivity()
+	if atividade == null:
+		return
+	_efeito_classe = JavaClassWrapper.wrap("android.os.VibrationEffect")
+	_atributos_classe = JavaClassWrapper.wrap("android.os.VibrationAttributes")
+	_vibrador = atividade.getSystemService("vibrator")
+	if _vibrador == null or _efeito_classe == null or _atributos_classe == null:
+		_vibrador = null
+		return
+	_vibrador_falhou = false
 
 
 func arquiva_prova(id: String) -> void:
@@ -97,3 +132,16 @@ func gastar(item: String) -> bool:
 static func andar_da_fase(indice: int) -> int:
 	var a := 40 - indice / 25
 	return a if a > 0 else a - 1
+
+
+## Margens da área segura (entalhe da câmera em cima, barra de gestos
+## embaixo) em unidades da tela lógica. Zero no computador.
+static func margens_seguras(vp: Viewport) -> Vector2:
+	var tela := DisplayServer.screen_get_size()
+	if tela.y <= 0 or OS.has_feature("pc"):
+		return Vector2.ZERO
+	var segura := DisplayServer.get_display_safe_area()
+	var escala := vp.get_visible_rect().size.y / float(tela.y)
+	var topo := maxf(0.0, segura.position.y) * escala
+	var baixo := maxf(0.0, float(tela.y - segura.end.y)) * escala
+	return Vector2(minf(topo, 80.0), minf(baixo, 60.0))

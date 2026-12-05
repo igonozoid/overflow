@@ -7,6 +7,7 @@ const Jogo := preload("res://game/jogo.gd")
 const Resultado := preload("res://ui/resultado.gd")
 const Mapa := preload("res://ui/mapa.gd")
 const Loja := preload("res://ui/loja.gd")
+const Configuracoes := preload("res://ui/configuracoes.gd")
 
 var fases: PackedStringArray
 var _tela: Node
@@ -33,6 +34,10 @@ func _notification(what: int) -> void:
 
 
 func _voltar() -> void:
+	for filho in get_children():
+		if filho.get_script() == Configuracoes:
+			filho.fechar()
+			return
 	if _tela is Menu:
 		get_tree().quit()
 		return
@@ -64,11 +69,10 @@ func _menu() -> void:
 	m.predio.connect(_mapa)
 	m.loja.connect(_loja)
 	m.sair.connect(func(): get_tree().quit())
-	m.idioma.connect(func():
-		Config.idioma = Textos.proximo()
-		Config.salva()
-		Textos.aplicar(Config.idioma)
-		_menu())
+	m.configuracoes.connect(func():
+		var c := Configuracoes.new()
+		c.fechou.connect(func(mudou_idioma): if mudou_idioma: _menu())
+		add_child(c))
 	_troca(m)
 
 

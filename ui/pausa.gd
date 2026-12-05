@@ -5,6 +5,8 @@ signal reiniciar
 signal menu
 signal mudou
 
+const Configuracoes := preload("res://ui/configuracoes.gd")
+
 
 func _ready() -> void:
 	layer = 8
@@ -29,19 +31,13 @@ func _ready() -> void:
 	var rein := Tema.botao(tr("REINICIAR FASE"))
 	rein.pressed.connect(func(): _fecha(); reiniciar.emit())
 	caixa.add_child(rein)
-	for op in [["som", tr("SOM")], ["vibrar", tr("VIBRAÇÃO")], ["simbolos", tr("SÍMBOLOS DAS CORES")], ["efeitos_tela", tr("EFEITOS DE TELA")]]:
-		var b := Tema.botao("", 320, 18)
-		b.custom_minimum_size.y = 48
-		var chave: String = op[0]
-		var nome: String = op[1]
-		var atualiza := func(): b.text = "%s: %s" % [nome, tr("LIGADO") if Config.get(chave) else tr("DESLIGADO")]
-		atualiza.call()
-		b.pressed.connect(func():
-			Config.set(chave, not Config.get(chave))
-			Config.salva()
-			atualiza.call()
-			mudou.emit())
-		caixa.add_child(b)
+	var conf := Tema.botao(tr("CONFIGURAÇÕES"))
+	conf.pressed.connect(func():
+		var c := Configuracoes.new()
+		c.mudou.connect(func(): mudou.emit())
+		c.fechou.connect(func(_l): mudou.emit())
+		add_child(c))
+	caixa.add_child(conf)
 	var m := Tema.botao("MENU")
 	m.pressed.connect(func(): _fecha(); menu.emit())
 	caixa.add_child(m)

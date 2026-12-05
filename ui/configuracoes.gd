@@ -1,0 +1,68 @@
+extends CanvasLayer
+## Configurações: idioma, som, vibração, símbolos das cores e efeitos de tela.
+## Abre por cima do menu ou da pausa.
+
+signal fechou(mudou_idioma: bool)
+signal mudou
+
+var _mudou_idioma := false
+var _caixa: VBoxContainer
+
+
+func _ready() -> void:
+	layer = 9
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var fundo := ColorRect.new()
+	fundo.color = Color(0.02, 0.03, 0.05, 0.92)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fundo)
+	_caixa = VBoxContainer.new()
+	_caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_caixa.alignment = BoxContainer.ALIGNMENT_CENTER
+	_caixa.add_theme_constant_override("separation", 14)
+	fundo.add_child(_caixa)
+	_monta()
+
+
+func _monta() -> void:
+	for filho in _caixa.get_children():
+		filho.queue_free()
+	_caixa.add_child(Tema.rotulo(tr("CONFIGURAÇÕES"), 32, Color("8fd9c2"), Config.fonte_titulo))
+	var lingua := Tema.botao("%s: %s" % [tr("IDIOMA"), Textos.NOMES[Textos.atual()]], 360, 18)
+	lingua.custom_minimum_size.y = 52
+	lingua.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	lingua.pressed.connect(func():
+		Config.idioma = Textos.proximo()
+		Textos.aplicar(Config.idioma)
+		Config.salva()
+		_mudou_idioma = true
+		_monta.call_deferred())
+	_caixa.add_child(lingua)
+	for op in [["som", "SOM"], ["vibrar", "VIBRAÇÃO"], ["simbolos", "SÍMBOLOS DAS CORES"], ["efeitos_tela", "EFEITOS DE TELA"]]:
+		var b := Tema.botao("", 360, 18)
+		b.custom_minimum_size.y = 52
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var chave: String = op[0]
+		var nome: String = tr(op[1])
+		var atualiza := func(): b.text = "%s: %s" % [nome, tr("LIGADO") if Config.get(chave) else tr("DESLIGADO")]
+		atualiza.call()
+		b.pressed.connect(func():
+			Config.set(chave, not Config.get(chave))
+			Config.salva()
+			atualiza.call()
+			if chave == "vibrar" and Config.vibrar:
+				Config.vibra(60)
+			mudou.emit())
+		_caixa.add_child(b)
+	var esp := Control.new()
+	esp.custom_minimum_size = Vector2(0, 16)
+	_caixa.add_child(esp)
+	var volta := Tema.botao(tr("VOLTAR"), 360, 20)
+	volta.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	volta.pressed.connect(fechar)
+	_caixa.add_child(volta)
+
+
+func fechar() -> void:
+	fechou.emit(_mudou_idioma)
+	queue_free()

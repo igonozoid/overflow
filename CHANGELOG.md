@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-05
+
+- Tela de Configurações no menu e na pausa: idioma, som, vibração, símbolos das cores e efeitos de tela.
+- Vibração no Android pelo canal de mídia: funciona mesmo com a vibração ao toque desligada no celular.
+- Margens da área segura (entalhe e barra de gestos) na fase.
+- Projeto preparado para iPhone: preset iOS, ícone de 1024 px, tela de abertura e guia em `docs/IOS.md`.
+
 ## 0.3.0 — 2026-12-05
 
 - 40 fases novas (11 a 50): o fim do 40º andar e o 39º inteiro, com legendas em português e inglês.

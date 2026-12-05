@@ -46,4 +46,6 @@ O GitHub Actions gera o APK e o build de Linux só quando acionado à mão (aba 
 - `audio/` sons sintetizados por código
 - `levels/` fases em JSON (esquema em `core/fase.gd`)
 
+iPhone: veja [docs/IOS.md](docs/IOS.md).
+
 Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) · [SCOPE](SCOPE.md) · [DECISIONS](DECISIONS.md) · [TASKS](TASKS.md) · [QUALITY_GATES](QUALITY_GATES.md) · [CHANGELOG](CHANGELOG.md)

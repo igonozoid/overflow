@@ -6,7 +6,7 @@ signal jogar
 signal predio
 signal loja
 signal sair
-signal idioma
+signal configuracoes
 
 const Fundo := preload("res://gfx/fundo.gd")
 const PosProcesso := preload("res://gfx/pos_processo.gd")
@@ -73,10 +73,10 @@ func _ready() -> void:
 	linha2.alignment = BoxContainer.ALIGNMENT_CENTER
 	linha2.add_theme_constant_override("separation", 10)
 	caixa.add_child(linha2)
-	var lingua := Tema.botao("%s: %s" % [tr("IDIOMA"), Textos.NOMES[Textos.atual()]], 220, 14)
-	lingua.custom_minimum_size.y = 44
-	lingua.pressed.connect(func(): idioma.emit())
-	linha2.add_child(lingua)
+	var conf := Tema.botao(tr("CONFIGURAÇÕES"), 220, 16)
+	conf.custom_minimum_size.y = 44
+	conf.pressed.connect(func(): configuracoes.emit())
+	linha2.add_child(conf)
 	var sai := Tema.botao(tr("SAIR"), 110, 16)
 	sai.custom_minimum_size.y = 44
 	sai.pressed.connect(func(): sair.emit())

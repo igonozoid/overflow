@@ -114,11 +114,14 @@ func _layout() -> void:
 	tela = get_viewport_rect().size
 	var w := tela.x
 	var h := tela.y
-	col_y = h - 196.0
+	var seguro := Config.margens_seguras(get_viewport())
+	if _hud:
+		_hud.offset.y = seguro.x
+	col_y = h - 196.0 - seguro.y
 	est_y = col_y - 108.0
 	_fundo.tamanho = tela
 	_fundo.piso_y = est_y - 22.0
-	var area := Rect2(20, 176, w - 40, est_y - 176 - 36)
+	var area := Rect2(20, 176 + seguro.x, w - 40, est_y - 176 - seguro.x - 36)
 	cel = floorf(minf(minf(area.size.x / r.largura, area.size.y / r.altura), 40.0))
 	tam_func = clampf(cel * 1.3, 20.0, 40.0)
 	origem = area.get_center() - Vector2(r.largura, r.altura) * cel * 0.5
@@ -613,7 +616,7 @@ func continuar() -> void:
 
 func _desenha_topo(ci: Node2D) -> void:
 	var f := Config.fonte
-	ci.draw_rect(Rect2(0, 0, tela.x, 92), Color(0.03, 0.035, 0.05, 0.88))
+	ci.draw_rect(Rect2(0, -120, tela.x, 212), Color(0.03, 0.035, 0.05, 0.88))
 	ci.draw_rect(Rect2(0, 92, tela.x, 2), Color("2d3442"))
 	ci.draw_string(f, Vector2(20, 38), tr("ANDAR %d") % fase.andar, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fd9c2"))
 	ci.draw_string(Config.fonte_titulo, Vector2(20, 70), tr("FASE %d") % numero, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("e9e6df"))
