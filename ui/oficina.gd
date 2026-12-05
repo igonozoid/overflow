@@ -75,6 +75,7 @@ func _monta_painel() -> void:
 	t.text = "DEV"
 	v.add_child(t)
 	for par in [
+		["Editor de fases", _editor],
 		["Vencer esta fase", _vencer],
 		["Próxima fase", func(): _ir(_atual() + 1)],
 		["Fase anterior", func(): _ir(maxi(0, _atual() - 1))],
@@ -106,6 +107,17 @@ func _monta_painel() -> void:
 	ir.focus_mode = Control.FOCUS_NONE
 	ir.pressed.connect(func(): _ir(int(_campo.value) - 1))
 	linha.add_child(ir)
+
+
+func _editor() -> void:
+	_painel.visible = false
+	get_tree().paused = false
+	var e = load("res://ui/editor.gd").new()
+	e.jogar.connect(func(f):
+		var m := _main()
+		if m:
+			m.jogar_fase(f))
+	get_tree().root.add_child(e)
 
 
 func _alterna() -> void:

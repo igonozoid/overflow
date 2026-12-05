@@ -109,6 +109,17 @@ func _jogar(i: int) -> void:
 	_troca(j)
 
 
+## Joga uma fase avulsa (do editor), sem mexer no progresso.
+func jogar_fase(f: Fase) -> void:
+	Anuncios.banner(false)
+	var j := Jogo.new()
+	j.iniciar(f, 0)
+	j.terminou.connect(func(_venceu): _menu())
+	j.pediu_menu.connect(_menu)
+	j.pediu_reinicio.connect(func(): jogar_fase(f))
+	_troca(j)
+
+
 func _fim(i: int, f: Fase, venceu: bool) -> void:
 	var premio := 0
 	if venceu:
