@@ -49,6 +49,8 @@ var _fundo: Node2D
 var _pos: CanvasLayer
 var _hud: CanvasLayer
 var _particulas: Node2D
+## Funcionários e cubículos em voo ficam numa camada própria, acima de tudo.
+var _atores: Node2D
 
 
 func iniciar(f: Fase, n: int) -> void:
@@ -65,7 +67,12 @@ func _ready() -> void:
 	_fundo = Fundo.new()
 	add_child(_fundo)
 	_grade = GradeVista.new()
+	_grade.z_index = -1
 	add_child(_grade)
+	_atores = Node2D.new()
+	_atores.z_index = 10
+	_atores.draw.connect(_desenha_atores)
+	add_child(_atores)
 	_particulas = Node2D.new()
 	_particulas.z_index = 20
 	add_child(_particulas)
@@ -141,6 +148,7 @@ func _process(delta: float) -> void:
 	_confere_fim()
 	_atualiza_tensao()
 	queue_redraw()
+	_atores.queue_redraw()
 
 
 func _atualiza_voos(dt: float) -> void:
@@ -402,25 +410,34 @@ func _pausar() -> void:
 # ------------------------------------------------------------- desenho
 
 func _draw() -> void:
-	var sacode := Vector2.ZERO
-	if _tremor > 0.0:
-		sacode = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 7.0 * _tremor
-	draw_set_transform(sacode)
+	draw_set_transform(_sacode())
 	_desenha_topo()
 	_desenha_esteira()
 	_desenha_colunas()
 	_desenha_dica()
+	draw_set_transform(Vector2.ZERO)
+
+
+func _sacode() -> Vector2:
+	if _tremor <= 0.0:
+		return Vector2.ZERO
+	return Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 7.0 * _tremor
+
+
+func _desenha_atores() -> void:
+	var a := _atores
+	a.draw_set_transform(_sacode())
 	# Funcionários, de trás para a frente.
-	trabalhadores.sort_custom(func(a, b): return a["pos"].y < b["pos"].y)
+	trabalhadores.sort_custom(func(x, y): return x["pos"].y < y["pos"].y)
 	for t in trabalhadores:
-		Desenho.funcionario(self, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"])
+		Desenho.funcionario(a, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"])
 	for voo in _voos:
 		var de: Rect2 = voo["de"]
 		var para: Rect2 = rect_vagas[voo["vaga"]]
 		var k := ease(clampf(voo["t"], 0.0, 1.0), -2.0)
 		var rr := Rect2(de.position.lerp(para.position, k) + Vector2(0, -sin(k * PI) * 40.0), de.size.lerp(para.size, k))
-		Desenho.cubiculo(self, rr, voo["depto"], voo["n"], Config.fonte, 0.5)
-	draw_set_transform(Vector2.ZERO)
+		Desenho.cubiculo(a, rr, voo["depto"], voo["n"], Config.fonte, 0.5)
+	a.draw_set_transform(Vector2.ZERO)
 
 
 func _desenha_topo() -> void:
