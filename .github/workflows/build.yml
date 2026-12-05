@@ -1,14 +1,13 @@
-# Compila OverFlow para Linux e Android a cada push.
+# Compila OverFlow para Linux e Android.
 # Roda os testes das regras antes de exportar.
 # Android: sem os secrets de assinatura, gera um APK de depuração (instalável
 # por sideload). Com ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_ALIAS e
 # ANDROID_KEYSTORE_PASSWORD, gera o APK de release assinado.
 name: build
 
+# Só roda quando pedido à mão (aba Actions > build > Run workflow), para não
+# gastar os minutos gratuitos de Actions da conta a cada push.
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
 
 env:
@@ -118,6 +117,7 @@ jobs:
 
       - name: Publicar Release (tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
+        # Rodando à mão a partir de uma tag v*, também publica o Release.
         uses: softprops/action-gh-release@v2
         with:
           files: build/dist/*

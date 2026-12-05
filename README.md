@@ -32,7 +32,7 @@ godot --path .
 | `godot --path . res://tools/captura.tscn -- 7 f7` | Joga a fase 7 sozinho e salva capturas em `tools/capturas/` |
 | `godot --headless --path . -s tools/icone.gd` | Gera os ícones |
 
-O GitHub Actions gera o APK de teste e o build de Linux a cada push (aba Actions, artefato `OverFlow-builds`).
+O GitHub Actions gera o APK e o build de Linux só quando acionado à mão (aba Actions > build > Run workflow), para poupar os minutos gratuitos.
 
 ## Estrutura
 
