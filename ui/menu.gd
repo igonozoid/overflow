@@ -29,7 +29,8 @@ func _ready() -> void:
 	_fundo.piso_y = _tela.y - 300
 	_fundo.marca = false
 	add_child(_fundo)
-	_rect_predio = Rect2(_tela.x * 0.5 - 120, 262, 240, _tela.y - 262 - 330)
+	var topo_predio := 262.0 + Config.margens_seguras(get_viewport()).x * 0.6
+	_rect_predio = Rect2(_tela.x * 0.5 - 120, topo_predio, 240, _tela.y - topo_predio - 330 - Config.margens_seguras(get_viewport()).y)
 	_predio = Predio.new()
 	_predio.area = _rect_predio
 	_predio.indice_fase = Config.fase
@@ -38,7 +39,8 @@ func _ready() -> void:
 	var logo := Logo.new()
 	logo.tamanho_fonte = 78
 	logo.subtitulo = "VELLUM CORP"
-	logo.position = Vector2(0, 26)
+	var seguro := Config.margens_seguras(get_viewport())
+	logo.position = Vector2(0, 26 + seguro.x * 0.6)
 	logo.size = Vector2(_tela.x, 220)
 	add_child(logo)
 	add_child(PosProcesso.new())
@@ -49,7 +51,7 @@ func _ready() -> void:
 	caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	caixa.alignment = BoxContainer.ALIGNMENT_END
 	caixa.add_theme_constant_override("separation", 10)
-	caixa.offset_bottom = -40
+	caixa.offset_bottom = -40 - seguro.y
 	ui.add_child(caixa)
 	var n := mini(Config.fase, total_fases - 1) + 1
 	var andar := Config.andar_da_fase(Config.fase)
@@ -77,7 +79,7 @@ func _ready() -> void:
 	conf.custom_minimum_size.y = 44
 	conf.pressed.connect(func(): configuracoes.emit())
 	linha2.add_child(conf)
-	var sai := Tema.botao(tr("SAIR"), 110, 16)
+	var sai := Tema.botao_perigo(tr("SAIR"), 110, 16)
 	sai.custom_minimum_size.y = 44
 	sai.pressed.connect(func(): sair.emit())
 	linha2.add_child(sai)
@@ -107,7 +109,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	_desenha_clipes(self, Vector2(_tela.x - 20, 30))
+	_desenha_clipes(self, Vector2(_tela.x - 20, 30 + Config.margens_seguras(get_viewport()).x))
 	_passantes.sort_custom(func(a, b): return a["y"] < b["y"])
 	for p in _passantes:
 		Desenho.funcionario(self, Vector2(p["x"], p["y"]), 26, p["depto"], p["passo"], signf(p["vel"]), "")

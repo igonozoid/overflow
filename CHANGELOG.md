@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-05
+
+- Margem segura mínima no celular: espaço para a câmera em cima e para a barra de gestos embaixo, em todas as telas.
+- Botão Sair em vermelho no menu.
+- Configurações › Sobre: versão do jogo e dados da IGNF, com atalhos para e-mail, WhatsApp e site.
+
 ## 0.3.1 — 2026-12-05
 
 - Tela de Configurações no menu e na pausa: idioma, som, vibração, símbolos das cores e efeitos de tela.

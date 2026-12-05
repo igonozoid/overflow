@@ -22,8 +22,9 @@ func _ready() -> void:
 	ui.layer = 3
 	add_child(ui)
 	var caixa := VBoxContainer.new()
-	caixa.position = Vector2(30, 40)
-	caixa.size = Vector2(_tela.x - 60, _tela.y - 80)
+	var seguro := Config.margens_seguras(get_viewport())
+	caixa.position = Vector2(30, 40 + seguro.x)
+	caixa.size = Vector2(_tela.x - 60, _tela.y - 80 - seguro.x - seguro.y)
 	caixa.add_theme_constant_override("separation", 14)
 	ui.add_child(caixa)
 	caixa.add_child(Tema.rotulo(tr("ALMOXARIFADO"), 32, Color("8fd9c2"), Config.fonte_titulo))
@@ -84,4 +85,4 @@ func _atualiza() -> void:
 
 
 func _draw() -> void:
-	Menu._desenha_clipes(self, Vector2(_tela.x - 30, 60))
+	Menu._desenha_clipes(self, Vector2(_tela.x - 30, 60 + Config.margens_seguras(get_viewport()).x))

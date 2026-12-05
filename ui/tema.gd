@@ -53,6 +53,17 @@ static func botao(texto: String, largura: float = 300.0, tam: int = 24) -> Butto
 	return b
 
 
+## Botão de ação destrutiva ou de saída: vermelho.
+static func botao_perigo(texto: String, largura: float = 300.0, tam: int = 24) -> Button:
+	var b := botao(texto, largura, tam)
+	b.add_theme_stylebox_override("normal", _caixa(Color("5a1a1c"), Color("b83a3a")))
+	b.add_theme_stylebox_override("hover", _caixa(Color("6e2023"), Color("e04848")))
+	b.add_theme_stylebox_override("pressed", _caixa(Color("3a1012"), Color("e04848")))
+	b.add_theme_color_override("font_color", Color("f2d6d6"))
+	b.add_theme_color_override("font_pressed_color", Color("ffb3b3"))
+	return b
+
+
 static func rotulo(texto: String, tam: int = 22, cor: Color = Color("e9e6df"), fonte: Font = null) -> Label:
 	var l := Label.new()
 	l.text = texto

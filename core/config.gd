@@ -136,12 +136,18 @@ static func andar_da_fase(indice: int) -> int:
 
 ## Margens da área segura (entalhe da câmera em cima, barra de gestos
 ## embaixo) em unidades da tela lógica. Zero no computador.
+const MARGEM_TOPO := 34.0
+const MARGEM_BAIXO := 24.0
+
+
 static func margens_seguras(vp: Viewport) -> Vector2:
 	var tela := DisplayServer.screen_get_size()
 	if tela.y <= 0 or OS.has_feature("pc"):
-		return Vector2.ZERO
+		return Vector2(MARGEM_TOPO, MARGEM_BAIXO) if OS.has_feature("mobile") else Vector2.ZERO
 	var segura := DisplayServer.get_display_safe_area()
 	var escala := vp.get_visible_rect().size.y / float(tela.y)
 	var topo := maxf(0.0, segura.position.y) * escala
 	var baixo := maxf(0.0, float(tela.y - segura.end.y)) * escala
-	return Vector2(minf(topo, 80.0), minf(baixo, 60.0))
+	# Margem mínima mesmo quando o aparelho não informa: câmera em cima,
+	# barra de gestos embaixo.
+	return Vector2(clampf(topo, MARGEM_TOPO, 90.0), clampf(baixo, MARGEM_BAIXO, 70.0))

@@ -5,6 +5,8 @@ extends CanvasLayer
 signal fechou(mudou_idioma: bool)
 signal mudou
 
+const Sobre := preload("res://ui/sobre.gd")
+
 var _mudou_idioma := false
 var _caixa: VBoxContainer
 
@@ -54,6 +56,11 @@ func _monta() -> void:
 				Config.vibra(60)
 			mudou.emit())
 		_caixa.add_child(b)
+	var sobre := Tema.botao(tr("SOBRE"), 360, 18)
+	sobre.custom_minimum_size.y = 52
+	sobre.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	sobre.pressed.connect(func(): add_child(Sobre.new()))
+	_caixa.add_child(sobre)
 	var esp := Control.new()
 	esp.custom_minimum_size = Vector2(0, 16)
 	_caixa.add_child(esp)

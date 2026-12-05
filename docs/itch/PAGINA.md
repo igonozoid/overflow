@@ -36,3 +36,9 @@ Cada arquivo concluído vira uma **prova** do que a empresa esconde.
 **Versão 0.1 (teste):** 10 fases, Android, Windows e Linux. Feito em Godot 4.7, todo desenhado e sintetizado por código.
 
 Código: https://github.com/igonozoid/overflow
+
+## Rodapé da descrição (desenvolvedor)
+
+Desenvolvido por **IGNF Projetos e Serviços de Engenharia LTDA** (IGNF LAB)
+CNPJ 46.896.045/0001-97 · Teutônia/RS
+Contato: contato@ignf.com.br · WhatsApp (51) 98101-6345 · https://ignf.com.br/ignf-lab/
