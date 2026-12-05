@@ -62,7 +62,7 @@ func _init() -> void:
 
 ## JSON legível: uma linha por linha de pixels e por coluna.
 func _json(d: Dictionary) -> String:
-	var ordem := ["id", "titulo", "andar", "legenda", "dica", "cores", "pixels", "vagas", "gerar", "colunas", "robo"]
+	var ordem := ["id", "titulo", "andar", "legenda", "dica", "en", "cores", "pixels", "vagas", "gerar", "colunas", "robo"]
 	var partes: PackedStringArray = []
 	for k in ordem:
 		if not d.has(k):

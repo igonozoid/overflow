@@ -9,6 +9,7 @@ func _init() -> void:
 	_teste_bolsao_fechado()
 	_teste_vitoria()
 	_teste_overflow()
+	_teste_vantagens()
 	_teste_fases()
 	print("FALHAS: %d" % falhas if falhas else "Todos os testes passaram.")
 	quit(1 if falhas else 0)
@@ -72,6 +73,34 @@ func _teste_overflow() -> void:
 	r2.despachar(0)
 	r2.resolver_instantaneo()
 	_confere(r2.venceu(), "ordem certa vence")
+
+
+func _teste_vantagens() -> void:
+	var d := _grade(["aaa", "aba", "aaa"], "ab")
+	var cols := [[{"cor": 1, "qtd": 1}], [{"cor": 0, "qtd": 8}]]
+	var r := Regras.new(d[0], d[1], d[2], ["rh", "ti"], cols, 1)
+	r.despachar(0)
+	r.resolver_instantaneo()
+	_confere(r.sem_saida(), "travou antes da vantagem")
+	var livres := r.arquivar_parados()
+	_confere(livres.size() == 1 and not r.sem_saida(), "Arquivo Morto libera a vaga")
+	r.despachar(1)
+	r.resolver_instantaneo()
+	r.despachar(0)
+	r.resolver_instantaneo()
+	_confere(r.venceu(), "depois do Arquivo Morto dá para vencer")
+	var r2 := Regras.new(d[0], d[1], d[2], ["rh", "ti"], cols, 1)
+	r2.despachar(0)
+	r2.resolver_instantaneo()
+	r2.adicionar_vaga()
+	r2.despachar(1)
+	r2.resolver_instantaneo()
+	_confere(r2.venceu(), "Temporário (+1 vaga) destrava")
+	var f := Fase.carregar("f010.json")
+	var r3 := f.regras()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	_confere(r3.reestruturar(rng), "Reestruturação acha ordem com saída")
 
 
 func _teste_fases() -> void:

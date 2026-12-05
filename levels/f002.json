@@ -4,6 +4,7 @@
  "andar": 40,
  "legenda": "Prova 002 — Crachá provisório. A foto não é de ninguém do quadro.",
  "dica": "A esteira tem 5 vagas. Se ela encher sem trabalho possível, é OVERFLOW.",
+ "en": {"titulo": "Temporary Badge", "legenda": "Exhibit 002 — A temporary badge. The photo matches no one on staff.", "dica": "The belt has 5 slots. If it fills up with no work left to do, it's OVERFLOW."},
  "cores": {"k":"seguranca","r":"diretoria","y":"operacoes"},
  "pixels": [
   "...rrr...",

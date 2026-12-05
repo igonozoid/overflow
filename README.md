@@ -30,7 +30,7 @@ godot --path .
 | `godot --headless --path . -s tests/rodar.gd` | Testes das regras e de todas as fases |
 | `godot --headless --path . -s tools/gerar_fases.gd` | Gera os cubículos das fases e mede a dificuldade com o robô |
 | `godot --path . res://tools/captura.tscn -- 7 f7` | Joga a fase 7 sozinho e salva capturas em `tools/capturas/` |
-| `godot --headless --path . -s tools/icone.gd` | Gera os ícones |
+| `godot --path . res://tools/arte.tscn` | Gera o ícone (512, 192 e 1024) e o logo a partir do emblema |
 | `godot --headless --path . res://tools/ouvir.tscn` | Salva a música e os efeitos em WAV em `tools/capturas/` |
 | `tools/apk.sh` (ou `tools/apk.sh instalar`) | Gera o APK aqui no computador e, com o celular no USB, instala nele |
 

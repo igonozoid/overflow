@@ -13,6 +13,8 @@ const GradeVista := preload("res://game/grade_vista.gd")
 const Fundo := preload("res://gfx/fundo.gd")
 const PosProcesso := preload("res://gfx/pos_processo.gd")
 const Pausa := preload("res://ui/pausa.gd")
+const Luz := preload("res://gfx/luz.gd")
+const ESCURO := Color(0.13, 0.14, 0.18)
 
 var fase: Fase
 var numero := 1
@@ -51,6 +53,16 @@ var _hud: CanvasLayer
 var _particulas: Node2D
 ## Funcionários e cubículos em voo ficam numa camada própria, acima de tudo.
 var _atores: Node2D
+## Camada de brilho: soma luz, sem a escuridão do escritório.
+var _brilho: Node2D
+var _topo: Node2D
+var _luz_arquivo: PointLight2D
+var _luz_esteira: PointLight2D
+var _luz_colunas: PointLight2D
+var _luz_alerta: PointLight2D
+var _poeira: CPUParticles2D
+var _botoes := {}
+var _rng := RandomNumberGenerator.new()
 
 
 func iniciar(f: Fase, n: int) -> void:
@@ -76,6 +88,21 @@ func _ready() -> void:
 	_particulas = Node2D.new()
 	_particulas.z_index = 20
 	add_child(_particulas)
+	var escuro := CanvasModulate.new()
+	escuro.color = ESCURO
+	add_child(escuro)
+	_luz_arquivo = Luz.criar(self, Vector2.ZERO, Color(0.78, 0.95, 0.88), 400, 1.6, 0.06)
+	_luz_esteira = Luz.criar(self, Vector2.ZERO, Color(1.0, 0.72, 0.42), 260, 0.9, 0.02)
+	_luz_colunas = Luz.criar(self, Vector2.ZERO, Color(0.55, 0.65, 0.85), 300, 0.85)
+	_luz_alerta = Luz.criar(self, Vector2.ZERO, Color(1.0, 0.12, 0.1), 360, 0.0)
+	var camada := CanvasLayer.new()
+	camada.layer = 1
+	add_child(camada)
+	_brilho = Node2D.new()
+	_brilho.material = Fx.material_aditivo()
+	_brilho.draw.connect(_desenha_brilho)
+	camada.add_child(_brilho)
+	_rng.randomize()
 	_pos = PosProcesso.new()
 	add_child(_pos)
 	_monta_hud()
@@ -91,9 +118,9 @@ func _layout() -> void:
 	est_y = col_y - 108.0
 	_fundo.tamanho = tela
 	_fundo.piso_y = est_y - 22.0
-	var area := Rect2(20, 104, w - 40, est_y - 104 - 46)
+	var area := Rect2(20, 176, w - 40, est_y - 176 - 36)
 	cel = floorf(minf(minf(area.size.x / r.largura, area.size.y / r.altura), 40.0))
-	tam_func = clampf(cel * 1.1, 16.0, 34.0)
+	tam_func = clampf(cel * 1.3, 20.0, 40.0)
 	origem = area.get_center() - Vector2(r.largura, r.altura) * cel * 0.5
 	origem = origem.floor()
 	_grade.fase = fase
@@ -113,17 +140,42 @@ func _layout() -> void:
 	rect_colunas.clear()
 	for k in nc:
 		rect_colunas.append(Rect2(w * 0.5 - totc * 0.5 + k * (cw + 14.0), col_y, cw, 84.0))
+	var centro_grade := origem + Vector2(r.largura, r.altura) * cel * 0.5
+	_luz_arquivo.position = centro_grade + Vector2(0, -20)
+	_luz_arquivo.texture_scale = maxf(r.largura, r.altura) * cel * 1.4 / 64.0
+	_luz_esteira.position = Vector2(w * 0.5, est_y + 40)
+	_luz_colunas.position = Vector2(w * 0.5, col_y + 70)
+	_luz_alerta.position = Vector2(w * 0.5, est_y + 40)
+	if _poeira:
+		_poeira.queue_free()
+	_poeira = Fx.poeira(_brilho, Rect2(0, 100, w, h - 100))
 
 
 func _monta_hud() -> void:
 	_hud = CanvasLayer.new()
 	_hud.layer = 3
 	add_child(_hud)
+	_topo = Node2D.new()
+	_topo.draw.connect(_desenha_hud)
+	_hud.add_child(_topo)
+	var largura := get_viewport_rect().size.x
 	var b := Tema.botao("II", 64, 24)
 	b.custom_minimum_size = Vector2(64, 56)
-	b.position = Vector2(get_viewport_rect().size.x - 78, 18)
+	b.position = Vector2(largura - 78, 18)
 	b.pressed.connect(_pausar)
 	_hud.add_child(b)
+	# Barra de vantagens, logo abaixo do topo.
+	var itens := ["temporario", "arquivo", "reestruturacao"]
+	var bw := (largura - 40.0 - 2 * 8.0) / 3.0
+	for k in itens.size():
+		var item: String = itens[k]
+		var bt := Tema.botao("", bw, 14)
+		bt.custom_minimum_size = Vector2(bw, 46)
+		bt.position = Vector2(20 + k * (bw + 8.0), 102)
+		bt.pressed.connect(func(): _usar(item))
+		_hud.add_child(bt)
+		_botoes[item] = bt
+	_atualiza_botoes()
 
 
 # ------------------------------------------------------------- tempo
@@ -149,6 +201,11 @@ func _process(delta: float) -> void:
 	_atualiza_tensao()
 	queue_redraw()
 	_atores.queue_redraw()
+	_brilho.queue_redraw()
+	_topo.queue_redraw()
+	for t in trabalhadores:
+		t["susto"] = maxf(0.0, float(t["susto"]) - delta * 5.0)
+	_luz_alerta.energy = _pos.tensao * (1.1 + 0.6 * sin(_tempo * 7.0))
 
 
 func _atualiza_voos(dt: float) -> void:
@@ -177,7 +234,7 @@ func _despacha_funcionarios(dt: float) -> void:
 		var pts := _caminho(i, v)
 		trabalhadores.append({
 			"vaga": v, "alvo": i, "depto": r.cores[r.celulas[i]], "pts": pts, "seg": 0, "f": 0.0,
-			"volta": false, "carga": "", "passo": randf() * TAU, "pos": pts[0], "dir": 1.0,
+			"volta": false, "carga": "", "passo": randf() * TAU, "pos": pts[0], "dir": 1.0, "susto": 0.0,
 		})
 
 
@@ -221,6 +278,8 @@ func _chegou(t: Dictionary) -> void:
 		_grade.queue_redraw()
 		var centro := origem + Vector2(i % r.largura + 0.5, i / r.largura + 0.5) * cel
 		Fx.farelo(_particulas, centro, t["depto"], cel)
+		Fx.faiscas(_brilho, centro, t["depto"], cel)
+		t["susto"] = 1.0
 		if _som_coleta <= 0.0:
 			Som.coleta()
 			_som_coleta = 0.06
@@ -239,6 +298,9 @@ func _chegou(t: Dictionary) -> void:
 		if r.entregar(v):
 			_pousou[v] = false
 			Fx.carimbo(_particulas, rect_vagas[v].get_center(), depto)
+			Fx.pulso(_brilho, rect_vagas[v].get_center(), depto)
+			Luz.criar(self, rect_vagas[v].get_center(), Paleta.clara(depto), 150, 1.6, 0.0, 0.45)
+			_pos.choque = maxf(_pos.choque, 0.18)
 			Som.tocar("livre", -3.0)
 			Config.vibra(18)
 
@@ -344,9 +406,11 @@ func _fim(venceu: bool) -> void:
 	if venceu:
 		Som.tocar("vitoria")
 		Fx.memorandos(_particulas, tela.x)
+		Luz.criar(self, _luz_arquivo.position, Color(0.85, 1.0, 0.95), 520, 2.2, 0.0, 1.4)
 		Config.vibra(30)
 	else:
 		Som.tocar("overflow")
+		Luz.criar(self, Vector2(tela.x * 0.5, est_y + 40), Color(1.0, 0.1, 0.08), 700, 3.0, 0.0, 1.2)
 		_pos.choque = 1.0
 		_tremor = 1.0
 		Config.vibra(120)
@@ -411,10 +475,8 @@ func _pausar() -> void:
 
 func _draw() -> void:
 	draw_set_transform(_sacode())
-	_desenha_topo()
 	_desenha_esteira()
 	_desenha_colunas()
-	_desenha_dica()
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -430,7 +492,7 @@ func _desenha_atores() -> void:
 	# Funcionários, de trás para a frente.
 	trabalhadores.sort_custom(func(x, y): return x["pos"].y < y["pos"].y)
 	for t in trabalhadores:
-		Desenho.funcionario(a, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"])
+		Desenho.funcionario(a, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"], t["susto"])
 	for voo in _voos:
 		var de: Rect2 = voo["de"]
 		var para: Rect2 = rect_vagas[voo["vaga"]]
@@ -440,13 +502,122 @@ func _desenha_atores() -> void:
 	a.draw_set_transform(Vector2.ZERO)
 
 
-func _desenha_topo() -> void:
+func _desenha_hud() -> void:
+	_desenha_topo(_topo)
+	_desenha_dica(_topo)
+	if not _despachou and numero == 1 and not rect_colunas.is_empty():
+		var rc := rect_colunas[0]
+		_desenha_mao(_topo, rc.position + Vector2(rc.size.x + 6, 70 + sin(_tempo * 5.0) * 8.0))
+
+
+## Camada de brilho: lâmpadas e cones de luz sobre o arquivo, a luz das
+## gravatas e dos olhos, o vermelho da esteira quando aperta.
+func _desenha_brilho() -> void:
+	var b := _brilho
+	b.draw_set_transform(_sacode())
+	var topo_grade := origem.y - 14.0
+	var largura_grade := r.largura * cel
+	var luz := clampf(_luz_arquivo.energy / 1.6, 0.1, 1.2)
+	for k in 2:
+		var cx := origem.x + largura_grade * (0.27 + 0.46 * k)
+		var tubo := Rect2(cx - 46, topo_grade - 6, 92, 5)
+		b.draw_rect(tubo, Color(0.75, 0.95, 0.88, 0.9 * luz))
+		for g in 4:
+			b.draw_rect(tubo.grow(3.0 + g * 4.0), Color(0.6, 0.9, 0.8, 0.05 * luz))
+		var base := origem.y + r.altura * cel + 30.0
+		var abre := largura_grade * 0.42
+		var cone := PackedVector2Array([Vector2(cx - 44, topo_grade), Vector2(cx + 44, topo_grade),
+				Vector2(cx + abre, base), Vector2(cx - abre, base)])
+		var cores := PackedColorArray([Color(0.6, 0.9, 0.8, 0.10 * luz), Color(0.6, 0.9, 0.8, 0.10 * luz),
+				Color(0.6, 0.9, 0.8, 0.0), Color(0.6, 0.9, 0.8, 0.0)])
+		b.draw_polygon(cone, cores)
+	# Luminária âmbar sobre a esteira.
+	var le := Vector2(tela.x * 0.5, est_y - 14)
+	b.draw_rect(Rect2(le - Vector2(60, 2), Vector2(120, 3)), Color(1.0, 0.7, 0.4, 0.5))
+	b.draw_polygon(PackedVector2Array([le + Vector2(-60, 0), le + Vector2(60, 0), le + Vector2(tela.x * 0.48, 92), le + Vector2(-tela.x * 0.48, 92)]),
+			PackedColorArray([Color(1, 0.65, 0.35, 0.07), Color(1, 0.65, 0.35, 0.07), Color(1, 0.65, 0.35, 0), Color(1, 0.65, 0.35, 0)]))
+	# Esteira apertada: as vagas sangram vermelho.
+	if _pos.tensao > 0.0:
+		var a: float = _pos.tensao * (0.25 + 0.15 * sin(_tempo * 7.0))
+		for vr in rect_vagas:
+			b.draw_rect(vr.grow(4), Color(1, 0.1, 0.08, a * 0.5))
+	# Números dos cubículos na esteira acendem quando trabalham.
+	for v in rect_vagas.size():
+		if _brilho_vaga[v] > 0.0:
+			b.draw_rect(rect_vagas[v].grow(2), Color(0.8, 1.0, 0.9, 0.18 * _brilho_vaga[v]))
+	for t in trabalhadores:
+		Desenho.funcionario_brilho(b, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"], t["susto"])
+	b.draw_set_transform(Vector2.ZERO)
+
+
+# ------------------------------------------------------------- vantagens
+
+func _atualiza_botoes() -> void:
+	var nomes := {"temporario": tr("+1 VAGA"), "arquivo": tr("ARQUIVAR"), "reestruturacao": tr("REORGANIZAR")}
+	for item in _botoes:
+		var n := int(Config.vantagens.get(item, 0))
+		var preco: int = Config.LOJA[item]["preco"]
+		_botoes[item].text = "%s  ×%d" % [nomes[item], n] if n > 0 else tr("%s  %d clipes") % [nomes[item], preco]
+
+
+func _usar(item: String) -> void:
+	if fim:
+		return
+	var ok := false
+	match item:
+		"temporario":
+			ok = r.vagas.size() < 8 and Config.gastar(item)
+			if ok:
+				_mais_vaga()
+		"arquivo":
+			var teste := r.copia().arquivar_parados()
+			ok = not teste.is_empty() and Config.gastar(item)
+			if ok:
+				for v in r.arquivar_parados():
+					_pousou[v] = false
+					Fx.pulso(_brilho, rect_vagas[v].get_center(), "arquivo")
+		"reestruturacao":
+			var antes := r.colunas.duplicate(true)
+			ok = r.reestruturar(_rng)
+			if ok and not Config.gastar(item):
+				r.colunas = antes
+				ok = false
+			if ok:
+				for rc in rect_colunas:
+					Fx.pulso(_brilho, rc.get_center(), "ti")
+	if ok:
+		Som.tocar("elevador", -6.0, 1.5)
+		Config.vibra(20)
+		_pos.choque = maxf(_pos.choque, 0.3)
+	else:
+		Som.tocar("negado", -4.0)
+	_atualiza_botoes()
+
+
+func _mais_vaga() -> void:
+	var v := r.adicionar_vaga()
+	_espera_vaga.append(0.0)
+	_pousou.append(false)
+	_brilho_vaga.append(1.0)
+	_layout()
+	Fx.pulso(_brilho, rect_vagas[v].get_center(), "limpeza")
+
+
+## Depois do OVERFLOW: o Temporário abre mais uma vaga e o expediente continua.
+func continuar() -> void:
+	fim = false
+	_alertou = false
+	_mais_vaga()
+	_atualiza_botoes()
+
+
+func _desenha_topo(ci: Node2D) -> void:
 	var f := Config.fonte
-	draw_rect(Rect2(0, 0, tela.x, 92), Color(0.03, 0.035, 0.05, 0.88))
-	draw_rect(Rect2(0, 92, tela.x, 2), Color("2d3442"))
-	draw_string(f, Vector2(20, 38), "ANDAR %d" % fase.andar, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fd9c2"))
-	draw_string(Config.fonte_titulo, Vector2(20, 70), "FASE %d" % numero, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("e9e6df"))
-	draw_string(f, Vector2(150, 70), fase.titulo.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, tela.x - 250, 16, Color("8a93a6"))
+	ci.draw_rect(Rect2(0, 0, tela.x, 92), Color(0.03, 0.035, 0.05, 0.88))
+	ci.draw_rect(Rect2(0, 92, tela.x, 2), Color("2d3442"))
+	ci.draw_string(f, Vector2(20, 38), tr("ANDAR %d") % fase.andar, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fd9c2"))
+	ci.draw_string(Config.fonte_titulo, Vector2(20, 70), tr("FASE %d") % numero, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("e9e6df"))
+	ci.draw_string(f, Vector2(150, 70), fase.titulo.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, tela.x - 250, 16, Color("8a93a6"))
 	# Barra de progresso do arquivo.
 	var total := 0
 	for g in fase.grade:
@@ -454,10 +625,10 @@ func _desenha_topo() -> void:
 			total += 1
 	var feito := 1.0 - float(r.restantes) / float(maxi(1, total))
 	var barra := Rect2(150, 34, tela.x - 250, 10)
-	draw_rect(barra, Color("1d222c"))
-	draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
+	ci.draw_rect(barra, Color("1d222c"))
+	ci.draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
 	if velocidade > 1.2:
-		Desenho.texto(self, f, Vector2(tela.x * 0.5, est_y - 30), ">> ACELERADO", 16, Color("8fd9c2", 0.8))
+		Desenho.texto(ci, f, Vector2(tela.x * 0.5, est_y - 30), tr(">> ACELERADO"), 16, Color("8fd9c2", 0.8))
 
 
 func _desenha_esteira() -> void:
@@ -477,7 +648,7 @@ func _desenha_esteira() -> void:
 		draw_rect(vr, Color("2d3442"), false, 2.0)
 		var s = r.vagas[v]
 		if s == null or not _pousou[v]:
-			Desenho.texto(self, Config.fonte, vr.get_center(), "VAGA", 13, Color(1, 1, 1, 0.12), false)
+			Desenho.texto(self, Config.fonte, vr.get_center(), tr("VAGA"), 13, Color(1, 1, 1, 0.12), false)
 			continue
 		var parado := not r.tem_trabalho(v) and int(s["fora"]) == 0
 		var n := int(s["restante"]) + int(s["fora"])
@@ -496,7 +667,7 @@ func _desenha_colunas() -> void:
 		draw_rect(Rect2(rc.position.x + rc.size.x * 0.5 - 2, rc.position.y + 30, 4, tela.y - rc.position.y), Color(1, 1, 1, 0.04))
 		if col.is_empty():
 			draw_rect(rc, Color(1, 1, 1, 0.04), false, 2.0)
-			Desenho.texto(self, Config.fonte, rc.get_center(), "VAZIO", 13, Color(1, 1, 1, 0.15), false)
+			Desenho.texto(self, Config.fonte, rc.get_center(), tr("VAZIO"), 13, Color(1, 1, 1, 0.15), false)
 			continue
 		# Os próximos cubículos aparecem atrás, como fichas empilhadas.
 		var atras := mini(col.size() - 1, 3)
@@ -515,29 +686,28 @@ func _desenha_colunas() -> void:
 		if not _despachou and c == 0 and numero == 1:
 			pulso = 0.5 + 0.5 * sin(_tempo * 5.0)
 		Desenho.cubiculo(self, rc, r.cores[frente["cor"]], frente["qtd"], Config.fonte, pulso)
-		if not _despachou and c == 0 and numero == 1:
-			_desenha_mao(rc.position + Vector2(rc.size.x + 6, 70 + sin(_tempo * 5.0) * 8.0))
 
 
-func _desenha_mao(p: Vector2) -> void:
-	draw_circle(p + Vector2(0, -26), 16 + sin(_tempo * 5.0) * 4.0, Color(1, 1, 1, 0.15), false, 2.0)
-	draw_rect(Rect2(p + Vector2(-5, -24), Vector2(10, 26)), Color("e9e6df"))
-	draw_rect(Rect2(p + Vector2(-9, -2), Vector2(22, 22)), Color("e9e6df"))
-	draw_rect(Rect2(p + Vector2(-9, 16), Vector2(22, 6)), Color("1b1f2a"))
+
+func _desenha_mao(ci: Node2D, p: Vector2) -> void:
+	ci.draw_circle(p + Vector2(0, -26), 16 + sin(_tempo * 5.0) * 4.0, Color(1, 1, 1, 0.25), false, 2.0)
+	ci.draw_rect(Rect2(p + Vector2(-5, -24), Vector2(10, 26)), Color("e9e6df"))
+	ci.draw_rect(Rect2(p + Vector2(-9, -2), Vector2(22, 22)), Color("e9e6df"))
+	ci.draw_rect(Rect2(p + Vector2(-9, 16), Vector2(22, 6)), Color("1b1f2a"))
 
 
-func _desenha_dica() -> void:
+func _desenha_dica(ci: Node2D) -> void:
 	if fase.dica == "" or _dica_alfa <= 0.0:
 		return
 	var f := Config.fonte
 	var largura := tela.x - 60
 	var linhas := _quebra(fase.dica, f, 16, largura - 30)
 	var alt := 16 + linhas.size() * 22
-	var caixa := Rect2(30, est_y - 40 - alt, largura, alt)
-	draw_rect(caixa, Color(0.93, 0.92, 0.86, 0.92 * _dica_alfa))
-	draw_rect(Rect2(caixa.position, Vector2(6, caixa.size.y)), Color(0.82, 0.24, 0.24, _dica_alfa))
+	var caixa := Rect2(30, est_y - 30 - alt, largura, alt)
+	ci.draw_rect(caixa, Color(0.93, 0.92, 0.86, 0.92 * _dica_alfa))
+	ci.draw_rect(Rect2(caixa.position, Vector2(6, caixa.size.y)), Color(0.82, 0.24, 0.24, _dica_alfa))
 	for k in linhas.size():
-		draw_string(f, caixa.position + Vector2(18, 26 + k * 22), linhas[k], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.1, 0.1, 0.12, _dica_alfa))
+		ci.draw_string(f, caixa.position + Vector2(18, 26 + k * 22), linhas[k], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.1, 0.1, 0.12, _dica_alfa))
 
 
 func _quebra(txt: String, f: Font, tam: int, largura: float) -> PackedStringArray:

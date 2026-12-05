@@ -5,6 +5,8 @@ extends Node2D
 var tamanho := Vector2(540, 960)
 var piso_y := 700.0
 var marca := true
+## As lâmpadas antigas do fundo; a fase usa as lâmpadas da camada de brilho.
+var lampadas := false
 var _falha := 0.0
 var _proxima := 3.0
 var _rng := RandomNumberGenerator.new()
@@ -52,6 +54,8 @@ func _draw() -> void:
 	if marca and Config.fonte_titulo:
 		var tam := int(w * 0.2)
 		Desenho.texto(self, Config.fonte_titulo, Vector2(w * 0.5, piso_y - 40), "VELLUM", tam, Color(1, 1, 1, 0.025), false)
+	if not lampadas:
+		return
 	# Lâmpadas.
 	var ligada := 1.0
 	if _falha > 0.0:

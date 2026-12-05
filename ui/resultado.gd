@@ -4,12 +4,14 @@ extends CanvasLayer
 signal seguir
 signal repetir
 signal menu
+signal continuar
 
 const Foto := preload("res://ui/foto.gd")
 
 var venceu := true
 var fase: Fase
 var ultima := false
+var premio := 0
 var _titulo: Label
 var _t := 0.0
 
@@ -29,7 +31,7 @@ func _ready() -> void:
 	caixa.add_theme_constant_override("separation", 16)
 	fundo.add_child(caixa)
 	if venceu:
-		caixa.add_child(Tema.rotulo("EXPEDIENTE CONCLUÍDO", 30, Color("8fd9c2"), Config.fonte_titulo))
+		caixa.add_child(Tema.rotulo(tr("EXPEDIENTE CONCLUÍDO"), 30, Color("8fd9c2"), Config.fonte_titulo))
 		var foto := Foto.new()
 		foto.fase = fase
 		foto.custom_minimum_size = Vector2(300, 340)
@@ -39,18 +41,30 @@ func _ready() -> void:
 		leg.custom_minimum_size = Vector2(440, 0)
 		leg.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		caixa.add_child(leg)
-		var b := Tema.botao("FIM DO TURNO" if ultima else "PRÓXIMA FASE")
+		if premio > 0:
+			caixa.add_child(Tema.rotulo(tr("+%d clipes") % premio, 20, Color("e8c76a"), Config.fonte_titulo))
+		var b := Tema.botao(tr("FIM DO TURNO") if ultima else tr("PRÓXIMA FASE"))
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(func(): seguir.emit())
 		caixa.add_child(b)
 	else:
 		_titulo = Tema.rotulo("OVERFLOW", 64, Color("e04848"), Config.fonte_titulo)
 		caixa.add_child(_titulo)
-		caixa.add_child(Tema.rotulo("A esteira de pendências transbordou.\nO RH foi notificado.", 18, Color("c9c4b8")))
+		caixa.add_child(Tema.rotulo(tr("A esteira de pendências transbordou.\nO RH foi notificado."), 18, Color("c9c4b8")))
 		var esp := Control.new()
 		esp.custom_minimum_size = Vector2(0, 20)
 		caixa.add_child(esp)
-		var b := Tema.botao("TENTAR DE NOVO")
+		var tem := int(Config.vantagens.get("temporario", 0))
+		var preco: int = Config.LOJA["temporario"]["preco"]
+		if tem > 0 or Config.clipes >= preco:
+			var txt := tr("CONTRATAR TEMPORÁRIO (×%d)") % tem if tem > 0 else tr("CONTRATAR TEMPORÁRIO · %d clipes") % preco
+			var cont := Tema.botao(txt, 420, 18)
+			cont.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			cont.add_theme_color_override("font_color", Color("8fd9c2"))
+			cont.pressed.connect(func(): continuar.emit())
+			caixa.add_child(cont)
+			caixa.add_child(Tema.rotulo(tr("Mais uma vaga na esteira, e o expediente continua."), 14, Color("8a93a6")))
+		var b := Tema.botao(tr("TENTAR DE NOVO"))
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(func(): repetir.emit())
 		caixa.add_child(b)

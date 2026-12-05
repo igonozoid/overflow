@@ -4,18 +4,18 @@ extends RefCounted
 ## símbolo próprio, para que dê para jogar sem distinguir as cores.
 
 const DEPARTAMENTOS := {
-	"financeiro": {"nome": "Financeiro", "cor": Color("3fa34d"), "simbolo": "losango"},
-	"juridico": {"nome": "Jurídico", "cor": Color("3b6fd8"), "simbolo": "quadrado"},
-	"rh": {"nome": "RH", "cor": Color("e0559a"), "simbolo": "circulo"},
-	"diretoria": {"nome": "Diretoria", "cor": Color("d23c3c"), "simbolo": "triangulo"},
-	"operacoes": {"nome": "Operações", "cor": Color("e8b931"), "simbolo": "barra"},
-	"ti": {"nome": "TI", "cor": Color("34c3d0"), "simbolo": "cruz"},
-	"marketing": {"nome": "Marketing", "cor": Color("ee7a2b"), "simbolo": "seta"},
-	"pesquisa": {"nome": "Pesquisa", "cor": Color("8a55d6"), "simbolo": "anel"},
-	"arquivo": {"nome": "Arquivo", "cor": Color("cdbb97"), "simbolo": "xis"},
-	"limpeza": {"nome": "Limpeza", "cor": Color("e6e9ee"), "simbolo": "ponto"},
-	"almoxarifado": {"nome": "Almoxarifado", "cor": Color("9a6646"), "simbolo": "meia_lua"},
-	"seguranca": {"nome": "Segurança", "cor": Color("4a5160"), "simbolo": "linhas"},
+	"financeiro": {"nome": "Financeiro", "cor": Color("3c9149"), "simbolo": "losango"},
+	"juridico": {"nome": "Jurídico", "cor": Color("3d66b8"), "simbolo": "quadrado"},
+	"rh": {"nome": "RH", "cor": Color("c04e86"), "simbolo": "circulo"},
+	"diretoria": {"nome": "Diretoria", "cor": Color("b83a3a"), "simbolo": "triangulo"},
+	"operacoes": {"nome": "Operações", "cor": Color("cfa437"), "simbolo": "barra"},
+	"ti": {"nome": "TI", "cor": Color("38a9b4"), "simbolo": "cruz"},
+	"marketing": {"nome": "Marketing", "cor": Color("cf6d2e"), "simbolo": "seta"},
+	"pesquisa": {"nome": "Pesquisa", "cor": Color("7a52b8"), "simbolo": "anel"},
+	"arquivo": {"nome": "Arquivo", "cor": Color("b3a586"), "simbolo": "xis"},
+	"limpeza": {"nome": "Limpeza", "cor": Color("c9ccd1"), "simbolo": "ponto"},
+	"almoxarifado": {"nome": "Almoxarifado", "cor": Color("875c42"), "simbolo": "meia_lua"},
+	"seguranca": {"nome": "Segurança", "cor": Color("464c5a"), "simbolo": "linhas"},
 }
 
 

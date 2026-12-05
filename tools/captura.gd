@@ -9,10 +9,18 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var fase := int(args[0]) if args.size() > 0 else 1
 	var pref := args[1] if args.size() > 1 else "cap"
+	if args.has("en"):
+		Textos.aplicar("en")
 	main = load("res://main.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(main)
 	await _espera(40)
 	await _foto(pref + "_menu")
+	main._mapa()
+	await _espera(20)
+	await _foto(pref + "_mapa")
+	main._loja()
+	await _espera(20)
+	await _foto(pref + "_loja")
 	main._jogar(fase - 1)
 	await _espera(30)
 	await _foto(pref + "_inicio")

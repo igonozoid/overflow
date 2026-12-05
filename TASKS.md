@@ -1,7 +1,9 @@
 # Tarefas
 
 ## Agora
-- [ ] Instalar o APK de teste num Android real e testar toque, vibração e recortes de tela
+- [x] APK testado no Infinix X6852 (Android 15)
+- [ ] Mais fases (andares 40 a 38)
+- [ ] Tradução de novos textos sempre em `core/textos.gd` e no campo "en" das fases
 
 ## M2 — Visual e sensação
 - [ ] Triturador animado na esteira

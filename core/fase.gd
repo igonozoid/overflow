@@ -60,6 +60,11 @@ func _ler(j: Dictionary) -> void:
 	legenda = str(j.get("legenda", ""))
 	dica = str(j.get("dica", ""))
 	n_vagas = int(j.get("vagas", 5))
+	# Textos no idioma atual, quando a fase tiver a tradução.
+	var lingua: Dictionary = j.get(TranslationServer.get_locale().substr(0, 2), {})
+	titulo = str(lingua.get("titulo", titulo))
+	legenda = str(lingua.get("legenda", legenda))
+	dica = str(lingua.get("dica", dica))
 	var cs: Dictionary = j.get("cores", {})
 	letras = []
 	deptos = []

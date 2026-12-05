@@ -3,6 +3,7 @@
  "titulo": "Disquete de Backup",
  "andar": 40,
  "legenda": "Prova 006 — Backup de 1994. Etiqueta: \"NÃO RESTAURAR\".",
+ "en": {"titulo": "Backup Floppy", "legenda": "Exhibit 006 — A backup from 1994. Label: \"DO NOT RESTORE\"."},
  "cores": {"a":"arquivo","b":"juridico","k":"seguranca","w":"limpeza"},
  "pixels": [
   "bbbbbbbbbbb.",

@@ -4,6 +4,7 @@
  "andar": 40,
  "legenda": "Prova 004 — O relógio de ponto marca a mesma hora há 11 anos.",
  "dica": "Segure o dedo na tela para acelerar o expediente.",
+ "en": {"titulo": "Time Clock", "legenda": "Exhibit 004 — The time clock has shown the same hour for 11 years.", "dica": "Hold your finger on the screen to speed up the shift."},
  "cores": {"k":"seguranca","r":"diretoria","w":"limpeza"},
  "pixels": [
   "...kkkkk...",

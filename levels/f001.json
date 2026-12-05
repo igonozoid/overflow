@@ -4,6 +4,7 @@
  "andar": 40,
  "legenda": "Prova 001 — A caneca do Funcionário do Mês. Ele não volta desde março.",
  "dica": "Toque num cubículo para despachar a equipe. Cada um só leva blocos da sua cor.",
+ "en": {"titulo": "Mug of the Month", "legenda": "Exhibit 001 — The Employee of the Month's mug. He hasn't been back since March.", "dica": "Tap a cubicle to dispatch its team. Each team only takes blocks of its own color."},
  "cores": {"b":"juridico","w":"limpeza"},
  "pixels": [
   "........",

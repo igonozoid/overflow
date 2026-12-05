@@ -6,11 +6,14 @@ extends RefCounted
 
 ## Bloco do arquivo com chanfro: base, sombra embaixo e luz em cima.
 static func bloco(ci: CanvasItem, r: Rect2, depto: String, simbolo: bool, alfa: float = 1.0) -> void:
-	var c := Paleta.cor(depto)
+	# Pequena variação de tom por posição, para o arquivo não parecer liso.
+	var ruido := fmod(absf(sin(r.position.x * 12.9898 + r.position.y * 78.233)) * 43758.5453, 1.0)
+	var c := Paleta.cor(depto).darkened(ruido * 0.12)
 	var e := maxf(1.0, floorf(r.size.x * 0.14))
 	ci.draw_rect(r, Color(Paleta.escura(depto), alfa))
 	ci.draw_rect(Rect2(r.position, Vector2(r.size.x, r.size.y - e)), Color(c, alfa))
 	ci.draw_rect(Rect2(r.position, Vector2(r.size.x, e)), Color(Paleta.clara(depto), alfa))
+	ci.draw_rect(Rect2(r.position + Vector2(r.size.x - e, e), Vector2(e, r.size.y - 2 * e)), Color(0, 0, 0, 0.18 * alfa))
 	if simbolo and r.size.x >= 13.0:
 		marca(ci, Paleta.simbolo(depto), r.get_center() - Vector2(0, e * 0.4), r.size.x * 0.22,
 				Color(Paleta.escura(depto), 0.75 * alfa))
@@ -49,41 +52,99 @@ static func marca(ci: CanvasItem, tipo: String, c: Vector2, s: float, cor: Color
 			ci.draw_circle(c, s * 0.45, cor)
 
 
-## Funcionário sem rosto: terno escuro, gravata na cor do departamento,
-## passo procedural (pernas em arco e cabeça balançando).
-static func funcionario(ci: CanvasItem, p: Vector2, tam: float, depto: String, passo: float, dir: float, carga: String) -> void:
+## Funcionário sem rosto, em silhueta escura de terno. Esqueleto simples
+## (ombro, cotovelo, quadril, joelho) animado por `passo`: pernas com joelho
+## que dobra, braços que balançam ao contrário das pernas, corpo inclinado
+## para a frente. Carregando, os dois braços sobem e seguram o bloco acima
+## da cabeça, e o passo fica mais pesado. `susto` (0..1) achata o corpo no
+## instante em que arranca o bloco.
+static func funcionario(ci: CanvasItem, p: Vector2, tam: float, depto: String, passo: float, dir: float,
+		carga: String, susto: float = 0.0) -> void:
 	var h := tam
-	var balanco := sin(passo) * h * 0.06
-	var perna := sin(passo) * h * 0.16
-	var terno := Color("566176")
-	var calca := Color("2f3646")
-	var pele := Color("ddd6c8")
-	var pes := p + Vector2(0, h * 0.5)
-	# Sombra no chão.
-	ci.draw_circle(pes + Vector2(0, h * 0.02), h * 0.22, Color(0, 0, 0, 0.35))
-	# Pernas.
-	var lw := maxf(1.0, h * 0.12)
-	ci.draw_line(p + Vector2(-h * 0.08, h * 0.15), pes + Vector2(-h * 0.08 + perna, 0), calca, lw)
-	ci.draw_line(p + Vector2(h * 0.08, h * 0.15), pes + Vector2(h * 0.08 - perna, 0), calca, lw)
-	# Tronco, com contorno escuro para destacar do fundo.
-	var tronco := Rect2(p + Vector2(-h * 0.2, -h * 0.22 + balanco), Vector2(h * 0.4, h * 0.42))
-	ci.draw_rect(tronco.grow(1.0), Color("0b0d12"))
-	ci.draw_rect(tronco, terno)
-	ci.draw_rect(Rect2(tronco.position, Vector2(tronco.size.x * 0.3, tronco.size.y)), terno.lightened(0.18))
-	# Camisa e gravata.
-	var gola := tronco.position + Vector2(h * 0.2, 0)
-	ci.draw_colored_polygon(PackedVector2Array([gola + Vector2(-h * 0.08, 0), gola + Vector2(h * 0.08, 0), gola + Vector2(0, h * 0.12)]), Color("d9d6cf"))
-	ci.draw_colored_polygon(PackedVector2Array([gola + Vector2(-h * 0.035, h * 0.02), gola + Vector2(h * 0.035, h * 0.02),
-			gola + Vector2(h * 0.05, h * 0.3), gola + Vector2(0, h * 0.36), gola + Vector2(-h * 0.05, h * 0.3)]), Paleta.cor(depto))
-	# Cabeça lisa, levemente virada para onde anda.
-	var cab := p + Vector2(dir * h * 0.03, -h * 0.36 + balanco * 1.3)
-	ci.draw_circle(cab, h * 0.15 + 1.0, Color("0b0d12"))
-	ci.draw_circle(cab, h * 0.15, pele)
-	ci.draw_circle(cab + Vector2(dir * h * 0.05, -h * 0.03), h * 0.05, Color(1, 1, 1, 0.25))
-	# Carga: o bloco erguido acima da cabeça.
-	if carga != "":
-		var b := h * 0.38
-		bloco(ci, Rect2(cab + Vector2(-b * 0.5, -h * 0.18 - b), Vector2(b, b)), carga, false)
+	var carregando := carga != ""
+	var fase := passo
+	var s := sin(fase)
+	var c := cos(fase)
+	var pulo := absf(c) * h * (0.035 if carregando else 0.05)
+	var achata := 1.0 - susto * 0.18
+	var incl := dir * h * (0.03 if carregando else 0.06)
+	var terno := Color("1a1d25")
+	var terno_luz := Color("323846")
+	var pele := Color("cfcac0")
+	var chao := p + Vector2(0, h * 0.5)
+	var quadril := p + Vector2(incl * 0.3, h * 0.1 - pulo)
+	var ombro := p + Vector2(incl, (-h * 0.2 - pulo) * achata)
+	# Sombra no chão, menor quando o corpo sobe.
+	ci.draw_set_transform(chao, 0.0, Vector2(1.0, 0.35))
+	ci.draw_circle(Vector2.ZERO, h * (0.26 - pulo / h * 0.6), Color(0, 0, 0, 0.45))
+	ci.draw_set_transform(Vector2.ZERO)
+	var lw := maxf(1.5, h * 0.11)
+	# Pernas: a de trás primeiro, mais escura.
+	for lado: float in [-1.0, 1.0]:
+		var avanco: float = s * lado * h * 0.17
+		var joelho := quadril + Vector2(avanco * 0.6 + dir * h * 0.02, h * 0.2 - maxf(0.0, -c * lado) * h * 0.04)
+		var pe := Vector2(quadril.x + avanco, chao.y - maxf(0.0, c * lado) * h * 0.06)
+		var cor := terno if lado > 0 else terno.darkened(0.3)
+		ci.draw_polyline(PackedVector2Array([quadril + Vector2(lado * h * 0.05, 0), joelho, pe]), cor, lw)
+		ci.draw_line(pe, pe + Vector2(dir * h * 0.08, 0), Color("0b0c10"), lw * 0.9)
+	# Tronco: trapézio de ombros largos, com luz de borda de um lado.
+	var meia_ombro := h * 0.19
+	var meia_cintura := h * 0.13
+	var tronco := PackedVector2Array([ombro + Vector2(-meia_ombro, 0), ombro + Vector2(meia_ombro, 0),
+			quadril + Vector2(meia_cintura, 0), quadril + Vector2(-meia_cintura, 0)])
+	ci.draw_colored_polygon(tronco, terno)
+	ci.draw_line(ombro + Vector2(-dir * meia_ombro, 0), quadril + Vector2(-dir * meia_cintura, 0), terno_luz, maxf(1.0, h * 0.04))
+	# Gola e gravata.
+	ci.draw_colored_polygon(PackedVector2Array([ombro + Vector2(-h * 0.06, 0), ombro + Vector2(h * 0.06, 0), ombro + Vector2(0, h * 0.1)]), Color("c9c5bc"))
+	ci.draw_colored_polygon(PackedVector2Array([ombro + Vector2(-h * 0.025, h * 0.02), ombro + Vector2(h * 0.025, h * 0.02),
+			ombro + Vector2(h * 0.04, h * 0.22), ombro + Vector2(0, h * 0.27), ombro + Vector2(-h * 0.04, h * 0.22)]), Paleta.escura(depto))
+	# Cabeça lisa.
+	var cab := ombro + Vector2(dir * h * 0.02, -h * 0.15)
+	ci.draw_circle(cab, h * 0.13, Color("0b0c10"))
+	ci.draw_circle(cab, h * 0.12, pele)
+	ci.draw_circle(cab + Vector2(-dir * h * 0.035, h * 0.03), h * 0.08, pele.darkened(0.25))
+	ci.draw_circle(cab + Vector2(dir * h * 0.04, -h * 0.04), h * 0.035, Color(1, 1, 1, 0.35))
+	# Braços.
+	var bw := maxf(1.2, h * 0.085)
+	for lado: float in [-1.0, 1.0]:
+		var raiz := ombro + Vector2(lado * meia_ombro * 0.9, h * 0.02)
+		var cot: Vector2
+		var mao: Vector2
+		if carregando:
+			cot = raiz + Vector2(lado * h * 0.1, -h * 0.12)
+			mao = cab + Vector2(lado * h * 0.13, -h * 0.2)
+		else:
+			var ang: float = -s * lado * 0.55
+			cot = raiz + Vector2(sin(ang) * h * 0.16, cos(ang) * h * 0.16)
+			mao = cot + Vector2(sin(ang * 1.4 + dir * 0.3) * h * 0.15, cos(ang * 1.4) * h * 0.15)
+		var cor := terno if lado * dir > 0 else terno.darkened(0.25)
+		ci.draw_polyline(PackedVector2Array([raiz, cot, mao]), cor, bw)
+		ci.draw_circle(mao, bw * 0.55, pele.darkened(0.15))
+	# Carga: o bloco seguro acima da cabeça.
+	if carregando:
+		var b := h * 0.36
+		bloco(ci, Rect2(cab + Vector2(-b * 0.5, -h * 0.2 - b), Vector2(b, b)), carga, false)
+
+
+## Parte que brilha do funcionário (desenhada na camada de brilho, sem a
+## escuridão do escritório): gravata acesa e dois pontos no lugar dos olhos.
+static func funcionario_brilho(ci: CanvasItem, p: Vector2, tam: float, depto: String, passo: float, dir: float,
+		carga: String, susto: float = 0.0) -> void:
+	var h := tam
+	var carregando := carga != ""
+	var pulo := absf(cos(passo)) * h * (0.035 if carregando else 0.05)
+	var incl := dir * h * (0.03 if carregando else 0.06)
+	var ombro := p + Vector2(incl, (-h * 0.2 - pulo) * (1.0 - susto * 0.18))
+	var cab := ombro + Vector2(dir * h * 0.02, -h * 0.15)
+	var cor := Paleta.cor(depto)
+	ci.draw_line(ombro + Vector2(0, h * 0.04), ombro + Vector2(0, h * 0.24), Color(cor, 0.55), maxf(1.0, h * 0.05))
+	ci.draw_circle(ombro + Vector2(0, h * 0.14), h * 0.1, Color(cor, 0.08))
+	for k: float in [-1.0, 1.0]:
+		ci.draw_circle(cab + Vector2(dir * h * 0.04 + k * h * 0.035, -h * 0.01), maxf(0.8, h * 0.018), Color(0.85, 0.95, 1.0, 0.7))
+	if carregando:
+		var b := h * 0.36
+		var centro := cab + Vector2(0, -h * 0.2 - b * 0.5)
+		ci.draw_circle(centro, b * 0.9, Color(cor, 0.1))
 
 
 ## Cubículo: divisória cinza, painel do departamento, símbolo e contador.
@@ -130,3 +191,14 @@ static func imagem(ci: CanvasItem, fase: Fase, r: Rect2, simbolo: bool = false) 
 			var c := fase.grade[y * fase.largura + x]
 			if c >= 0:
 				bloco(ci, Rect2(o + Vector2(x, y) * cel, Vector2(cel, cel)), fase.deptos[c], simbolo)
+
+
+## Clipe de papel, a moeda da empresa.
+static func clipe(ci: CanvasItem, c: Vector2, s: float, cor: Color = Color("b8c2cf")) -> void:
+	var w := maxf(1.5, s * 0.22)
+	ci.draw_arc(c + Vector2(0, -s * 0.55), s * 0.45, PI, TAU, 10, cor, w)
+	ci.draw_arc(c + Vector2(0, s * 0.55), s * 0.45, 0.0, PI, 10, cor, w)
+	ci.draw_line(c + Vector2(-s * 0.45, -s * 0.55), c + Vector2(-s * 0.45, s * 0.55), cor, w)
+	ci.draw_line(c + Vector2(s * 0.45, -s * 0.55), c + Vector2(s * 0.45, s * 0.3), cor, w)
+	ci.draw_arc(c + Vector2(0, -s * 0.25), s * 0.22, PI, TAU, 8, cor, w)
+	ci.draw_line(c + Vector2(-s * 0.22, -s * 0.25), c + Vector2(-s * 0.22, s * 0.45), cor, w)

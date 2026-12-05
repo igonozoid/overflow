@@ -22,19 +22,19 @@ func _ready() -> void:
 	caixa.custom_minimum_size = Vector2(320, 0)
 	caixa.position = Vector2(-160, -260)
 	fundo.add_child(caixa)
-	caixa.add_child(Tema.rotulo("INTERVALO", 34, Color("8fd9c2"), Config.fonte_titulo))
-	var continuar := Tema.botao("CONTINUAR")
+	caixa.add_child(Tema.rotulo(tr("INTERVALO"), 34, Color("8fd9c2"), Config.fonte_titulo))
+	var continuar := Tema.botao(tr("CONTINUAR"))
 	continuar.pressed.connect(_fecha)
 	caixa.add_child(continuar)
-	var rein := Tema.botao("REINICIAR FASE")
+	var rein := Tema.botao(tr("REINICIAR FASE"))
 	rein.pressed.connect(func(): _fecha(); reiniciar.emit())
 	caixa.add_child(rein)
-	for op in [["som", "SOM"], ["vibrar", "VIBRAÇÃO"], ["simbolos", "SÍMBOLOS DAS CORES"], ["efeitos_tela", "EFEITOS DE TELA"]]:
+	for op in [["som", tr("SOM")], ["vibrar", tr("VIBRAÇÃO")], ["simbolos", tr("SÍMBOLOS DAS CORES")], ["efeitos_tela", tr("EFEITOS DE TELA")]]:
 		var b := Tema.botao("", 320, 18)
 		b.custom_minimum_size.y = 48
 		var chave: String = op[0]
 		var nome: String = op[1]
-		var atualiza := func(): b.text = "%s: %s" % [nome, "LIGADO" if Config.get(chave) else "DESLIGADO"]
+		var atualiza := func(): b.text = "%s: %s" % [nome, tr("LIGADO") if Config.get(chave) else tr("DESLIGADO")]
 		atualiza.call()
 		b.pressed.connect(func():
 			Config.set(chave, not Config.get(chave))

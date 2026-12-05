@@ -202,6 +202,63 @@ func entregar(v: int) -> bool:
 	return false
 
 
+# ------------------------------------------------------------- vantagens
+
+## Temporário: mais uma vaga na esteira.
+func adicionar_vaga() -> int:
+	vagas.append(null)
+	return vagas.size() - 1
+
+
+## Arquivo Morto: devolve às colunas os cubículos parados na esteira (sem
+## trabalho e sem ninguém fora). Vão para o fim da coluna mais curta.
+## Devolve as vagas liberadas.
+func arquivar_parados() -> Array[int]:
+	var livres: Array[int] = []
+	for v in vagas.size():
+		var s = vagas[v]
+		if s == null or int(s["fora"]) > 0 or tem_trabalho(v):
+			continue
+		var menor := 0
+		for c in colunas.size():
+			if colunas[c].size() < colunas[menor].size():
+				menor = c
+		colunas[menor].append({"cor": int(s["cor"]), "qtd": int(s["restante"])})
+		vagas[v] = null
+		livres.append(v)
+	return livres
+
+
+## Reestruturação: embaralha os cubículos das colunas. Tenta várias ordens e
+## fica com a primeira em que o robô atento consegue vencer daqui.
+func reestruturar(rng: RandomNumberGenerator) -> bool:
+	var todos: Array = []
+	var tamanhos: Array[int] = []
+	for c in colunas:
+		tamanhos.append(c.size())
+		todos.append_array(c)
+	if todos.size() < 2:
+		return false
+	var original := colunas.duplicate(true)
+	for tentativa in 30:
+		todos.shuffle()
+		var k := 0
+		for c in colunas.size():
+			colunas[c] = todos.slice(k, k + tamanhos[c])
+			k += tamanhos[c]
+		# Na simulação, quem está fora volta a contar como trabalho a fazer.
+		var teste := copia()
+		teste._reservada.fill(0)
+		for v in teste.vagas.size():
+			if teste.vagas[v] != null:
+				teste.vagas[v]["restante"] = int(teste.vagas[v]["restante"]) + int(teste.vagas[v]["fora"])
+				teste.vagas[v]["fora"] = 0
+		if Robo.jogar(teste, rng, "atento")["venceu"]:
+			return true
+	colunas = original
+	return false
+
+
 ## Resolve na hora todo trabalho possível (robô e testes). Devolve blocos coletados.
 func resolver_instantaneo() -> int:
 	var total := 0

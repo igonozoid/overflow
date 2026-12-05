@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — 2026-12-05
+
+- Visual sombrio: escritório no escuro, iluminado por lâmpadas que falham, com cones de luz e poeira no ar; luz âmbar na esteira; alerta vermelho quando ela aperta.
+- Funcionários novos: silhueta de terno com joelhos e braços animados, pose de carga, gravata e olhos que brilham.
+- Faíscas, pulsos e clarões de luz ao coletar e ao concluir cubículos; paleta mais fechada.
+- Almoxarifado (loja): clipes ganhos nas fases compram Temporário (+1 vaga, salva um OVERFLOW), Arquivo Morto e Reestruturação; barra de vantagens na fase.
+- Torre Central: silhueta do prédio, 40 andares e 13 de subsolo, com o andar atual aceso.
+- Logo e ícone novos (selo da Vellum Corp), também na tela de abertura.
+- Português e inglês: segue o idioma do celular e troca no menu.
+- Botão Sair no menu; o Voltar do Android pausa a fase, volta ao menu ou fecha o app.
+
 ## 0.1.2 — 2026-12-05
 
 - Corrige o fechamento na abertura no Android: sons em loop agora terminam antes do fim do áudio, com uma folga que repete o começo (o mixador do Android lia além do fim e o app caía).

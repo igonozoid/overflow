@@ -3,6 +3,7 @@
  "titulo": "Monitor que Observa",
  "andar": 40,
  "legenda": "Prova 008 — Protetor de tela padrão. Ele pisca quando você pisca.",
+ "en": {"titulo": "Watching Monitor", "legenda": "Exhibit 008 — The default screensaver. It blinks when you blink."},
  "cores": {"a":"arquivo","k":"seguranca","p":"pesquisa","s":"ti","w":"limpeza"},
  "pixels": [
   "kkkkkkkkkkkkkk",

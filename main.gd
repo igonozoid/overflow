@@ -1,9 +1,12 @@
 extends Node
-## Fluxo do jogo: menu, fases em sequência e telas de fim.
+## Fluxo do jogo: menu, prédio, loja, fases em sequência e telas de fim.
+## O botão Voltar do Android pausa a fase, volta ao menu ou fecha o app.
 
 const Menu := preload("res://ui/menu.gd")
 const Jogo := preload("res://game/jogo.gd")
 const Resultado := preload("res://ui/resultado.gd")
+const Mapa := preload("res://ui/mapa.gd")
+const Loja := preload("res://ui/loja.gd")
 
 var fases: PackedStringArray
 var _tela: Node
@@ -11,7 +14,30 @@ var _resultado: CanvasLayer
 
 
 func _ready() -> void:
+	get_tree().set_auto_accept_quit(false)
+	get_tree().set_quit_on_go_back(false)
 	fases = Fase.lista()
+	_menu()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_voltar()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		get_tree().quit()
+
+
+func _voltar() -> void:
+	if _tela is Menu:
+		get_tree().quit()
+		return
+	if _tela.get_script() == Jogo and _resultado == null:
+		for filho in _tela.get_children():
+			if filho.has_signal("reiniciar"):
+				filho._fecha()
+				return
+		_tela._pausar()
+		return
 	_menu()
 
 
@@ -30,7 +56,27 @@ func _menu() -> void:
 	var m := Menu.new()
 	m.total_fases = fases.size()
 	m.jogar.connect(func(): _jogar(mini(Config.fase, fases.size() - 1)))
+	m.predio.connect(_mapa)
+	m.loja.connect(_loja)
+	m.sair.connect(func(): get_tree().quit())
+	m.idioma.connect(func():
+		Config.idioma = Textos.proximo()
+		Config.salva()
+		Textos.aplicar(Config.idioma)
+		_menu())
 	_troca(m)
+
+
+func _mapa() -> void:
+	var m := Mapa.new()
+	m.voltar.connect(_menu)
+	_troca(m)
+
+
+func _loja() -> void:
+	var l := Loja.new()
+	l.voltar.connect(_menu)
+	_troca(l)
 
 
 func _jogar(i: int) -> void:
@@ -44,16 +90,25 @@ func _jogar(i: int) -> void:
 
 
 func _fim(i: int, f: Fase, venceu: bool) -> void:
+	var premio := 0
 	if venceu:
+		premio = Config.PREMIO_REPETIDA if Config.provas.has(f.id) else Config.PREMIO_PRIMEIRA
+		Config.clipes += premio
 		Config.fase = maxi(Config.fase, i + 1)
 		Config.arquiva_prova(f.id)
 		Config.salva()
 	var r := Resultado.new()
 	r.venceu = venceu
 	r.fase = f
+	r.premio = premio
 	r.ultima = i >= fases.size() - 1
 	r.seguir.connect(func(): _menu() if r.ultima else _jogar(i + 1))
 	r.repetir.connect(func(): _jogar(i))
 	r.menu.connect(_menu)
+	r.continuar.connect(func():
+		if Config.gastar("temporario"):
+			_resultado.queue_free()
+			_resultado = null
+			_tela.continuar())
 	_resultado = r
 	add_child(r)

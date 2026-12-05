@@ -3,6 +3,7 @@
  "titulo": "Organograma",
  "andar": 40,
  "legenda": "Prova 009 — Organograma de 2009. Três caixas foram apagadas com corretivo.",
+ "en": {"titulo": "Org Chart", "legenda": "Exhibit 009 — The 2009 org chart. Three boxes were covered in correction fluid."},
  "cores": {"b":"juridico","g":"financeiro","k":"seguranca","r":"diretoria","w":"limpeza","y":"operacoes"},
  "pixels": [
   "......bbbb......",

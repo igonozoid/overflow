@@ -24,9 +24,11 @@ func _draw() -> void:
 	while y < img.end.y:
 		draw_rect(Rect2(img.position.x, y, img.size.x, 1), Color(0, 0, 0, 0.18))
 		y += 6.0
-	Desenho.texto(self, Config.fonte, Vector2(r.size.x * 0.5, r.size.y - 30), "ARQUIVADO · %s" % fase.id.to_upper(), 15, Color("3a3f4a"), false)
+	Desenho.texto(self, Config.fonte, Vector2(r.size.x * 0.5, r.size.y - 30), tr("ARQUIVADO · %s") % fase.id.to_upper(), 15, Color("3a3f4a"), false)
 	# Carimbo.
-	draw_set_transform(Vector2(r.size.x - 70, r.size.y - 82), -0.25)
-	draw_rect(Rect2(-56, -18, 112, 36), Color(0.75, 0.15, 0.15, 0.85), false, 3.0)
-	Desenho.texto(self, Config.fonte_titulo, Vector2.ZERO, "SIGILOSO", 18, Color(0.75, 0.15, 0.15, 0.85), false)
+	var carimbo := tr("SIGILOSO")
+	var cw := Config.fonte_titulo.get_string_size(carimbo, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 24.0
+	draw_set_transform(Vector2(r.size.x - cw * 0.5 - 14, r.size.y - 82), -0.25)
+	draw_rect(Rect2(-cw * 0.5, -18, cw, 36), Color(0.75, 0.15, 0.15, 0.85), false, 3.0)
+	Desenho.texto(self, Config.fonte_titulo, Vector2.ZERO, carimbo, 18, Color(0.75, 0.15, 0.15, 0.85), false)
 	draw_set_transform(Vector2.ZERO)

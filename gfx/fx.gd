@@ -3,6 +3,18 @@ extends RefCounted
 ## Partículas simples (adaptado do fx.gd de IronVeil e Bathroom Mayhem):
 ## papel picado, faíscas e confete de memorando.
 
+static var _aditivo: CanvasItemMaterial
+
+
+## Material que soma luz em vez de cobrir: brilhos, faíscas, cones de luz.
+static func material_aditivo() -> CanvasItemMaterial:
+	if _aditivo == null:
+		_aditivo = CanvasItemMaterial.new()
+		_aditivo.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		_aditivo.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	return _aditivo
+
+
 static func _rampa(c: Color) -> Gradient:
 	var g := Gradient.new()
 	g.set_color(0, c)
@@ -12,7 +24,7 @@ static func _rampa(c: Color) -> Gradient:
 
 static func explosao(pai: Node, pos: Vector2, cor: Color, qtd: int = 12, vel: float = 120.0,
 		vida: float = 0.45, grav: Vector2 = Vector2(0, 300), tam: float = 3.0,
-		dir: Vector2 = Vector2(0, -1), abre: float = 180.0) -> void:
+		dir: Vector2 = Vector2(0, -1), abre: float = 180.0, aditivo: bool = false) -> void:
 	if pai == null or not Config.efeitos_tela:
 		return
 	var p := CPUParticles2D.new()
@@ -34,6 +46,8 @@ static func explosao(pai: Node, pos: Vector2, cor: Color, qtd: int = 12, vel: fl
 	p.color_ramp = _rampa(cor)
 	p.position = pos
 	p.z_index = 20
+	if aditivo:
+		p.material = material_aditivo()
 	pai.add_child(p)
 	p.emitting = true
 	p.finished.connect(p.queue_free)
@@ -56,3 +70,40 @@ static func memorandos(pai: Node, largura: float) -> void:
 	for k in 5:
 		explosao(pai, Vector2(largura * (0.1 + 0.2 * k), -10), Color(0.95, 0.94, 0.9, 0.95), 14, 120.0, 2.2,
 				Vector2(0, 160), 5.0, Vector2(0, 1), 50.0)
+
+
+## Faíscas que acendem (camada de brilho): o arranque de um bloco.
+static func faiscas(pai: Node, pos: Vector2, depto: String, tam: float) -> void:
+	explosao(pai, pos, Paleta.clara(depto).lightened(0.3), 7, 110.0, 0.32, Vector2(0, 240), maxf(1.2, tam * 0.09),
+			Vector2(0, -1), 180.0, true)
+
+
+## Pulso de luz de um cubículo concluído (camada de brilho).
+static func pulso(pai: Node, pos: Vector2, depto: String) -> void:
+	explosao(pai, pos, Paleta.cor(depto).lightened(0.2), 24, 180.0, 0.6, Vector2(0, 60), 2.5, Vector2(0, -1), 180.0, true)
+
+
+## Poeira no ar, iluminada pelas lâmpadas (camada de brilho), contínua.
+static func poeira(pai: Node, area: Rect2) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.amount = 46
+	p.lifetime = 9.0
+	p.preprocess = 9.0
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = area.size * 0.5
+	p.position = area.get_center()
+	p.direction = Vector2(0.3, 1)
+	p.spread = 60.0
+	p.gravity = Vector2(0, 2)
+	p.initial_velocity_min = 2.0
+	p.initial_velocity_max = 8.0
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.2
+	var g := Gradient.new()
+	g.set_color(0, Color(0.8, 0.9, 0.85, 0.0))
+	g.add_point(0.3, Color(0.8, 0.9, 0.85, 0.18))
+	g.set_color(g.get_point_count() - 1, Color(0.8, 0.9, 0.85, 0.0))
+	p.color_ramp = g
+	p.material = material_aditivo()
+	pai.add_child(p)
+	return p
