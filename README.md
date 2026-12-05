@@ -52,7 +52,5 @@ Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) · [SCOPE](SCOPE.md) 
 
 ## Desenvolvedor
 
-**IGNF Projetos e Serviços de Engenharia LTDA** · IGNF LAB
-CNPJ 46.896.045/0001-97
-R. Dom Pedro II, 862, Sala 101-B, Bairro Canabarro, Teutônia/RS, CEP 95.890-000
-[contato@ignf.com.br](mailto:contato@ignf.com.br) · WhatsApp [(51) 98101-6345](https://wa.me/5551981016345) · [ignf.com.br](https://ignf.com.br) · [IGNF LAB](https://ignf.com.br/ignf-lab/)
+**IGNF LAB** · CNPJ 46.896.045/0001-97 · Teutônia, RS, Brasil
+[Suporte e contato](https://ignf.com.br/contato/)

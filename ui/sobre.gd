@@ -32,20 +32,19 @@ func _ready() -> void:
 	esp.custom_minimum_size = Vector2(0, 10)
 	caixa.add_child(esp)
 	caixa.add_child(Tema.rotulo(tr("Desenvolvido por"), 14, Color("8a93a6")))
-	var nome := Tema.rotulo(Empresa.NOME, 17, Color("8fd9c2"))
+	var nome := Tema.rotulo(Empresa.MARCA, 22, Color("8fd9c2"), Config.fonte_titulo)
 	nome.custom_minimum_size = Vector2(460, 0)
 	nome.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	caixa.add_child(nome)
 	caixa.add_child(Tema.rotulo("CNPJ %s" % Empresa.CNPJ, 14, Color("a7aebb")))
-	var end := Tema.rotulo(Empresa.ENDERECO, 13, Color("8a93a6"))
+	var end := Tema.rotulo(Empresa.CIDADE, 14, Color("8a93a6"))
 	end.custom_minimum_size = Vector2(440, 0)
 	end.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	caixa.add_child(end)
 	var esp2 := Control.new()
 	esp2.custom_minimum_size = Vector2(0, 10)
 	caixa.add_child(esp2)
-	for par in [[Empresa.EMAIL, "mailto:" + Empresa.EMAIL], ["WhatsApp %s" % Empresa.TELEFONE, Empresa.WHATSAPP],
-			[tr("SUPORTE E CONTATO"), Empresa.CONTATO], ["IGNF LAB · ignf.com.br", Empresa.LAB]]:
+	for par in [[tr("SUPORTE E CONTATO"), Empresa.CONTATO]]:
 		var b := Tema.botao(par[0], 380, 15)
 		b.custom_minimum_size.y = 46
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

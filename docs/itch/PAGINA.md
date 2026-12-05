@@ -39,6 +39,5 @@ Código: https://github.com/igonozoid/overflow
 
 ## Rodapé da descrição (desenvolvedor)
 
-Desenvolvido por **IGNF Projetos e Serviços de Engenharia LTDA** (IGNF LAB)
-CNPJ 46.896.045/0001-97 · Teutônia/RS
-Contato: contato@ignf.com.br · WhatsApp (51) 98101-6345 · https://ignf.com.br/ignf-lab/
+Desenvolvido por **IGNF LAB** · CNPJ 46.896.045/0001-97 · Teutônia, RS, Brasil
+Suporte e contato: https://ignf.com.br/contato/
