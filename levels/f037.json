@@ -2,9 +2,18 @@
  "id": "f037",
  "titulo": "Painel do Elevador",
  "andar": 39,
- "legenda": "Prova 037 — Painel do elevador. Abaixo do T, os botões vão até -13.",
- "en": {"legenda":"Exhibit 037 — The elevator panel. Below L, the buttons go down to -13.","titulo":"Elevator Panel"},
- "cores": {"a":"arquivo","k":"seguranca","r":"diretoria","w":"limpeza","y":"operacoes"},
+ "legenda": "Prova 037 — Painel do elevador. Abaixo do T, os botões vão até -12.",
+ "en": {
+  "titulo": "Elevator Panel",
+  "legenda": "Exhibit 037 — The elevator panel. Below L, the buttons go down to -12."
+ },
+ "cores": {
+  "a": "arquivo",
+  "k": "seguranca",
+  "r": "diretoria",
+  "w": "limpeza",
+  "y": "operacoes"
+ },
  "pixels": [
   "kkkkkkkkkkkk",
   "kaaaaaaaaaak",
@@ -30,12 +39,130 @@
   "kkkkkkkkkkkk"
  ],
  "vagas": 4,
- "gerar": {"alvo":0.62,"caixa_max":15,"caixa_min":6,"colunas":4,"secretas":0.32,"semente":371},
+ "gerar": {
+  "alvo": 0.62,
+  "caixa_max": 15,
+  "caixa_min": 6,
+  "colunas": 4,
+  "secretas": 0.32,
+  "semente": 371
+ },
  "colunas": [
-  [{"cor":"r","qtd":6},{"cor":"a","qtd":14},{"cor":"a","qtd":13},{"cor":"k","qtd":18},{"cor":"k","qtd":9},{"cor":"a","qtd":12}],
-  [{"cor":"k","qtd":10},{"cor":"a","qtd":17},{"cor":"a","qtd":15,"secreta":true},{"cor":"w","qtd":9,"secreta":true},{"cor":"a","qtd":9},{"cor":"a","qtd":11,"secreta":true}],
-  [{"cor":"w","qtd":17},{"cor":"k","qtd":8,"secreta":true},{"cor":"r","qtd":4,"secreta":true},{"cor":"w","qtd":14,"secreta":true},{"cor":"a","qtd":15,"secreta":true},{"cor":"k","qtd":19,"secreta":true}],
-  [{"cor":"y","qtd":6},{"cor":"a","qtd":8,"secreta":true},{"cor":"a","qtd":16},{"cor":"w","qtd":4,"secreta":true},{"cor":"a","qtd":10,"secreta":true}]
+  [
+   {
+    "cor": "r",
+    "qtd": 6
+   },
+   {
+    "cor": "a",
+    "qtd": 14
+   },
+   {
+    "cor": "a",
+    "qtd": 13
+   },
+   {
+    "cor": "k",
+    "qtd": 18
+   },
+   {
+    "cor": "k",
+    "qtd": 9
+   },
+   {
+    "cor": "a",
+    "qtd": 12
+   }
+  ],
+  [
+   {
+    "cor": "k",
+    "qtd": 10
+   },
+   {
+    "cor": "a",
+    "qtd": 17
+   },
+   {
+    "cor": "a",
+    "qtd": 15,
+    "secreta": true
+   },
+   {
+    "cor": "w",
+    "qtd": 9,
+    "secreta": true
+   },
+   {
+    "cor": "a",
+    "qtd": 9
+   },
+   {
+    "cor": "a",
+    "qtd": 11,
+    "secreta": true
+   }
+  ],
+  [
+   {
+    "cor": "w",
+    "qtd": 17
+   },
+   {
+    "cor": "k",
+    "qtd": 8,
+    "secreta": true
+   },
+   {
+    "cor": "r",
+    "qtd": 4,
+    "secreta": true
+   },
+   {
+    "cor": "w",
+    "qtd": 14,
+    "secreta": true
+   },
+   {
+    "cor": "a",
+    "qtd": 15,
+    "secreta": true
+   },
+   {
+    "cor": "k",
+    "qtd": 19,
+    "secreta": true
+   }
+  ],
+  [
+   {
+    "cor": "y",
+    "qtd": 6
+   },
+   {
+    "cor": "a",
+    "qtd": 8,
+    "secreta": true
+   },
+   {
+    "cor": "a",
+    "qtd": 16
+   },
+   {
+    "cor": "w",
+    "qtd": 4,
+    "secreta": true
+   },
+   {
+    "cor": "a",
+    "qtd": 10,
+    "secreta": true
+   }
+  ]
  ],
- "robo": {"aleatorio":0.6,"atento":1.0,"semente":371}
+ "robo": {
+  "aleatorio": 0.6,
+  "atento": 1.0,
+  "semente": 371
+ }
 }

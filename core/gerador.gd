@@ -26,6 +26,8 @@ static func gerar(fase: Fase, semente: int, n_colunas: int, caixa_min: int, caix
 			possiveis.erase(ultima)
 		var cor := possiveis[rng.randi() % possiveis.size()]
 		var alvo := rng.randi_range(caixa_min, caixa_max)
+		if alvo == 13:
+			alvo = 12  # o 13 não aparece no jogo
 		var pegou := 0
 		while pegou < alvo and not r._borda[cor].is_empty():
 			var ks: Array = r._borda[cor].keys()

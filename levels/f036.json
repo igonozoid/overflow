@@ -1,21 +1,21 @@
 {
  "id": "f036",
- "titulo": "Porta 13",
+ "titulo": "Porta Sem Número",
  "andar": 39,
- "legenda": "Prova 036 — A porta da sala 13 não aparece na planta do prédio.",
- "en": {"legenda":"Exhibit 036 — The door to room 13 isn't on the building's floor plan.","titulo":"Door 13"},
+ "legenda": "Prova 036 — A porta sem número não aparece na planta do prédio.",
+ "en": {"legenda":"Exhibit 036 — The unnumbered door isn't on the building's floor plan.","titulo":"Unnumbered Door"},
  "cores": {"k":"seguranca","m":"almoxarifado","o":"marketing","w":"limpeza","y":"operacoes"},
  "pixels": [
   "kkkkkkkkkkkkkk",
   "kkkkkkkkkkkkkk",
   "kkmmmmmmmmmmkk",
   "kkmoooooooomkk",
-  "kkmoowowwwomkk",
-  "kkmoowooowomkk",
-  "kkmoowoowwomkk",
-  "kkmoowooowomkk",
-  "kkmoowowwwomkk",
+  "kkmoowwwwoomkk",
+  "kkmooooowoomkk",
+  "kkmooowwwoomkk",
+  "kkmooowoooomkk",
   "kkmoooooooomkk",
+  "kkmooowoooomkk",
   "kkmmmmmmmmmmkk",
   "kkmoooooooomkk",
   "kkmoooooooomkk",
@@ -31,10 +31,10 @@
  "vagas": 4,
  "gerar": {"alvo":0.69,"caixa_max":14,"caixa_min":6,"colunas":4,"secretas":0.31,"semente":361},
  "colunas": [
-  [{"cor":"m","qtd":7},{"cor":"o","qtd":6},{"cor":"o","qtd":10,"secreta":true},{"cor":"w","qtd":3},{"cor":"k","qtd":11},{"cor":"o","qtd":10,"secreta":true},{"cor":"m","qtd":10},{"cor":"k","qtd":1}],
-  [{"cor":"o","qtd":14},{"cor":"m","qtd":6},{"cor":"k","qtd":14,"secreta":true},{"cor":"y","qtd":4,"secreta":true},{"cor":"m","qtd":6,"secreta":true},{"cor":"o","qtd":11},{"cor":"k","qtd":14},{"cor":"k","qtd":8}],
-  [{"cor":"k","qtd":12},{"cor":"o","qtd":14},{"cor":"m","qtd":7},{"cor":"o","qtd":11,"secreta":true},{"cor":"m","qtd":10},{"cor":"o","qtd":13,"secreta":true},{"cor":"w","qtd":5},{"cor":"m","qtd":12}],
-  [{"cor":"m","qtd":12},{"cor":"k","qtd":11},{"cor":"k","qtd":12},{"cor":"o","qtd":9,"secreta":true},{"cor":"w","qtd":7,"secreta":true},{"cor":"k","qtd":11},{"cor":"o","qtd":3},{"cor":"k","qtd":10}]
+  [{"cor":"k","qtd":7},{"cor":"o","qtd":5,"secreta":true},{"cor":"k","qtd":9,"secreta":true},{"cor":"m","qtd":8},{"cor":"o","qtd":10},{"cor":"k","qtd":8},{"cor":"m","qtd":10,"secreta":true},{"cor":"k","qtd":8},{"cor":"o","qtd":9},{"cor":"k","qtd":5},{"cor":"m","qtd":1,"secreta":true},{"cor":"o","qtd":9}],
+  [{"cor":"k","qtd":10},{"cor":"k","qtd":7,"secreta":true},{"cor":"o","qtd":4},{"cor":"o","qtd":4},{"cor":"o","qtd":9},{"cor":"m","qtd":8,"secreta":true},{"cor":"m","qtd":5},{"cor":"o","qtd":5,"secreta":true},{"cor":"w","qtd":8,"secreta":true},{"cor":"o","qtd":8,"secreta":true}],
+  [{"cor":"m","qtd":7},{"cor":"m","qtd":10},{"cor":"y","qtd":4},{"cor":"k","qtd":6},{"cor":"k","qtd":10},{"cor":"k","qtd":4,"secreta":true},{"cor":"k","qtd":5},{"cor":"k","qtd":9},{"cor":"w","qtd":1},{"cor":"w","qtd":1,"secreta":true},{"cor":"k","qtd":2},{"cor":"o","qtd":7}],
+  [{"cor":"o","qtd":9},{"cor":"o","qtd":4},{"cor":"m","qtd":5},{"cor":"k","qtd":6},{"cor":"k","qtd":8},{"cor":"o","qtd":9,"secreta":true},{"cor":"m","qtd":8},{"cor":"m","qtd":8},{"cor":"o","qtd":10,"secreta":true},{"cor":"o","qtd":4}]
  ],
- "robo": {"aleatorio":0.73,"atento":0.96,"semente":363}
+ "robo": {"aleatorio":0.72,"atento":1.0,"semente":368}
 }

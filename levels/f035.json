@@ -2,9 +2,17 @@
  "id": "f035",
  "titulo": "Cadeado",
  "andar": 39,
- "legenda": "Prova 035 — O cadeado da sala 13. Por dentro, alguém bate de volta.",
- "en": {"legenda":"Exhibit 035 — The padlock on room 13. From inside, someone knocks back.","titulo":"Padlock"},
- "cores": {"a":"arquivo","k":"seguranca","w":"limpeza","y":"operacoes"},
+ "legenda": "Prova 035 — O cadeado do arquivo B. Por dentro, alguém bate de volta.",
+ "en": {
+  "titulo": "Padlock",
+  "legenda": "Exhibit 035 — The padlock on archive room B. From inside, someone knocks back."
+ },
+ "cores": {
+  "a": "arquivo",
+  "k": "seguranca",
+  "w": "limpeza",
+  "y": "operacoes"
+ },
  "pixels": [
   "......aaa......",
   "....aaaaaaa....",
@@ -26,12 +34,157 @@
   ".yyyyyyyyyyyyy."
  ],
  "vagas": 4,
- "gerar": {"alvo":0.54,"caixa_max":14,"caixa_min":6,"colunas":4,"secretas":0.3,"semente":351},
+ "gerar": {
+  "alvo": 0.54,
+  "caixa_max": 14,
+  "caixa_min": 6,
+  "colunas": 4,
+  "secretas": 0.3,
+  "semente": 351
+ },
  "colunas": [
-  [{"cor":"w","qtd":5},{"cor":"w","qtd":5},{"cor":"w","qtd":1},{"cor":"a","qtd":7,"secreta":true},{"cor":"y","qtd":6},{"cor":"y","qtd":10,"secreta":true},{"cor":"y","qtd":9},{"cor":"y","qtd":9}],
-  [{"cor":"y","qtd":5},{"cor":"a","qtd":4,"secreta":true},{"cor":"y","qtd":9},{"cor":"a","qtd":8},{"cor":"y","qtd":4,"secreta":true},{"cor":"a","qtd":2,"secreta":true},{"cor":"y","qtd":6},{"cor":"y","qtd":4,"secreta":true}],
-  [{"cor":"a","qtd":5},{"cor":"y","qtd":6},{"cor":"k","qtd":5},{"cor":"y","qtd":10},{"cor":"y","qtd":5},{"cor":"y","qtd":8,"secreta":true},{"cor":"y","qtd":9}],
-  [{"cor":"y","qtd":8},{"cor":"a","qtd":10},{"cor":"a","qtd":5,"secreta":true},{"cor":"y","qtd":6},{"cor":"k","qtd":5,"secreta":true},{"cor":"y","qtd":4,"secreta":true},{"cor":"y","qtd":4}]
+  [
+   {
+    "cor": "w",
+    "qtd": 5
+   },
+   {
+    "cor": "w",
+    "qtd": 5
+   },
+   {
+    "cor": "w",
+    "qtd": 1
+   },
+   {
+    "cor": "a",
+    "qtd": 7,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 6
+   },
+   {
+    "cor": "y",
+    "qtd": 10,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 9
+   },
+   {
+    "cor": "y",
+    "qtd": 9
+   }
+  ],
+  [
+   {
+    "cor": "y",
+    "qtd": 5
+   },
+   {
+    "cor": "a",
+    "qtd": 4,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 9
+   },
+   {
+    "cor": "a",
+    "qtd": 8
+   },
+   {
+    "cor": "y",
+    "qtd": 4,
+    "secreta": true
+   },
+   {
+    "cor": "a",
+    "qtd": 2,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 6
+   },
+   {
+    "cor": "y",
+    "qtd": 4,
+    "secreta": true
+   }
+  ],
+  [
+   {
+    "cor": "a",
+    "qtd": 5
+   },
+   {
+    "cor": "y",
+    "qtd": 6
+   },
+   {
+    "cor": "k",
+    "qtd": 5
+   },
+   {
+    "cor": "y",
+    "qtd": 10
+   },
+   {
+    "cor": "y",
+    "qtd": 5
+   },
+   {
+    "cor": "y",
+    "qtd": 8,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 9
+   }
+  ],
+  [
+   {
+    "cor": "y",
+    "qtd": 8
+   },
+   {
+    "cor": "a",
+    "qtd": 10
+   },
+   {
+    "cor": "a",
+    "qtd": 5,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 6
+   },
+   {
+    "cor": "k",
+    "qtd": 5,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 4,
+    "secreta": true
+   },
+   {
+    "cor": "y",
+    "qtd": 4
+   }
+  ]
  ],
- "robo": {"aleatorio":0.82,"atento":1.0,"semente":351}
+ "robo": {
+  "aleatorio": 0.82,
+  "atento": 1.0,
+  "semente": 351
+ }
 }

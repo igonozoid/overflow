@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-06
+
+- Sem o número 13: a numeração das fases pula do 12 para o 14, e a torre não tem 13º andar, como nos elevadores. As 1.000 fases agora vão do 40º andar até o **térreo**.
+- O subsolo tem 12 andares.
+- Artes e textos de fases que mostravam 13 foram redesenhados (o calendário agora marca 29 de fevereiro; a "Porta 13" virou a "Porta Sem Número").
+- Página do GitHub e do itch.io novas, com banner, capa, telas em retrato e GIF de jogo.
+
 ## 0.6.4 — 2026-12-06
 
 - Loja com cabeçalho fixo (título, saldo e vídeo); só os itens rolam.

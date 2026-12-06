@@ -52,16 +52,17 @@ def _():
     return i
 
 
-@fase("Calendário", "Calendar", "Folha de calendário. Todos os dias do mês são sexta-feira, 13.",
-      "A calendar page. Every day of the month is Friday the 13th.")
+@fase("Calendário", "Calendar", "Folha de calendário. Todos os dias do mês são 29 de fevereiro.",
+      "A calendar page. Every day of the month is February 29th.")
 def _():
     i = Img(15, 16)
     i.ret(1, 2, 13, 15, "w").ret(1, 2, 13, 5, "r").px(4, 1, "k").px(10, 1, "k").px(4, 0, "k").px(10, 0, "k")
     for y in range(7, 15, 2):
         for x in range(2, 13, 2):
             i.px(x, y, "a")
-    # 13 grande em vermelho
-    i.ret(4, 8, 4, 13, "r").ret(6, 8, 9, 8, "r").ret(8, 8, 9, 13, "r").ret(6, 10, 9, 10, "r").ret(6, 13, 9, 13, "r")
+    # 29 grande em vermelho
+    i.ret(3, 8, 5, 8, "r").ret(5, 8, 5, 10, "r").ret(3, 10, 5, 10, "r").ret(3, 10, 3, 13, "r").ret(3, 13, 5, 13, "r")
+    i.ret(7, 8, 9, 8, "r").ret(7, 8, 7, 10, "r").ret(9, 8, 9, 13, "r").ret(7, 10, 9, 10, "r").ret(7, 13, 9, 13, "r")
     return i
 
 
@@ -95,8 +96,8 @@ def _():
     return i
 
 
-@fase("Telefone Fixo", "Desk Phone", "O ramal 1313 toca toda noite. Do outro lado, só respiração.",
-      "Extension 1313 rings every night. On the other end, only breathing.")
+@fase("Telefone Fixo", "Desk Phone", "O ramal 0000 toca toda noite. Do outro lado, só respiração.",
+      "Extension 0000 rings every night. On the other end, only breathing.")
 def _():
     i = Img(18, 14)
     i.ret(1, 1, 16, 3, "k").ret(1, 4, 3, 5, "k").ret(14, 4, 16, 5, "k")
@@ -293,8 +294,8 @@ def _():
     return i
 
 
-@fase("Cadeado", "Padlock", "O cadeado da sala 13. Por dentro, alguém bate de volta.",
-      "The padlock on room 13. From inside, someone knocks back.")
+@fase("Cadeado", "Padlock", "O cadeado do arquivo B. Por dentro, alguém bate de volta.",
+      "The padlock on archive room B. From inside, someone knocks back.")
 def _():
     i = Img(15, 18)
     i.circ(7, 6, 5, "a", cheio=False, esp=2.0).apaga(0, 7, 14, 17)
@@ -302,18 +303,19 @@ def _():
     return i
 
 
-@fase("Porta 13", "Door 13", "A porta da sala 13 não aparece na planta do prédio.",
-      "The door to room 13 isn't on the building's floor plan.")
+@fase("Porta Sem Número", "Unnumbered Door", "A porta sem número não aparece na planta do prédio.",
+      "The unnumbered door isn't on the building's floor plan.")
 def _():
     i = Img(14, 21)
     i.ret(0, 0, 13, 20, "k").ret(2, 2, 11, 20, "m").ret(3, 3, 10, 9, "o").ret(3, 11, 10, 18, "o")
-    i.ret(5, 4, 5, 8, "w").ret(7, 4, 9, 4, "w").ret(8, 6, 9, 6, "w").ret(7, 8, 9, 8, "w").ret(9, 4, 9, 8, "w")
+    # Um "?" no lugar do número.
+    i.ret(5, 4, 8, 4, "w").ret(8, 4, 8, 6, "w").ret(6, 6, 8, 6, "w").ret(6, 6, 6, 7, "w").px(6, 9, "w")
     i.ret(9, 13, 10, 14, "y")
     return i
 
 
-@fase("Painel do Elevador", "Elevator Panel", "Painel do elevador. Abaixo do T, os botões vão até -13.",
-      "The elevator panel. Below L, the buttons go down to -13.")
+@fase("Painel do Elevador", "Elevator Panel", "Painel do elevador. Abaixo do T, os botões vão até -12.",
+      "The elevator panel. Below L, the buttons go down to -12.")
 def _():
     i = Img(12, 22)
     i.ret(0, 0, 11, 21, "k").ret(1, 1, 10, 20, "a")

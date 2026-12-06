@@ -1,10 +1,11 @@
 extends Node2D
-## A torre da Vellum Corp em silhueta: 40 andares acima da rua e 13 abaixo.
+## A torre da Vellum Corp em silhueta: do 40º andar ao térreo (sem 13º,
+## como nos elevadores) e 12 andares de subsolo.
 ## Os andares já vencidos ficam com as janelas acesas; o andar atual pisca
 ## com o elevador parado nele; o fundo do poço respira em vermelho.
 
 const ANDARES_ACIMA := 40
-const ANDARES_ABAIXO := 13
+const ANDARES_ABAIXO := 12
 const FASES_POR_ANDAR := 25
 
 ## Retângulo onde a cena inteira (céu, cidade e torre) é desenhada.
@@ -27,7 +28,7 @@ func _ready() -> void:
 		_cidade.append(Vector2(rng.randf(), rng.randf_range(0.04, 0.2)))
 	for k in 40:
 		_estrelas.append(Vector3(rng.randf(), rng.randf() * 0.5, rng.randf()))
-	for andar in range(-ANDARES_ABAIXO, ANDARES_ACIMA + 1):
+	for andar in range(-ANDARES_ABAIXO, ANDARES_ACIMA):
 		var j := []
 		for c in 7:
 			j.append(rng.randf())
@@ -39,9 +40,9 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-func andar_atual() -> int:
-	var a := ANDARES_ACIMA - indice_fase / FASES_POR_ANDAR
-	return a if a > 0 else a - 1
+## Faixa do andar atual na torre: 0 é o topo (40º), 39 é o térreo.
+func faixa_atual() -> int:
+	return clampi(indice_fase / FASES_POR_ANDAR, 0, ANDARES_ACIMA - 1)
 
 
 func _draw() -> void:
@@ -59,7 +60,7 @@ func _draw() -> void:
 		var brilho: float = 0.25 + 0.25 * sin(_t * 1.3 + e.z * 20.0)
 		draw_rect(Rect2(a.position + Vector2(e.x * a.size.x, e.y * (chao_y - a.position.y)), Vector2(1.5, 1.5)), Color(0.8, 0.85, 1.0, brilho))
 	# Lua fina.
-	var lua := a.position + Vector2(a.size.x * 0.15, a.size.y * 0.07)
+	var lua := a.position + Vector2(a.size.x * 0.13, a.size.y * 0.17)
 	draw_circle(lua, a.size.x * 0.05, Color("cfd6e0"))
 	draw_circle(lua + Vector2(a.size.x * 0.018, -a.size.x * 0.01), a.size.x * 0.048, Color("0d1320"))
 	# Cidade distante.
@@ -92,7 +93,7 @@ func _desenha_torre(a: Rect2, chao_y: float) -> void:
 	var topo_y := a.position.y + a.size.y * 0.1
 	var h_acima := (chao_y - topo_y) / ANDARES_ACIMA
 	var h_abaixo := (fundo_y - chao_y - 6.0) / ANDARES_ABAIXO
-	var atual := andar_atual()
+	var atual := faixa_atual()
 	# Coroa escalonada e antena com luz vermelha.
 	draw_rect(Rect2(tx + tw * 0.15, topo_y - h_acima * 2.0, tw * 0.7, h_acima * 2.0), Color("151a24"))
 	draw_rect(Rect2(tx + tw * 0.32, topo_y - h_acima * 4.0, tw * 0.36, h_acima * 2.0), Color("151a24"))
@@ -101,22 +102,23 @@ func _desenha_torre(a: Rect2, chao_y: float) -> void:
 	var pisca := 0.3 + 0.7 * maxf(0.0, sin(_t * 3.0))
 	draw_circle(antena - Vector2(0, a.size.y * 0.05), 3.0, Color(1, 0.15, 0.1, pisca))
 	draw_circle(antena - Vector2(0, a.size.y * 0.05), 9.0, Color(1, 0.15, 0.1, pisca * 0.15))
-	for andar in range(ANDARES_ACIMA, -ANDARES_ABAIXO - 1, -1):
-		if andar == 0:
-			continue
+	# Faixas: 0..39 acima da rua (do 40º ao térreo), -1..-12 no subsolo.
+	for faixa in range(-ANDARES_ABAIXO, ANDARES_ACIMA):
+		var andar := faixa  # chave das janelas
 		var y: float
 		var fh: float
-		if andar > 0:
-			y = topo_y + (ANDARES_ACIMA - andar) * h_acima
+		var acima := faixa >= 0
+		if acima:
+			y = topo_y + faixa * h_acima
 			fh = h_acima
 		else:
-			y = chao_y + 3.0 + (-andar - 1) * h_abaixo
+			y = chao_y + 3.0 + (-faixa - 1) * h_abaixo
 			fh = h_abaixo
-		var corpo := Color("141922") if andar > 0 else Color("120f10")
+		var corpo := Color("141922") if acima else Color("120f10")
 		draw_rect(Rect2(tx, y, tw, fh), corpo)
 		draw_rect(Rect2(tx, y + fh - 1, tw, 1), Color(0, 0, 0, 0.6))
-		var vencido := andar > atual
-		var e_atual := andar == atual
+		var vencido := acima and faixa < atual
+		var e_atual := faixa == atual
 		var jan: Array = _janelas[andar]
 		var n := 7
 		var jw := tw / (n * 1.6)
@@ -128,10 +130,10 @@ func _desenha_torre(a: Rect2, chao_y: float) -> void:
 				cor = Color(0.6, 0.95, 0.82, oscila)
 			elif vencido:
 				cor = Color(0.95, 0.82, 0.5, 0.55 + 0.3 * float(jan[c]))
-			elif andar > 0 and float(jan[c]) > 0.8:
+			elif acima and float(jan[c]) > 0.8:
 				cor = Color(0.5, 0.65, 0.8, 0.18 + 0.12 * sin(_t * 0.7 + c * 2.0))
-			elif andar < 0:
-				var fundo := float(-andar) / ANDARES_ABAIXO
+			elif not acima:
+				var fundo := float(-faixa) / ANDARES_ABAIXO
 				cor = Color(0.6, 0.05, 0.04, (0.05 + 0.3 * fundo * fundo) * (0.6 + 0.4 * sin(_t * 1.5 + andar)))
 			draw_rect(jr, cor)
 		if e_atual:
@@ -139,14 +141,13 @@ func _desenha_torre(a: Rect2, chao_y: float) -> void:
 	# Poço do elevador ao lado da torre, com a cabine no andar atual.
 	var poco_x := tx + tw + 6.0
 	draw_line(Vector2(poco_x, topo_y), Vector2(poco_x, fundo_y - 4), Color("232935"), 3.0)
-	var cab_y := topo_y + (ANDARES_ACIMA - atual) * h_acima if atual > 0 else chao_y + 3.0 + (-atual - 1) * h_abaixo
+	var cab_y := topo_y + atual * h_acima
 	draw_rect(Rect2(poco_x - 5, cab_y, 10, maxf(h_acima, 6.0)), Color("8fd9c2"))
 	if not compacto and Config.fonte:
-		var no_andar := indice_fase % FASES_POR_ANDAR
-		var txt := tr("%dº ANDAR") % atual if atual > 0 else tr("SUBSOLO %d") % atual
+		var txt := Fase.nome_andar(Fase.ANDARES[atual])
 		var lx := poco_x + 16.0
 		draw_line(Vector2(poco_x + 6, cab_y + 3), Vector2(lx - 4, cab_y + 3), Color("8fd9c2"), 1.0)
 		draw_string(Config.fonte_titulo, Vector2(lx, cab_y + 8), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("e9e6df"))
-		draw_string(Config.fonte, Vector2(lx, cab_y + 28), tr("fase %d de %d") % [no_andar + 1, FASES_POR_ANDAR], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8a93a6"))
+		draw_string(Config.fonte, Vector2(lx, cab_y + 28), tr("FASE %d") % Fase.numero_exibido(indice_fase), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8a93a6"))
 		draw_string(Config.fonte, Vector2(a.position.x + 10, chao_y + 20), tr("RUA"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("5d6678"))
-		draw_string(Config.fonte, Vector2(a.position.x + 10, fundo_y - 10), tr("SUBSOLO -13"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.2, 0.2, 0.8))
+		draw_string(Config.fonte, Vector2(a.position.x + 10, fundo_y - 10), tr("SUBSOLO %d") % -ANDARES_ABAIXO, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.2, 0.2, 0.8))

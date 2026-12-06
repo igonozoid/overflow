@@ -26,7 +26,8 @@
   "Desenvolvido por": "Desarrollado por",
   "SUPORTE E CONTATO": "SOPORTE Y CONTACTO",
   "TORRE CENTRAL": "TORRE CENTRAL",
-  "40 andares acima da rua. 13 abaixo. Você desce.": "40 pisos sobre la calle. 13 bajo tierra. Tú bajas.",
+  "Do 40º andar ao térreo, e 12 andares de subsolo. Você desce.": "Del piso 40 a la planta baja, y 12 pisos de sótano. Tú bajas.",
+  "TÉRREO": "PLANTA BAJA",
   "VOLTAR": "VOLVER",
   "ALMOXARIFADO": "ALMACÉN",
   "Clipes se ganham concluindo fases: %d na primeira vez, %d nas repetidas.": "Los clips se ganan completando niveles: %d la primera vez, %d al repetir.",
@@ -71,7 +72,6 @@
   "SUBSOLO %d": "SÓTANO %d",
   "fase %d de %d": "nivel %d de %d",
   "RUA": "CALLE",
-  "SUBSOLO -13": "SÓTANO -13",
   "SETOR DE PENDÊNCIAS": "SECTOR DE PENDIENTES",
   "MENU": "MENÚ",
   "%d clipes": "%d clips",
@@ -152,7 +152,7 @@
   },
   "f013": {
    "titulo": "Calendario",
-   "legenda": "Prueba 013 — Hoja de calendario. Todos los días del mes son viernes 13."
+   "legenda": "Prueba 013 — Hoja de calendario. Todos los días del mes son 29 de febrero."
   },
   "f014": {
    "titulo": "Ratón del Ordenador",
@@ -169,7 +169,7 @@
   },
   "f017": {
    "titulo": "Teléfono Fijo",
-   "legenda": "Prueba 017 — La extensión 1313 suena cada noche. Al otro lado, solo una respiración."
+   "legenda": "Prueba 017 — La extensión 0000 suena cada noche. Al otro lado, solo una respiración."
   },
   "f018": {
    "titulo": "Archivador de Acero",
@@ -242,15 +242,15 @@
   },
   "f035": {
    "titulo": "Candado",
-   "legenda": "Prueba 035 — El candado de la sala 13. Desde dentro, alguien golpea de vuelta."
+   "legenda": "Prueba 035 — El candado del archivo B. Desde dentro, alguien golpea de vuelta."
   },
   "f036": {
-   "titulo": "Puerta 13",
-   "legenda": "Prueba 036 — La puerta de la sala 13 no aparece en el plano del edificio."
+   "titulo": "Puerta sin Número",
+   "legenda": "Prueba 036 — La puerta sin número no aparece en el plano del edificio."
   },
   "f037": {
    "titulo": "Panel del Ascensor",
-   "legenda": "Prueba 037 — El panel del ascensor. Debajo de la planta baja, los botones llegan a -13."
+   "legenda": "Prueba 037 — El panel del ascensor. Debajo de la planta baja, los botones llegan a -12."
   },
   "f038": {
    "titulo": "Bombilla Fundida",
@@ -333,7 +333,7 @@
    "Alguien tachó con fuerza el nombre del departamento.",
    "El plano del piso muestra una sala de más.",
    "Lo encontraron en el sótano. Todavía estaba caliente.",
-   "La impresora imprimió esto sola a las 3:13.",
+   "La impresora imprimió esto sola a las 3:33.",
    "El empleado responsable renunció a mitad de la frase."
   ]
  }

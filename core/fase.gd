@@ -13,6 +13,28 @@ extends RefCounted
 const PASTA := "res://levels"
 ## Vagas na esteira em todas as fases; mais só com o Temporário.
 const VAGAS := 4
+## O número 13 não existe no jogo: não há fase 13 nem 13º andar (como nos
+## elevadores que pulam o 13). As fases são contadas por índice (0, 1, 2...);
+## estas funções dão o número e o andar que o jogador vê.
+const FASES_POR_ANDAR := 25
+const ANDARES := [40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17,
+		16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+
+## Número da fase que o jogador vê: pula o 13.
+static func numero_exibido(indice: int) -> int:
+	var n := indice + 1
+	return n + 1 if n >= 13 else n
+
+
+## Andar da fase: 40º ao 14º, 12º ao 1º e o térreo (0).
+static func andar_de(indice: int) -> int:
+	return ANDARES[clampi(indice / FASES_POR_ANDAR, 0, ANDARES.size() - 1)]
+
+
+## "40º ANDAR", "TÉRREO"... no idioma atual.
+static func nome_andar(andar: int, formato: String = "%dº ANDAR") -> String:
+	return TranslationServer.translate("TÉRREO") if andar == 0 else TranslationServer.translate(formato) % andar
 
 var dados := {}
 var id := ""
@@ -68,6 +90,11 @@ func _ler(j: Dictionary) -> void:
 	titulo = Textos.fase(id, "titulo", str(lingua.get("titulo", titulo)))
 	legenda = Textos.fase(id, "legenda", str(lingua.get("legenda", legenda)))
 	dica = Textos.fase(id, "dica", str(lingua.get("dica", dica)))
+	# O número da prova na legenda segue o número exibido da fase.
+	if id.begins_with("f") and id.substr(1).is_valid_int():
+		var exibido := numero_exibido(int(id.substr(1)) - 1)
+		var rx := RegEx.create_from_string("^(\\S+) \\d{3,4} —")
+		legenda = rx.sub(legenda, "$1 %03d —" % exibido)
 	var cs: Dictionary = j.get("cores", {})
 	letras = []
 	deptos = []

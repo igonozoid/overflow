@@ -766,8 +766,8 @@ func _desenha_topo(ci: Node2D) -> void:
 	var f := Config.fonte
 	ci.draw_rect(Rect2(0, -120, tela.x, 212), Color(0.03, 0.035, 0.05, 0.88))
 	ci.draw_rect(Rect2(0, 92, tela.x, 2), Color("2d3442"))
-	ci.draw_string(f, Vector2(20, 38), tr("ANDAR %d") % fase.andar, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fd9c2"))
-	var rotulo_fase := tr("FASE %d") % numero
+	ci.draw_string(f, Vector2(20, 38), Fase.nome_andar(fase.andar, "ANDAR %d"), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fd9c2"))
+	var rotulo_fase := tr("FASE %d") % Fase.numero_exibido(numero - 1)
 	ci.draw_string(Config.fonte_titulo, Vector2(20, 70), rotulo_fase, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("e9e6df"))
 	# O título começa depois do número da fase e diminui até caber antes do saldo de clipes.
 	var x_titulo := 20.0 + Config.fonte_titulo.get_string_size(rotulo_fase, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 14.0

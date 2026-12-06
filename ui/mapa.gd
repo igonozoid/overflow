@@ -24,7 +24,7 @@ func _ready() -> void:
 	titulo.position = Vector2(0, 18 + seguro.x)
 	titulo.size = Vector2(tela.x, 40)
 	ui.add_child(titulo)
-	var sub := Tema.rotulo(tr("40 andares acima da rua. 13 abaixo. Você desce."), 15, Color("8a93a6"))
+	var sub := Tema.rotulo(tr("Do 40º andar ao térreo, e 12 andares de subsolo. Você desce."), 15, Color("8a93a6"))
 	sub.position = Vector2(20, 56 + seguro.x)
 	sub.size = Vector2(tela.x - 40, 30)
 	ui.add_child(sub)

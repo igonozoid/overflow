@@ -1,63 +1,117 @@
+<div align="center">
+
+<img src="docs/itch/imagens/emblema_512.png" width="128" alt="Ícone do OverFlow: a torre da Vellum Corp">
+
 # OVERFLOW
 
 **Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir.**
 
-Você é o supervisor de turno da Vellum Corp, do 40º andar até o térreo: 1.000 fases. Despache as equipes dos cubículos para
-desmontar cada arquivo em pixels, bloco a bloco, antes que a esteira de pendências
-transborde. Cada arquivo concluído vira uma prova do que a empresa esconde.
-
+[![Release](https://img.shields.io/github/v/release/igonozoid/overflow?include_prereleases&label=download)](https://github.com/igonozoid/overflow/releases/latest)
 ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
-![Android](https://img.shields.io/badge/Android%20·%20Linux-grey)
+![Plataformas](https://img.shields.io/badge/Android%20·%20Windows%20·%20Linux-grey)
+![Idiomas](https://img.shields.io/badge/PT%20·%20EN%20·%20ES-8fd9c2)
+[![itch.io](https://img.shields.io/badge/itch.io-jogar-fa5c5c?logo=itchdotio&logoColor=white)](https://igonoz.itch.io/overflow)
 
-## Como jogar
+<img src="docs/itch/imagens/banner_960x300.png" alt="O logo OVERFLOW ao lado de uma fase em andamento e de uma prova arquivada" width="100%">
 
-1. Toque no cubículo da frente de uma coluna. Ele vai para uma vaga da esteira.
-2. Os funcionários saem e levam os blocos alcançáveis da cor do departamento.
-3. Um bloco é alcançável quando encosta na borda ou num vazio aberto para fora.
-4. Cubículo sem trabalho fica parado na vaga. Esteira cheia e ninguém trabalhando: **OVERFLOW**.
-5. Segure o dedo na tela para acelerar.
-6. Clipes de papel, ganhos nas fases e em vídeos opcionais, compram vantagens no Almoxarifado.
+### [⬇️ Baixar para Android](https://github.com/igonozoid/overflow/releases/latest) · [Windows](https://github.com/igonozoid/overflow/releases/latest) · [Linux](https://github.com/igonozoid/overflow/releases/latest) · [itch.io](https://igonoz.itch.io/overflow)
 
-## Rodar
+</div>
+
+---
+
+## 📖 A história
+
+Você é o novo supervisor de turno da **Vellum Corp**. Ninguém lembra o que a empresa produz.
+Ninguém lembra quando foi contratado. O expediente começa no **40º andar** e só termina no **térreo**.
+
+Cada fase é um arquivo da empresa, guardado em pixels. Sua equipe desmonta o arquivo bloco a bloco,
+e cada um que você conclui vira uma **prova**: o mascote que sorri igual em todas as fotos, o vaso
+da recepção que ninguém rega, o calendário em que todo dia é 29 de fevereiro.
+
+Abaixo do térreo ainda há doze andares de subsolo. Melhor não perguntar.
+
+## 🖼️ Telas
+
+<table>
+  <tr>
+    <td><img src="docs/itch/imagens/gif_jogo.gif" alt="Funcionários desmontam a imagem bloco a bloco"><br><sub>Despache as equipes e veja a imagem sumir bloco a bloco</sub></td>
+    <td><img src="docs/itch/imagens/tela_1_menu.png" alt="Menu com o logo e a torre"><br><sub>Bater o ponto: a torre mostra em que andar você está</sub></td>
+    <td><img src="docs/itch/imagens/tela_3_prova.png" alt="Expediente concluído com a prova arquivada"><br><sub>Cada fase concluída vira uma prova arquivada</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/itch/imagens/tela_4_torre.png" alt="A torre inteira, do 40º andar ao subsolo"><br><sub>Do 40º andar ao térreo: 1.000 fases</sub></td>
+    <td><img src="docs/itch/imagens/tela_5_loja.png" alt="Almoxarifado com vantagens e vestiário"><br><sub>Almoxarifado: vantagens e o Vestiário</sub></td>
+    <td><img src="docs/itch/imagens/tela_6_natal.png" alt="Menu com o tema de Natal"><br><sub>Tema Natal na Vellum: gorros, presentes e neve</sub></td>
+  </tr>
+</table>
+
+## 🎮 Como se joga
+
+1. **Toque no cubículo da frente** de uma coluna. Ele vai para uma vaga da esteira.
+2. Os funcionários saem e levam **só os blocos da cor do departamento** que estão expostos
+   (encostando na borda ou num vazio aberto para fora).
+3. Cubículo sem trabalho fica parado na vaga. **Quatro vagas** cheias e ninguém trabalhando: **OVERFLOW**.
+4. **Segure o dedo** na tela para acelerar o expediente. No último bloco, alguém sempre tropeça.
+
+A dificuldade sobe devagar: mais cores, cubículos maiores, colunas mais longas e, mais para baixo
+na torre, fichas sigilosas que só mostram a cor quando chegam à frente.
+
+## ✨ O que tem
+
+| | |
+|---|---|
+| 🏢 **1.000 fases** | 25 por andar, do 40º ao térreo. As 50 primeiras desenhadas à mão, as outras montadas pelo jogo, todas com solução garantida. |
+| 📎 **Clipes** | 1 clipe por fase nova. Vídeos de patrocinador são **opcionais** e dão 10. |
+| 🧰 **Almoxarifado** | Temporário (uma vaga a mais), Arquivo Morto (devolve os cubículos parados) e Reestruturação (reorganiza as colunas). |
+| 👔 **Vestiário** | Uniformes, estilos de blocos, luz da sala e o tema **Natal na Vellum**. |
+| 🗂️ **Provas** | Cada fase concluída fica arquivada com a sua história. |
+| 🌐 **Três idiomas** | Português, inglês e espanhol, com troca no meio da fase. |
+| 🚫 **Sem anúncio forçado** | Só um banner discreto no menu, na loja e entre fases; uma compra única tira o banner. Nunca durante a fase. |
+| 🤚 **Uma mão só** | Tudo em retrato, com botões ao alcance do polegar e vibração. |
+
+## 🎨 Visual e som
+
+Tudo é desenhado e sintetizado por código, sem nenhuma imagem ou áudio pronto: a mesma linguagem
+de [IRONVEIL](https://github.com/igonozoid/ironveil), [HollowVeil](https://github.com/igonozoid/hollowveil)
+e [Bathroom Mayhem](https://github.com/igonozoid/Bathroom-Mayhem). Salas escuras com **luz 2D
+dinâmica** das luminárias, brilho, vinheta e grão, funcionários com lanterna, partículas no toque e
+uma trilha e efeitos sintetizados na hora.
+
+## 🌐 Traduções
+
+Cada idioma é um arquivo em [`idiomas/`](idiomas). Quer o jogo no seu idioma? Veja
+[COMO_TRADUZIR](docs/traducao/COMO_TRADUZIR.md) e preencha o [modelo](docs/traducao/modelo.csv).
+*Want it in your language? The same guide is in English too.*
+
+---
+
+## 🛠️ Para desenvolvedores
+
+Feito em **Godot 4.7** (renderizador Compatibility), tela lógica 540×960 em retrato.
 
 ```bash
-godot --path .
+godot --path .                                     # jogar
+godot --headless --path . -s tests/rodar.gd        # testes das regras, das fases e das traduções
 ```
-
-## Ferramentas
 
 | Comando | O que faz |
 | --- | --- |
-| `godot --headless --path . -s tests/rodar.gd` | Testes das regras e de todas as fases |
-| `python3 tools/desenhos/fases_andar_40_39.py` | Desenha as imagens das fases 11 a 50 e grava os arquivos das fases |
-| `godot --headless --path . -s tools/gerar_fases.gd` | Gera os cubículos das fases e mede a dificuldade com o robô |
-| `godot --path . res://tools/captura.tscn -- 7 f7` | Joga a fase 7 sozinho e salva capturas em `tools/capturas/` |
-| `godot --path . res://tools/arte.tscn` | Gera o ícone (512, 192 e 1024) e o logo a partir do emblema |
-| `godot --headless --path . res://tools/ouvir.tscn` | Salva a música e os efeitos em WAV em `tools/capturas/` |
-| `tools/apk.sh` (ou `tools/apk.sh instalar`) | Gera o APK aqui no computador e, com o celular no USB, instala nele |
+| `python3 tools/desenhos/fases_andar_40_39.py` | Desenha as imagens das fases 11 a 50 |
+| `godot --headless --path . -s tools/gerar_fases.gd` | Gera os cubículos e mede a dificuldade com o robô |
+| `python3 tools/idiomas.py` | Atualiza os arquivos de idioma e o modelo de tradução |
+| `godot --path . res://tools/divulgacao.tscn` e `python3 docs/itch/gerar_arte.py` | Refaz as imagens desta página e do itch.io |
+| `tools/apk.sh instalar` | Gera o APK e instala no celular pelo USB |
+| `tools/publicar_itch.sh <versão>` | Envia Android, Windows e Linux para o itch.io |
 
-O GitHub Actions gera o APK e o build de Linux só quando acionado à mão (aba Actions > build > Run workflow), para poupar os minutos gratuitos.
+**Estrutura:** `core/` regras puras, fases, gerador e robô · `game/` a cena da fase ·
+`gfx/` desenho, luz e partículas · `ui/` menus e telas · `audio/` sons sintetizados ·
+`levels/` fases em JSON · `addons/editor_pixel/` editor de pixel reutilizável.
 
-## Estrutura
+iPhone: [docs/IOS.md](docs/IOS.md) · Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) ·
+[SCOPE](SCOPE.md) · [DECISIONS](DECISIONS.md) · [CHANGELOG](CHANGELOG.md)
 
-- `core/` regras puras (sem desenho), fases, gerador, robô, configurações
-- `game/` a cena da fase
-- `gfx/` desenho por código, partículas, fundo e pós-processamento
-- `ui/` menu, pausa e telas de fim
-- `audio/` sons sintetizados por código
-- `levels/` fases em JSON (esquema em `core/fase.gd`)
-
-## Traduções
-
-O jogo está em português, inglês e espanhol, e cada idioma é um arquivo em `idiomas/`.
-Quer traduzir para o seu? Veja [docs/traducao/COMO_TRADUZIR.md](docs/traducao/COMO_TRADUZIR.md) e use o
-[modelo](docs/traducao/modelo.csv). / Want to translate it? See the same guide (in English too).
-
-iPhone: veja [docs/IOS.md](docs/IOS.md).
-
-Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) · [SCOPE](SCOPE.md) · [DECISIONS](DECISIONS.md) · [TASKS](TASKS.md) · [QUALITY_GATES](QUALITY_GATES.md) · [CHANGELOG](CHANGELOG.md)
-
-## Desenvolvedor
+## 🏢 Desenvolvedor
 
 **IGNF LAB** · CNPJ 46.896.045/0001-97 · Teutônia, RS, Brasil
 [Suporte e contato](https://ignf.com.br/contato/)

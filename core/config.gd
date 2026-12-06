@@ -153,8 +153,7 @@ func gastar(item: String) -> bool:
 
 ## Andar atual no prédio: cada andar tem 25 fases, a partir do 40º.
 static func andar_da_fase(indice: int) -> int:
-	var a := 40 - indice / 25
-	return a if a > 0 else a - 1
+	return Fase.andar_de(indice)
 
 
 ## Margens da área segura (entalhe da câmera em cima, barra de gestos

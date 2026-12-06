@@ -24,7 +24,7 @@ func _draw() -> void:
 	while y < img.end.y:
 		draw_rect(Rect2(img.position.x, y, img.size.x, 1), Color(0, 0, 0, 0.18))
 		y += 6.0
-	Desenho.texto(self, Config.fonte, Vector2(r.size.x * 0.5, r.size.y - 30), tr("ARQUIVADO · %s") % fase.id.to_upper(), 15, Color("3a3f4a"), false)
+	Desenho.texto(self, Config.fonte, Vector2(r.size.x * 0.5, r.size.y - 30), tr("ARQUIVADO · %s") % ("F%03d" % Fase.numero_exibido(int(fase.id.substr(1)) - 1) if fase.id.substr(1).is_valid_int() else fase.id.to_upper()), 15, Color("3a3f4a"), false)
 	# Carimbo.
 	var carimbo := tr("SIGILOSO")
 	var cw := Config.fonte_titulo.get_string_size(carimbo, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 24.0

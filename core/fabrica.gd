@@ -42,7 +42,7 @@ const LEGENDAS := [
 	["Alguém riscou o nome do departamento com força.", "Someone scratched out the department's name, hard."],
 	["A planta do andar mostra uma sala a mais.", "The floor plan shows one extra room."],
 	["Foi achado no subsolo. Ainda estava quente.", "It was found in the basement. It was still warm."],
-	["A impressora imprimiu isto sozinha às 3h13.", "The printer printed this by itself at 3:13 a.m."],
+	["A impressora imprimiu isto sozinha às 3h33.", "The printer printed this by itself at 3:33 a.m."],
 	["O funcionário responsável pediu demissão no meio da frase.", "The employee in charge resigned mid-sentence."],
 ]
 
@@ -51,12 +51,12 @@ static func criar(indice: int) -> Fase:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 104729 * (indice + 1)
 	var n := indice + 1
-	var andar := 40 - indice / FASES_POR_ANDAR
+	var andar := Fase.andar_de(indice)
 	var k := clampf(float(indice - 50) / float(TOTAL - 50), 0.0, 1.0)
 	# Tamanho e cores crescem devagar ao descer.
 	var lado := int(lerpf(16.0, 28.0, k)) + rng.randi_range(-1, 2)
 	var n_cores := clampi(int(lerpf(4.0, 8.0, k)) + rng.randi_range(0, 1), 3, 9)
-	var tema: Array = TEMAS[(40 - andar) % TEMAS.size()]
+	var tema: Array = TEMAS[(indice / FASES_POR_ANDAR) % TEMAS.size()]
 	var desenhista := rng.randi() % 5
 	if n % FASES_POR_ANDAR == 0:
 		desenhista = 5  # última fase do andar: o número do andar na porta
@@ -79,7 +79,7 @@ static func criar(indice: int) -> Fase:
 	for c in usadas:
 		cores[c] = tema[LETRAS.find(c) % tema.size()]
 	var titulo: Array = TITULOS[rng.randi() % TITULOS.size()]
-	var codigo := "%d-%03d" % [andar, n]
+	var codigo := "%s-%03d" % ["T" if andar == 0 else str(andar), Fase.numero_exibido(indice)]
 	var legenda: Array = LEGENDAS[rng.randi() % LEGENDAS.size()]
 	# Textos no idioma atual (listas dos arquivos de idioma), senão em português.
 	var it := TITULOS.find(titulo)
@@ -92,7 +92,7 @@ static func criar(indice: int) -> Fase:
 		"id": "f%04d" % n,
 		"titulo": t_txt % codigo,
 		"andar": andar,
-		"legenda": "%s %03d — %s" % [Textos.palavra_prova(), n, l_txt],
+		"legenda": "%s %03d — %s" % [Textos.palavra_prova(), Fase.numero_exibido(indice), l_txt],
 		"cores": cores,
 		"pixels": g.linhas(),
 	}
@@ -290,11 +290,16 @@ static func _porta_do_andar(g: _Grade, rng: RandomNumberGenerator, andar: int) -
 	g.ret(2, 2, w - 3, h - 1, "b")
 	g.ret(w / 2 - 1, 7, w / 2, h - 1, "a")
 	g.ret(3, 1, w - 4, 6, "c")
-	var txt := str(andar)
-	var x := w / 2 - txt.length() * 2
-	for ch in txt:
-		_digito(g, x, 2, int(ch), "d")
-		x += 4
+	if andar == 0:
+		# Térreo: um T no lugar do número.
+		g.ret(w / 2 - 2, 2, w / 2 + 2, 2, "d")
+		g.ret(w / 2, 3, w / 2, 6, "d")
+	else:
+		var txt := str(andar)
+		var x := w / 2 - txt.length() * 2
+		for ch in txt:
+			_digito(g, x, 2, int(ch), "d")
+			x += 4
 	g.ret(w / 2 - 3, h - 4, w / 2 + 2, h - 4, "e")
 
 

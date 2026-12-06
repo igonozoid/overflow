@@ -57,7 +57,7 @@ func _ready() -> void:
 	ui.add_child(caixa)
 	var n := mini(Config.fase, total_fases - 1) + 1
 	var andar := Config.andar_da_fase(Config.fase)
-	caixa.add_child(Tema.rotulo(tr("%dº ANDAR · FASE %d") % [andar, n], 18, Color("8a93a6")))
+	caixa.add_child(Tema.rotulo("%s · %s" % [Fase.nome_andar(andar), tr("FASE %d") % Fase.numero_exibido(n - 1)], 18, Color("8a93a6")))
 	var b := Tema.botao(tr("BATER O PONTO"), 340, 28)
 	b.custom_minimum_size.y = 72
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

@@ -26,7 +26,6 @@
   "Desenvolvido por": "Developed by",
   "SUPORTE E CONTATO": "SUPPORT AND CONTACT",
   "TORRE CENTRAL": "CENTRAL TOWER",
-  "40 andares acima da rua. 13 abaixo. Você desce.": "40 floors above the street. 13 below. You are going down.",
   "VOLTAR": "BACK",
   "ALMOXARIFADO": "SUPPLY ROOM",
   "Clipes se ganham concluindo fases: %d na primeira vez, %d nas repetidas.": "Earn paper clips by finishing levels: %d the first time, %d on replays.",
@@ -71,7 +70,6 @@
   "SUBSOLO %d": "BASEMENT %d",
   "fase %d de %d": "level %d of %d",
   "RUA": "STREET",
-  "SUBSOLO -13": "BASEMENT -13",
   "SETOR DE PENDÊNCIAS": "BACKLOG DEPARTMENT",
   "MENU": "MENU",
   "AUTOMÁTICO (IDIOMA DO CELULAR)": "AUTOMATIC (PHONE LANGUAGE)",
@@ -96,7 +94,9 @@
   "Luz de Sódio": "Sodium Light",
   "Pisca-pisca": "Fairy Lights",
   "Natal na Vellum": "Christmas at Vellum",
-  "Gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.": "Santa hats, blocks wrapped as presents, fairy lights, warm light and snow."
+  "Gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.": "Santa hats, blocks wrapped as presents, fairy lights, warm light and snow.",
+  "Do 40º andar ao térreo, e 12 andares de subsolo. Você desce.": "From the 40th floor down to the lobby, and 12 basement floors. You are going down.",
+  "TÉRREO": "LOBBY"
  },
  "fases": {
   "f001": {
@@ -152,7 +152,7 @@
   },
   "f013": {
    "titulo": "Calendar",
-   "legenda": "Exhibit 013 — A calendar page. Every day of the month is Friday the 13th."
+   "legenda": "Exhibit 013 — A calendar page. Every day of the month is February 29th."
   },
   "f014": {
    "titulo": "Computer Mouse",
@@ -169,7 +169,7 @@
   },
   "f017": {
    "titulo": "Desk Phone",
-   "legenda": "Exhibit 017 — Extension 1313 rings every night. On the other end, only breathing."
+   "legenda": "Exhibit 017 — Extension 0000 rings every night. On the other end, only breathing."
   },
   "f018": {
    "titulo": "Filing Cabinet",
@@ -242,15 +242,15 @@
   },
   "f035": {
    "titulo": "Padlock",
-   "legenda": "Exhibit 035 — The padlock on room 13. From inside, someone knocks back."
+   "legenda": "Exhibit 035 — The padlock on archive room B. From inside, someone knocks back."
   },
   "f036": {
-   "titulo": "Door 13",
-   "legenda": "Exhibit 036 — The door to room 13 isn't on the building's floor plan."
+   "titulo": "Unnumbered Door",
+   "legenda": "Exhibit 036 — The unnumbered door isn't on the building's floor plan."
   },
   "f037": {
    "titulo": "Elevator Panel",
-   "legenda": "Exhibit 037 — The elevator panel. Below L, the buttons go down to -13."
+   "legenda": "Exhibit 037 — The elevator panel. Below L, the buttons go down to -12."
   },
   "f038": {
    "titulo": "Burnt-out Bulb",
@@ -333,7 +333,7 @@
    "Someone scratched out the department's name, hard.",
    "The floor plan shows one extra room.",
    "It was found in the basement. It was still warm.",
-   "The printer printed this by itself at 3:13 a.m.",
+   "The printer printed this by itself at 3:33 a.m.",
    "The employee in charge resigned mid-sentence."
   ]
  }
