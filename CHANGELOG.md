@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 — 2026-12-06
+
+- Trocar o idioma durante a fase atualiza na hora o título, a dica, os botões de extras e a pausa.
+
 ## 0.6.1 — 2026-12-06
 
 - "Acelerado" não fica mais atrás da barra de extras.

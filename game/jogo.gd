@@ -545,6 +545,23 @@ func _tocar_coluna(c: int) -> void:
 	Config.vibra(12)
 
 
+## Troca de idioma no meio da fase: títulos, dica e botões de extras.
+func atualiza_idioma() -> void:
+	if numero > 0 and numero <= Fase.lista().size():
+		var nova := Fase.carregar(Fase.lista()[numero - 1])
+		fase.titulo = nova.titulo
+		fase.legenda = nova.legenda
+		fase.dica = nova.dica
+	elif numero > 0:
+		var nova := Fabrica.criar(numero - 1)
+		fase.titulo = nova.titulo
+		fase.legenda = nova.legenda
+		fase.dica = nova.dica
+	_atualiza_botoes()
+	_grade.queue_redraw()
+	queue_redraw()
+
+
 func _pausar() -> void:
 	if fim:
 		return
@@ -552,6 +569,7 @@ func _pausar() -> void:
 	p.reiniciar.connect(func(): pediu_reinicio.emit())
 	p.menu.connect(func(): pediu_menu.emit())
 	p.mudou.connect(_grade.queue_redraw)
+	p.idioma_mudou.connect(atualiza_idioma)
 	add_child(p)
 
 

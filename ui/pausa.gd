@@ -4,11 +4,25 @@ extends CanvasLayer
 signal reiniciar
 signal menu
 signal mudou
+## O idioma mudou: quem abriu a pausa atualiza os próprios textos.
+signal idioma_mudou
 
 const Configuracoes := preload("res://ui/configuracoes.gd")
 
 
 func _ready() -> void:
+	_monta()
+
+
+## Refaz a pausa no idioma novo, sem sair dela.
+func _reconstroi() -> void:
+	for filho in get_children():
+		if not (filho is CanvasLayer):
+			filho.queue_free()
+	_monta.call_deferred()
+
+
+func _monta() -> void:
 	layer = 8
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
@@ -35,7 +49,11 @@ func _ready() -> void:
 	conf.pressed.connect(func():
 		var c := Configuracoes.new()
 		c.mudou.connect(func(): mudou.emit())
-		c.fechou.connect(func(_l): mudou.emit())
+		c.fechou.connect(func(mudou_idioma):
+			mudou.emit()
+			if mudou_idioma:
+				idioma_mudou.emit()
+				_reconstroi())
 		add_child(c))
 	caixa.add_child(conf)
 	var m := Tema.botao(tr("MENU"))
