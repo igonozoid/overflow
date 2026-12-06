@@ -16,7 +16,7 @@ general/android/app_id="ca-app-pub-2652444478148644~5654047583"
 
 config/name="OverFlow"
 config/description="Puzzle de cores e fila em um escritório sombrio."
-config/version="0.5.0"
+config/version="0.5.1"
 run/main_scene="res://main.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")

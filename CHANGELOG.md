@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 — 2026-12-05
+
+- Módulo reutilizável de grade de pixels em `addons/editor_pixel/`.
+- Ajustes internos.
+
 ## 0.5.0 — 2026-12-05
 
 - Anúncios de verdade pelo AdMob: banner no topo (fora da jogada) e vídeo opcional que dá 10 clipes.
