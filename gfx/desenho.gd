@@ -100,9 +100,14 @@ static func funcionario(ci: CanvasItem, p: Vector2, tam: float, depto: String, p
 	var quadril := p + Vector2(incl * 0.3, h * 0.1 - pulo)
 	var ombro := p + Vector2(incl, (-h * 0.2 - pulo) * achata)
 	# Sombra no chão, menor quando o corpo sobe.
-	ci.draw_set_transform(chao, 0.0, Vector2(1.0, 0.35))
-	ci.draw_circle(Vector2.ZERO, h * (0.26 - pulo / h * 0.6), Color(0, 0, 0, 0.45))
-	ci.draw_set_transform(Vector2.ZERO)
+	# Elipse desenhada como polígono (sem mexer na transformação de quem chama,
+	# para o corpo poder ser girado inteiro, como no tropeço).
+	var rs := h * (0.26 - pulo / h * 0.6)
+	var sombra := PackedVector2Array()
+	for k in 12:
+		var a := TAU * k / 12.0
+		sombra.append(chao + Vector2(cos(a) * rs, sin(a) * rs * 0.35))
+	ci.draw_colored_polygon(sombra, Color(0, 0, 0, 0.45))
 	var lw := maxf(1.5, h * 0.11)
 	# Pernas: a de trás primeiro, mais escura.
 	for lado: float in [-1.0, 1.0]:

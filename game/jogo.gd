@@ -315,6 +315,8 @@ func _cuida_tropeco(t: Dictionary, dt: float) -> bool:
 			Config.vibra(60)
 			_tremor = 0.3
 			Fx.poeira_queda(_particulas, t["pos"] + Vector2(0, tam_func * 0.5))
+			# Uma luz sobre a queda, para o tombo não sumir no escuro.
+			Luz.criar(self, t["pos"], Color(1.0, 0.85, 0.6), 170, 1.8, 0.0, 2.2)
 	if estado == "caido":
 		t["timer"] = float(t["timer"]) - dt
 		var alvo_ang: float = PI * 0.45 * float(t["dir"]) if t["timer"] > 0.35 else 0.0
@@ -691,6 +693,8 @@ func _desenha_brilho() -> void:
 		if _brilho_vaga[v] > 0.0:
 			b.draw_rect(rect_vagas[v].grow(2), Color(0.8, 1.0, 0.9, 0.18 * _brilho_vaga[v]))
 	for t in trabalhadores:
+		if absf(float(t.get("angulo", 0.0))) > 0.01:
+			continue
 		Desenho.funcionario_brilho(b, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"], t["susto"])
 	b.draw_set_transform(Vector2.ZERO)
 

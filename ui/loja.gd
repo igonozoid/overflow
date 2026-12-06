@@ -22,18 +22,15 @@ func _ready() -> void:
 	ui.layer = 3
 	add_child(ui)
 	var seguro := Config.margens_seguras(get_viewport())
-	# Conteúdo rolável: cabe em telas baixas e não esconde o VOLTAR.
-	var rolagem := ScrollContainer.new()
-	rolagem.position = Vector2(30, 40 + seguro.x + Anuncios.reserva())
-	rolagem.size = Vector2(_tela.x - 60, _tela.y - 130 - seguro.x - seguro.y - Anuncios.reserva())
-	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	ui.add_child(rolagem)
-	var caixa := VBoxContainer.new()
-	caixa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	caixa.add_theme_constant_override("separation", 14)
-	rolagem.add_child(caixa)
-	caixa.add_child(Tema.rotulo(tr("ALMOXARIFADO"), 32, Color("8fd9c2"), Config.fonte_titulo))
-	caixa.add_child(Tema.rotulo(tr("Cada fase nova concluída dá %d clipe. Vídeos dão %d.") % [Config.PREMIO_PRIMEIRA, Config.PREMIO_VIDEO], 15, Color("8a93a6")))
+	# Cabeçalho fixo: título, explicação e vídeo. Só os itens rolam.
+	var topo := 40.0 + seguro.x + Anuncios.reserva()
+	var cabecalho := VBoxContainer.new()
+	cabecalho.position = Vector2(30, topo)
+	cabecalho.size = Vector2(_tela.x - 60, 0)
+	cabecalho.add_theme_constant_override("separation", 10)
+	ui.add_child(cabecalho)
+	cabecalho.add_child(Tema.rotulo(tr("ALMOXARIFADO"), 32, Color("8fd9c2"), Config.fonte_titulo))
+	cabecalho.add_child(Tema.rotulo(tr("Cada fase nova concluída dá %d clipe. Vídeos dão %d.") % [Config.PREMIO_PRIMEIRA, Config.PREMIO_VIDEO], 15, Color("8a93a6")))
 	var video := Tema.botao(tr("ASSISTIR VÍDEO · +%d CLIPES") % Config.PREMIO_VIDEO, 380, 17)
 	video.custom_minimum_size.y = 52
 	video.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -44,10 +41,17 @@ func _ready() -> void:
 			Config.salva()
 			Som.tocar("livre", -4.0)
 		_atualiza()))
-	caixa.add_child(video)
-	var esp := Control.new()
-	esp.custom_minimum_size = Vector2(0, 30)
-	caixa.add_child(esp)
+	cabecalho.add_child(video)
+	var altura_cab := 160.0
+	var rolagem := ScrollContainer.new()
+	rolagem.position = Vector2(30, topo + altura_cab)
+	rolagem.size = Vector2(_tela.x - 60, _tela.y - 110 - topo - altura_cab - seguro.y)
+	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ui.add_child(rolagem)
+	var caixa := VBoxContainer.new()
+	caixa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	caixa.add_theme_constant_override("separation", 14)
+	rolagem.add_child(caixa)
 	for item in Config.LOJA:
 		var dados: Dictionary = Config.LOJA[item]
 		var painel := PanelContainer.new()

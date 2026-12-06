@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4 — 2026-12-06
+
+- Loja com cabeçalho fixo (título, saldo e vídeo); só os itens rolam.
+- O funcionário que tropeça agora aparece caído (antes sumia), com uma luz sobre a queda.
+
 ## 0.6.3 — 2026-12-06
 
 - Rolagem pelo toque na loja e na lista de idiomas, mesmo arrastando sobre os botões.
