@@ -28,6 +28,8 @@ func _no_adicionado(n: Node) -> void:
 		alvo.modulate = Color(1, 1, 1, 0)
 		alvo.pressed.connect(func():
 			_toques += 1
+			Config.vibra(12 if _toques < 10 else 60)
+			_mostra_toque(n, alvo, _toques)
 			if _toques >= 10:
 				_ativa())
 		n.ready.connect(func():
@@ -158,3 +160,19 @@ func _concluir_andar() -> void:
 	Config.fase = maxi(Config.fase, i)
 	Config.salva()
 	_ir(i)
+
+
+## Número discreto que sobe e some a cada toque no selo.
+func _mostra_toque(pai: Node, alvo: Control, n: int) -> void:
+	var l := Label.new()
+	l.text = str(n)
+	l.add_theme_font_override("font", Config.fonte_titulo)
+	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", Color(0.56, 0.85, 0.76, 0.35))
+	l.position = alvo.position + Vector2(alvo.size.x * 0.5 - 8, alvo.size.y * 0.5 - 14)
+	pai.add_child(l)
+	var t := l.create_tween()
+	t.set_parallel()
+	t.tween_property(l, "position:y", l.position.y - 30, 0.6)
+	t.tween_property(l, "modulate:a", 0.0, 0.6)
+	t.chain().tween_callback(l.queue_free)
