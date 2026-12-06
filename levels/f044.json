@@ -22,7 +22,7 @@
   ".......kkkkkkkkk.......",
   "......................."
  ],
- "vagas": 3,
+ "vagas": 4,
  "gerar": {"alvo":0.54,"caixa_max":16,"caixa_min":7,"colunas":4,"secretas":0.36,"semente":441},
  "colunas": [
   [{"cor":"b","qtd":14},{"cor":"k","qtd":12},{"cor":"k","qtd":11},{"cor":"w","qtd":10},{"cor":"w","qtd":15}],
@@ -30,5 +30,5 @@
   [{"cor":"k","qtd":14},{"cor":"b","qtd":15,"secreta":true},{"cor":"k","qtd":16},{"cor":"w","qtd":14}],
   [{"cor":"b","qtd":11},{"cor":"b","qtd":8},{"cor":"w","qtd":12},{"cor":"w","qtd":9},{"cor":"w","qtd":7,"secreta":true}]
  ],
- "robo": {"aleatorio":0.54,"atento":1.0,"semente":441}
+ "robo": {"aleatorio":0.81,"atento":1.0,"semente":441}
 }

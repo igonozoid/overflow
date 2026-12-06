@@ -21,7 +21,7 @@
   ".....k..........k.....",
   "....k............k...."
  ],
- "vagas": 5,
+ "vagas": 4,
  "gerar": {"alvo":0.58,"caixa_max":17,"caixa_min":7,"colunas":4,"secretas":0.37,"semente":461},
  "colunas": [
   [{"cor":"w","qtd":12},{"cor":"k","qtd":17,"secreta":true},{"cor":"a","qtd":11},{"cor":"k","qtd":9}],

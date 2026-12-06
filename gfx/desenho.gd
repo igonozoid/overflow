@@ -14,6 +14,30 @@ static func bloco(ci: CanvasItem, r: Rect2, depto: String, simbolo: bool, alfa: 
 	ci.draw_rect(Rect2(r.position, Vector2(r.size.x, r.size.y - e)), Color(c, alfa))
 	ci.draw_rect(Rect2(r.position, Vector2(r.size.x, e)), Color(Paleta.clara(depto), alfa))
 	ci.draw_rect(Rect2(r.position + Vector2(r.size.x - e, e), Vector2(e, r.size.y - 2 * e)), Color(0, 0, 0, 0.18 * alfa))
+	match Skins.em_uso("bloco")["estilo"]:
+		"papel":
+			# Folha amassada: vincos claros e o canto dobrado.
+			ci.draw_line(r.position + Vector2(r.size.x * 0.2, r.size.y * 0.3), r.position + Vector2(r.size.x * 0.7, r.size.y * 0.6), Color(1, 1, 1, 0.22 * alfa), 1.0)
+			var d := r.size.x * 0.3
+			ci.draw_colored_polygon(PackedVector2Array([r.position + Vector2(r.size.x - d, 0), r.position + Vector2(r.size.x, 0), r.position + Vector2(r.size.x, d)]), Color(0.05, 0.05, 0.07, alfa))
+			ci.draw_colored_polygon(PackedVector2Array([r.position + Vector2(r.size.x - d, 0), r.position + Vector2(r.size.x, d), r.position + Vector2(r.size.x - d, d)]), Color(Paleta.clara(depto), alfa))
+		"vidro":
+			# Vidro fosco: reflexo na diagonal e borda clara.
+			ci.draw_rect(r, Color(1, 1, 1, 0.1 * alfa), false, 1.0)
+			ci.draw_colored_polygon(PackedVector2Array([r.position + Vector2(r.size.x * 0.15, r.size.y), r.position + Vector2(r.size.x * 0.4, r.size.y), r.position + Vector2(r.size.x * 0.85, 0), r.position + Vector2(r.size.x * 0.6, 0)]), Color(1, 1, 1, 0.16 * alfa))
+		"ferrugem":
+			for k in 3:
+				var p := r.position + Vector2(fmod(ruido * (k + 3) * 7.0, 1.0), fmod(ruido * (k + 5) * 11.0, 1.0)) * r.size * 0.8 + r.size * 0.1
+				ci.draw_circle(p, maxf(1.0, r.size.x * 0.08), Color(0.45, 0.2, 0.08, 0.7 * alfa))
+		"presente":
+			# Embrulho: fita dourada em cruz e um laço.
+			var f := maxf(1.0, r.size.x * 0.14)
+			ci.draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5 - f * 0.5, 0), Vector2(f, r.size.y)), Color(0.95, 0.8, 0.35, alfa))
+			ci.draw_rect(Rect2(r.position + Vector2(0, r.size.y * 0.5 - f * 0.5), Vector2(r.size.x, f)), Color(0.95, 0.8, 0.35, alfa))
+			if r.size.x >= 10.0:
+				ci.draw_circle(r.get_center() - Vector2(f * 0.8, 0), f * 0.7, Color(1.0, 0.85, 0.4, alfa))
+				ci.draw_circle(r.get_center() + Vector2(f * 0.8, 0), f * 0.7, Color(1.0, 0.85, 0.4, alfa))
+			return
 	if simbolo and r.size.x >= 13.0:
 		marca(ci, Paleta.simbolo(depto), r.get_center() - Vector2(0, e * 0.4), r.size.x * 0.22,
 				Color(Paleta.escura(depto), 0.75 * alfa))
@@ -68,8 +92,9 @@ static func funcionario(ci: CanvasItem, p: Vector2, tam: float, depto: String, p
 	var pulo := absf(c) * h * (0.035 if carregando else 0.05)
 	var achata := 1.0 - susto * 0.18
 	var incl := dir * h * (0.03 if carregando else 0.06)
-	var terno := Color("1a1d25")
-	var terno_luz := Color("323846")
+	var skin := Skins.em_uso("funcionario")
+	var terno := Color(skin["terno"])
+	var terno_luz := Color(skin["luz"])
 	var pele := Color("cfcac0")
 	var chao := p + Vector2(0, h * 0.5)
 	var quadril := p + Vector2(incl * 0.3, h * 0.1 - pulo)
@@ -104,6 +129,20 @@ static func funcionario(ci: CanvasItem, p: Vector2, tam: float, depto: String, p
 	ci.draw_circle(cab, h * 0.12, pele)
 	ci.draw_circle(cab + Vector2(-dir * h * 0.035, h * 0.03), h * 0.08, pele.darkened(0.25))
 	ci.draw_circle(cab + Vector2(dir * h * 0.04, -h * 0.04), h * 0.035, Color(1, 1, 1, 0.35))
+	# Acessório da skin.
+	match skin["acessorio"]:
+		"gorro":
+			var base_g := cab + Vector2(0, -h * 0.06)
+			ci.draw_colored_polygon(PackedVector2Array([base_g + Vector2(-h * 0.14, 0), base_g + Vector2(h * 0.14, 0),
+					base_g + Vector2(-dir * h * 0.16, -h * 0.26)]), Color("c0262d"))
+			ci.draw_rect(Rect2(base_g + Vector2(-h * 0.15, -h * 0.02), Vector2(h * 0.3, h * 0.06)), Color("f1eee8"))
+			ci.draw_circle(base_g + Vector2(-dir * h * 0.16, -h * 0.26), h * 0.045, Color("f1eee8"))
+		"oculos":
+			for k: float in [-1.0, 1.0]:
+				ci.draw_arc(cab + Vector2(dir * h * 0.03 + k * h * 0.045, -h * 0.01), h * 0.035, 0.0, TAU, 8, Color("1b1d22"), maxf(1.0, h * 0.015))
+		"capacete":
+			ci.draw_arc(cab + Vector2(0, -h * 0.02), h * 0.13, PI, TAU, 10, Color("e0a23a"), maxf(1.5, h * 0.06))
+			ci.draw_line(cab + Vector2(-h * 0.16, -h * 0.02), cab + Vector2(h * 0.16, -h * 0.02), Color("e0a23a"), maxf(1.0, h * 0.03))
 	# Braços.
 	var bw := maxf(1.2, h * 0.085)
 	for lado: float in [-1.0, 1.0]:

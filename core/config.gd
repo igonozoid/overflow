@@ -15,19 +15,22 @@ var idioma := "auto"
 var fase := 0
 var provas: PackedStringArray = []
 ## Moeda do jogo, ganha ao concluir fases.
-var clipes := 40
+var clipes := 10
 ## Vantagens guardadas, usáveis durante a fase.
-var vantagens := {"temporario": 1, "arquivo": 1, "reestruturacao": 1}
+var vantagens := {"temporario": 0, "arquivo": 0, "reestruturacao": 0}
 ## Compra única "Contrato Vitalício": tira o banner (a loja de verdade entra com o SDK).
 var sem_anuncios := false
+## Skins compradas e o que está em uso (ver core/skins.gd).
+var skins: Array = []
+var skin_em_uso := {"funcionario": "func_padrao", "bloco": "bloco_padrao", "sala": "sala_padrao", "tema": ""}
 
 const LOJA := {
 	"temporario": {"nome": "Temporário", "descricao": "Mais uma vaga na esteira nesta fase. Também salva um OVERFLOW.", "preco": 30},
 	"arquivo": {"nome": "Arquivo Morto", "descricao": "Devolve às colunas os cubículos parados na esteira.", "preco": 25},
 	"reestruturacao": {"nome": "Reestruturação", "descricao": "Reorganiza as colunas numa ordem que ainda tem saída.", "preco": 20},
 }
-const PREMIO_PRIMEIRA := 3
-const PREMIO_REPETIDA := 1
+const PREMIO_PRIMEIRA := 1
+const PREMIO_REPETIDA := 0
 ## Clipes por vídeo de patrocinador assistido até o fim.
 const PREMIO_VIDEO := 10
 
@@ -50,6 +53,10 @@ func _ready() -> void:
 		provas = PackedStringArray(cfg.get_value("progresso", "provas", []))
 		clipes = int(cfg.get_value("progresso", "clipes", clipes))
 		sem_anuncios = bool(cfg.get_value("progresso", "sem_anuncios", sem_anuncios))
+		skins = Array(cfg.get_value("progresso", "skins", []))
+		var uso: Dictionary = cfg.get_value("progresso", "skin_em_uso", {})
+		for k in uso:
+			skin_em_uso[k] = str(uso[k])
 		var v: Dictionary = cfg.get_value("progresso", "vantagens", vantagens)
 		for k in vantagens:
 			vantagens[k] = int(v.get(k, vantagens[k]))
@@ -64,6 +71,8 @@ func salva() -> void:
 	cfg.set_value("progresso", "provas", Array(provas))
 	cfg.set_value("progresso", "clipes", clipes)
 	cfg.set_value("progresso", "sem_anuncios", sem_anuncios)
+	cfg.set_value("progresso", "skins", skins)
+	cfg.set_value("progresso", "skin_em_uso", skin_em_uso)
 	cfg.set_value("progresso", "vantagens", vantagens)
 	cfg.save(ARQUIVO)
 	mudou.emit()

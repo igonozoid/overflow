@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 — 2026-12-06
+
+- Vestiário na loja: uniformes dos funcionários, estilos de blocos e luz da sala, comprados com clipes.
+- Tema **Natal na Vellum**: gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.
+- No último bloco de cada fase, o funcionário tropeça, o bloco voa longe, ele levanta e vai buscar.
+- Vagas fixas: 4 em todas as fases (mais só com o Temporário). A dificuldade foi recalibrada pela ordem e pelo tamanho dos cubículos.
+- Clipes mais raros: 1 por fase nova; vídeos dão 10. Extras começam zerados.
+- A fase acelera sozinha quando não há mais cubículos para despachar.
+- Rastro de luz no toque.
+- Botão Próxima fase verde com brilho; Configurações em âmbar; logo maior no menu.
+- Barra de extras cabe na tela; "Acelerado" fica acima das lâmpadas; o Arquivar explica o que faz quando não há nada para arquivar.
+
 ## 0.5.1 — 2026-12-05
 
 - Módulo reutilizável de grade de pixels em `addons/editor_pixel/`.

@@ -62,6 +62,8 @@ var _luz_esteira: PointLight2D
 var _luz_colunas: PointLight2D
 var _luz_alerta: PointLight2D
 var _poeira: CPUParticles2D
+## Último bloco da fase: voa da mão do funcionário que tropeçou.
+var _bloco_voando: Dictionary = {}
 var _botoes := {}
 var _rng := RandomNumberGenerator.new()
 
@@ -92,8 +94,9 @@ func _ready() -> void:
 	var escuro := CanvasModulate.new()
 	escuro.color = ESCURO
 	add_child(escuro)
-	_luz_arquivo = Luz.criar(self, Vector2.ZERO, Color(0.78, 0.95, 0.88), 400, 1.6, 0.06)
-	_luz_esteira = Luz.criar(self, Vector2.ZERO, Color(1.0, 0.72, 0.42), 260, 0.9, 0.02)
+	var sala := Skins.em_uso("sala")
+	_luz_arquivo = Luz.criar(self, Vector2.ZERO, Skins.cor_lista(sala["luz"]), 400, 1.6, 0.06)
+	_luz_esteira = Luz.criar(self, Vector2.ZERO, Skins.cor_lista(sala["esteira"]), 260, 0.9, 0.02)
 	_luz_colunas = Luz.criar(self, Vector2.ZERO, Color(0.55, 0.65, 0.85), 300, 0.85)
 	_luz_alerta = Luz.criar(self, Vector2.ZERO, Color(1.0, 0.12, 0.1), 360, 0.0)
 	var camada := CanvasLayer.new()
@@ -153,6 +156,9 @@ func _layout() -> void:
 	if _poeira:
 		_poeira.queue_free()
 	_poeira = Fx.poeira(_brilho, Rect2(0, 100, w, h - 100))
+	if Skins.em_uso("sala").get("neve", false) and not _particulas.has_node("Neve"):
+		var neve := Fx.neve(_particulas, Rect2(0, -20, w, 40))
+		neve.name = "Neve"
 
 
 func _monta_hud() -> void:
@@ -173,8 +179,10 @@ func _monta_hud() -> void:
 	var bw := (largura - 40.0 - 2 * 8.0) / 3.0
 	for k in itens.size():
 		var item: String = itens[k]
-		var bt := Tema.botao("", bw, 14)
-		bt.custom_minimum_size = Vector2(bw, 46)
+		var bt := Tema.botao("", bw, 13)
+		bt.custom_minimum_size = Vector2(bw, 52)
+		bt.size = Vector2(bw, 52)
+		bt.clip_text = true
 		bt.position = Vector2(20 + k * (bw + 8.0), 102)
 		bt.pressed.connect(func(): _usar(item))
 		_hud.add_child(bt)
@@ -188,7 +196,13 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	if _segurando:
 		_tempo_segurando += delta
-	var alvo := 2.6 if (_segurando and _tempo_segurando > 0.22 and not fim) else 1.0
+	# Acelera segurando o dedo, ou sozinho quando não há mais cubículos para despachar.
+	var sem_fila := true
+	for c in r.colunas:
+		if not c.is_empty():
+			sem_fila = false
+			break
+	var alvo := 2.6 if ((_segurando and _tempo_segurando > 0.22) or sem_fila) and not fim else 1.0
 	velocidade = move_toward(velocidade, alvo, delta * 6.0)
 	var dt := delta * velocidade
 	_esteira = fmod(_esteira + dt * 30.0, 24.0)
@@ -244,7 +258,10 @@ func _despacha_funcionarios(dt: float) -> void:
 
 func _anda(dt: float) -> void:
 	var rapidez := maxf(150.0, cel * 8.0) * dt
+	_atualiza_bloco_voando(dt)
 	for t in trabalhadores.duplicate():
+		if _cuida_tropeco(t, dt):
+			continue
 		var pts: PackedVector2Array = t["pts"]
 		var d := rapidez
 		while d > 0.0 and t["seg"] < pts.size() - 1:
@@ -275,7 +292,67 @@ func _anda(dt: float) -> void:
 			_chegou(t)
 
 
+## O tropeço do último bloco. Devolve true enquanto o funcionário está no chão.
+func _cuida_tropeco(t: Dictionary, dt: float) -> bool:
+	var estado: String = t.get("estado", "")
+	if t.get("tropeca", false) and t["volta"] and estado == "":
+		var pts: PackedVector2Array = t["pts"]
+		if t["seg"] >= int(pts.size() * 0.45) and pts.size() > 3:
+			t["estado"] = "caido"
+			t["timer"] = 1.1
+			t["tropeca"] = false
+			var dir: float = t["dir"]
+			_bloco_voando = {"pos": t["pos"] + Vector2(0, -tam_func * 0.7), "vel": Vector2(dir * randf_range(150, 220), -260),
+				"chao": t["pos"].y + randf_range(-10, 16), "depto": t["carga"], "giro": 0.0, "parado": false}
+			t["carga"] = ""
+			Som.tocar("tropeco", -2.0)
+			Config.vibra(60)
+			_tremor = 0.3
+			Fx.poeira_queda(_particulas, t["pos"] + Vector2(0, tam_func * 0.5))
+	if estado == "caido":
+		t["timer"] = float(t["timer"]) - dt
+		var alvo_ang: float = PI * 0.45 * float(t["dir"]) if t["timer"] > 0.35 else 0.0
+		t["angulo"] = lerpf(float(t.get("angulo", 0.0)), alvo_ang, minf(1.0, dt * 14.0))
+		if t["timer"] <= 0.0 and _bloco_voando.get("parado", false):
+			t["estado"] = "busca"
+			t["angulo"] = 0.0
+			t["pts"] = PackedVector2Array([t["pos"], _bloco_voando["pos"] + Vector2(0, tam_func * 0.35)])
+			t["seg"] = 0
+			t["f"] = 0.0
+		return true
+	return false
+
+
+func _atualiza_bloco_voando(dt: float) -> void:
+	if _bloco_voando.is_empty() or _bloco_voando["parado"]:
+		return
+	var b := _bloco_voando
+	b["vel"] += Vector2(0, 900) * dt
+	b["pos"] += b["vel"] * dt
+	b["giro"] += b["vel"].x * dt * 0.05
+	if b["pos"].y >= b["chao"] and b["vel"].y > 0.0:
+		b["pos"].y = b["chao"]
+		if absf(b["vel"].y) > 120.0:
+			b["vel"] = Vector2(b["vel"].x * 0.5, -b["vel"].y * 0.35)
+			Som.tocar("quique", -4.0)
+		else:
+			b["parado"] = true
+			b["giro"] = 0.0
+			Som.tocar("quique", -6.0, 0.8)
+
+
 func _chegou(t: Dictionary) -> void:
+	if t.get("estado", "") == "busca":
+		# Pegou o bloco de novo; agora volta direto para a vaga.
+		t["estado"] = "voltando"
+		t["carga"] = t["depto"]
+		t["susto"] = 1.0
+		Som.coleta()
+		_bloco_voando = {}
+		t["pts"] = PackedVector2Array([t["pos"], rect_vagas[t["vaga"]].get_center() + Vector2(0, -26)])
+		t["seg"] = 0
+		t["f"] = 0.0
+		return
 	if not t["volta"]:
 		var i: int = t["alvo"]
 		r.coletar(i)
@@ -288,6 +365,9 @@ func _chegou(t: Dictionary) -> void:
 			Som.coleta()
 			_som_coleta = 0.06
 		t["carga"] = t["depto"]
+		# O último bloco da fase: quem o leva vai tropeçar no caminho de volta.
+		if r.restantes == 0:
+			t["tropeca"] = true
 		t["volta"] = true
 		var pts: PackedVector2Array = t["pts"]
 		pts.reverse()
@@ -496,7 +576,21 @@ func _desenha_atores() -> void:
 	# Funcionários, de trás para a frente.
 	trabalhadores.sort_custom(func(x, y): return x["pos"].y < y["pos"].y)
 	for t in trabalhadores:
+		var ang: float = t.get("angulo", 0.0)
+		if absf(ang) > 0.01:
+			# Caído: gira o corpo em torno dos pés.
+			var pes: Vector2 = t["pos"] + Vector2(0, tam_func * 0.5)
+			a.draw_set_transform(pes + _sacode(), ang)
+			Desenho.funcionario(a, Vector2(0, -tam_func * 0.5), tam_func, t["depto"], 0.0, t["dir"], "", 0.0)
+			a.draw_set_transform(_sacode())
+			continue
 		Desenho.funcionario(a, t["pos"], tam_func, t["depto"], t["passo"], t["dir"], t["carga"], t["susto"])
+	if not _bloco_voando.is_empty():
+		var b := _bloco_voando
+		var lado := tam_func * 0.36
+		a.draw_set_transform(b["pos"] + _sacode(), b["giro"])
+		Desenho.bloco(a, Rect2(Vector2(-lado, -lado) * 0.5, Vector2(lado, lado)), b["depto"], false)
+		a.draw_set_transform(_sacode())
 	for voo in _voos:
 		var de: Rect2 = voo["de"]
 		var para: Rect2 = rect_vagas[voo["vaga"]]
@@ -541,6 +635,28 @@ func _desenha_brilho() -> void:
 	b.draw_rect(Rect2(le - Vector2(60, 2), Vector2(120, 3)), Color(1.0, 0.7, 0.4, 0.5))
 	b.draw_polygon(PackedVector2Array([le + Vector2(-60, 0), le + Vector2(60, 0), le + Vector2(tela.x * 0.48, 92), le + Vector2(-tela.x * 0.48, 92)]),
 			PackedColorArray([Color(1, 0.65, 0.35, 0.07), Color(1, 0.65, 0.35, 0.07), Color(1, 0.65, 0.35, 0), Color(1, 0.65, 0.35, 0)]))
+	# Pisca-pisca de Natal: lâmpadas coloridas ao longo da prancheta e da esteira.
+	if Skins.em_uso("sala").get("pisca", false):
+		var cores := [Color(1, 0.25, 0.2), Color(0.3, 1, 0.4), Color(1, 0.85, 0.3), Color(0.35, 0.6, 1)]
+		var y_fio := origem.y - 8.0
+		var x0 := origem.x - 6.0
+		var x1 := origem.x + largura_grade + 6.0
+		var n_luz := int((x1 - x0) / 18.0)
+		for k2 in n_luz + 1:
+			var x := lerpf(x0, x1, float(k2) / maxf(1, n_luz))
+			var y := y_fio + sin(float(k2) * 1.3) * 3.0
+			var ligada := fmod(_tempo * 1.6 + k2 * 0.37, 1.0) < 0.6
+			var cor: Color = cores[k2 % cores.size()]
+			b.draw_circle(Vector2(x, y), 2.5, Color(cor, 0.95 if ligada else 0.25))
+			if ligada:
+				b.draw_circle(Vector2(x, y), 7.0, Color(cor, 0.12))
+		for k2 in 12:
+			var x := lerpf(14.0, tela.x - 14.0, float(k2) / 11.0)
+			var ligada := fmod(_tempo * 1.3 + k2 * 0.53, 1.0) < 0.55
+			var cor: Color = cores[(k2 + 1) % cores.size()]
+			b.draw_circle(Vector2(x, est_y - 3.0), 2.5, Color(cor, 0.95 if ligada else 0.25))
+			if ligada:
+				b.draw_circle(Vector2(x, est_y - 3.0), 7.0, Color(cor, 0.12))
 	# Esteira apertada: as vagas sangram vermelho.
 	if _pos.tensao > 0.0:
 		var a: float = _pos.tensao * (0.25 + 0.15 * sin(_tempo * 7.0))
@@ -562,7 +678,7 @@ func _atualiza_botoes() -> void:
 	for item in _botoes:
 		var n := int(Config.vantagens.get(item, 0))
 		var preco: int = Config.LOJA[item]["preco"]
-		_botoes[item].text = "%s  ×%d" % [nomes[item], n] if n > 0 else tr("%s  %d clipes") % [nomes[item], preco]
+		_botoes[item].text = "%s\n×%d" % [nomes[item], n] if n > 0 else "%s\n%s" % [nomes[item], tr("%d clipes") % preco]
 
 
 func _usar(item: String) -> void:
@@ -576,6 +692,8 @@ func _usar(item: String) -> void:
 				_mais_vaga()
 		"arquivo":
 			var teste := r.copia().arquivar_parados()
+			if teste.is_empty():
+				Anuncios._aviso(tr("Arquivar devolve às colunas os cubículos parados (luz vermelha) e libera as vagas. Agora não há nenhum parado."))
 			ok = not teste.is_empty() and Config.gastar(item)
 			if ok:
 				for v in r.arquivar_parados():
@@ -633,7 +751,7 @@ func _desenha_topo(ci: Node2D) -> void:
 	ci.draw_rect(barra, Color("1d222c"))
 	ci.draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
 	if velocidade > 1.2:
-		Desenho.texto(ci, f, Vector2(tela.x * 0.5, est_y - 30), tr(">> ACELERADO"), 16, Color("8fd9c2", 0.8))
+		Desenho.texto(ci, f, Vector2(tela.x * 0.5, 162), tr(">> ACELERADO"), 15, Color("8fd9c2", 0.85))
 
 
 func _desenha_esteira() -> void:

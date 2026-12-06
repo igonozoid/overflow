@@ -3,8 +3,8 @@
  "titulo": "Crachá Provisório",
  "andar": 40,
  "legenda": "Prova 002 — Crachá provisório. A foto não é de ninguém do quadro.",
- "dica": "A esteira tem 5 vagas. Se ela encher sem trabalho possível, é OVERFLOW.",
- "en": {"dica":"The belt has 5 slots. If it fills up with no work left to do, it's OVERFLOW.","legenda":"Exhibit 002 — A temporary badge. The photo matches no one on staff.","titulo":"Temporary Badge"},
+ "dica": "A esteira tem 4 vagas. Se ela encher sem trabalho possível, é OVERFLOW.",
+ "en": {"dica":"The belt has 4 slots. If it fills up with no work left to do, it's OVERFLOW.","legenda":"Exhibit 002 — A temporary badge. The photo matches no one on staff.","titulo":"Temporary Badge"},
  "cores": {"k":"seguranca","r":"diretoria","y":"operacoes"},
  "pixels": [
   "...rrr...",
@@ -17,11 +17,11 @@
   ".kyyyyyk.",
   ".kkkkkkk."
  ],
- "vagas": 5,
+ "vagas": 4,
  "gerar": {"alvo":0.95,"caixa_max":6,"caixa_min":3,"colunas":2,"semente":21},
  "colunas": [
-  [{"cor":"r","qtd":2},{"cor":"y","qtd":5},{"cor":"k","qtd":4},{"cor":"y","qtd":4},{"cor":"y","qtd":6},{"cor":"y","qtd":2},{"cor":"k","qtd":3}],
-  [{"cor":"r","qtd":3},{"cor":"k","qtd":5},{"cor":"k","qtd":4},{"cor":"y","qtd":3},{"cor":"k","qtd":4},{"cor":"k","qtd":4},{"cor":"k","qtd":5}]
+  [{"cor":"r","qtd":4},{"cor":"k","qtd":4},{"cor":"k","qtd":3},{"cor":"k","qtd":2},{"cor":"k","qtd":2},{"cor":"k","qtd":3},{"cor":"k","qtd":3},{"cor":"y","qtd":4},{"cor":"k","qtd":2},{"cor":"k","qtd":3},{"cor":"k","qtd":2}],
+  [{"cor":"r","qtd":1},{"cor":"y","qtd":4},{"cor":"y","qtd":3},{"cor":"k","qtd":2},{"cor":"y","qtd":2},{"cor":"y","qtd":2},{"cor":"y","qtd":3},{"cor":"y","qtd":2},{"cor":"k","qtd":3}]
  ],
- "robo": {"aleatorio":1.0,"atento":1.0,"semente":21}
+ "robo": {"aleatorio":0.92,"atento":1.0,"semente":23}
 }

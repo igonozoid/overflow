@@ -24,14 +24,13 @@ func _init() -> void:
 		var nota := INF
 		var vagas_base := int(f.dados.get("vagas", 5))
 		# Procura semente e número de vagas: menos vagas aperta, mais vagas alivia.
-		var opcoes_vagas := [vagas_base, vagas_base - 1, vagas_base + 1, vagas_base + 2]
-		for nv in opcoes_vagas:
-			if nv < 3 or nv > 6:
-				continue
+		# Vagas fixas no jogo; o que varia é a ordem (semente) e o tamanho dos cubículos.
+		var nv := Fase.VAGAS
+		for escala in [1.0, 1.4, 0.75, 1.8]:
 			f.n_vagas = nv
 			for k in TENTATIVAS:
 				var semente := int(g["semente"]) + k
-				var cols := Gerador.gerar(f, semente, int(g["colunas"]), int(g["caixa_min"]), int(g["caixa_max"]), float(g.get("secretas", 0.0)))
+				var cols := Gerador.gerar(f, semente, int(g["colunas"]), maxi(1, int(g["caixa_min"] * escala)), maxi(1, int(g["caixa_max"] * escala)), float(g.get("secretas", 0.0)))
 				f.dados["colunas"] = cols
 				var r := f.regras()
 				r.vagas.resize(nv)

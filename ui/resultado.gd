@@ -60,7 +60,7 @@ func _ready() -> void:
 		_saldo_txt = Tema.rotulo("", 14, Color("8a93a6"))
 		caixa.add_child(_saldo_txt)
 		queue_redraw_clipes()
-		var b := Tema.botao(tr("FIM DO TURNO") if ultima else tr("PRÓXIMA FASE"))
+		var b := Tema.botao_avanco(tr("FIM DO TURNO") if ultima else tr("PRÓXIMA FASE"))
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(func(): seguir.emit())
 		caixa.add_child(b)

@@ -75,7 +75,28 @@
   "SETOR DE PENDÊNCIAS": "BACKLOG DEPARTMENT",
   "MENU": "MENU",
   "AUTOMÁTICO (IDIOMA DO CELULAR)": "AUTOMATIC (PHONE LANGUAGE)",
-  "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "Want the game in your language? See how to translate it on the game's GitHub."
+  "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "Want the game in your language? See how to translate it on the game's GitHub.",
+  "%d clipes": "%d clips",
+  "Cada fase nova concluída dá %d clipe. Vídeos dão %d.": "Each new level you finish gives %d clip. Videos give %d.",
+  "Arquivar devolve às colunas os cubículos parados (luz vermelha) e libera as vagas. Agora não há nenhum parado.": "Archive sends idle cubicles (red light) back to the columns and frees their slots. None are idle right now.",
+  "VESTIÁRIO": "WARDROBE",
+  "EM USO": "IN USE",
+  "USAR": "USE",
+  "Terno Cinza": "Grey Suit",
+  "Terno Vinho": "Wine Suit",
+  "Jaleco da Pesquisa": "Research Lab Coat",
+  "Macacão da Manutenção": "Maintenance Overalls",
+  "Gorro de Natal": "Christmas Hat",
+  "Fichário": "Binder",
+  "Papel Amassado": "Crumpled Paper",
+  "Vidro Fosco": "Frosted Glass",
+  "Arquivo Enferrujado": "Rusty Cabinet",
+  "Presentes": "Presents",
+  "Fluorescente": "Fluorescent",
+  "Luz de Sódio": "Sodium Light",
+  "Pisca-pisca": "Fairy Lights",
+  "Natal na Vellum": "Christmas at Vellum",
+  "Gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.": "Santa hats, blocks wrapped as presents, fairy lights, warm light and snow."
  },
  "fases": {
   "f001": {
@@ -86,7 +107,7 @@
   "f002": {
    "titulo": "Temporary Badge",
    "legenda": "Exhibit 002 — A temporary badge. The photo matches no one on staff.",
-   "dica": "The belt has 5 slots. If it fills up with no work left to do, it's OVERFLOW."
+   "dica": "The belt has 4 slots. If it fills up with no work left to do, it's OVERFLOW."
   },
   "f003": {
    "titulo": "Lobby Plant",

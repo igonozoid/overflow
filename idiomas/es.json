@@ -74,6 +74,27 @@
   "SUBSOLO -13": "SÓTANO -13",
   "SETOR DE PENDÊNCIAS": "SECTOR DE PENDIENTES",
   "MENU": "MENÚ",
+  "%d clipes": "%d clips",
+  "VESTIÁRIO": "VESTUARIO",
+  "EM USO": "EN USO",
+  "USAR": "USAR",
+  "Terno Cinza": "Traje Gris",
+  "Terno Vinho": "Traje Burdeos",
+  "Jaleco da Pesquisa": "Bata de Investigación",
+  "Macacão da Manutenção": "Mono de Mantenimiento",
+  "Gorro de Natal": "Gorro de Navidad",
+  "Fichário": "Archivador",
+  "Papel Amassado": "Papel Arrugado",
+  "Vidro Fosco": "Vidrio Esmerilado",
+  "Arquivo Enferrujado": "Archivo Oxidado",
+  "Presentes": "Regalos",
+  "Fluorescente": "Fluorescente",
+  "Luz de Sódio": "Luz de Sodio",
+  "Pisca-pisca": "Luces de Navidad",
+  "Natal na Vellum": "Navidad en Vellum",
+  "Gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.": "Gorros, bloques envueltos como regalo, luces de colores, luz cálida y nieve.",
+  "Arquivar devolve às colunas os cubículos parados (luz vermelha) e libera as vagas. Agora não há nenhum parado.": "Archivar devuelve a las columnas los cubículos parados (luz roja) y libera las plazas. Ahora no hay ninguno parado.",
+  "Cada fase nova concluída dá %d clipe. Vídeos dão %d.": "Cada nivel nuevo completado da %d clip. Los videos dan %d.",
   "AUTOMÁTICO (IDIOMA DO CELULAR)": "AUTOMÁTICO (IDIOMA DEL MÓVIL)",
   "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "¿Quieres el juego en tu idioma? Mira cómo traducirlo en el GitHub del juego."
  },
@@ -86,7 +107,7 @@
   "f002": {
    "titulo": "Credencial Provisional",
    "legenda": "Prueba 002 — Credencial provisional. La foto no es de nadie de la plantilla.",
-   "dica": "La cinta tiene 5 plazas. Si se llena sin trabajo posible, es OVERFLOW."
+   "dica": "La cinta tiene 4 plazas. Si se llena sin trabajo posible, es OVERFLOW."
   },
   "f003": {
    "titulo": "Planta de Recepción",

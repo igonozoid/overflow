@@ -53,6 +53,33 @@ static func botao(texto: String, largura: float = 300.0, tam: int = 24) -> Butto
 	return b
 
 
+## Botão de seguir em frente: verde, com um brilho que pulsa.
+static func botao_avanco(texto: String, largura: float = 300.0, tam: int = 24) -> Button:
+	var b := botao(texto, largura, tam)
+	b.add_theme_stylebox_override("normal", _caixa(Color("1d4a33"), Color("4fcf8a")))
+	b.add_theme_stylebox_override("hover", _caixa(Color("24593e"), Color("7ff0b0")))
+	b.add_theme_stylebox_override("pressed", _caixa(Color("143523"), Color("7ff0b0")))
+	b.add_theme_color_override("font_color", Color("e8fff1"))
+	var brilho := func():
+		if not b.is_inside_tree():
+			return
+		var t := b.create_tween().set_loops()
+		t.tween_property(b, "modulate", Color(1.25, 1.4, 1.3), 0.7).set_trans(Tween.TRANS_SINE)
+		t.tween_property(b, "modulate", Color(1, 1, 1), 0.7).set_trans(Tween.TRANS_SINE)
+	b.tree_entered.connect(brilho, CONNECT_ONE_SHOT)
+	return b
+
+
+## Botão de ajustes: âmbar.
+static func botao_ambar(texto: String, largura: float = 300.0, tam: int = 24) -> Button:
+	var b := botao(texto, largura, tam)
+	b.add_theme_stylebox_override("normal", _caixa(Color("4a3510"), Color("e0a23a")))
+	b.add_theme_stylebox_override("hover", _caixa(Color("5c4214"), Color("f5c060")))
+	b.add_theme_stylebox_override("pressed", _caixa(Color("33250b"), Color("f5c060")))
+	b.add_theme_color_override("font_color", Color("fff0d6"))
+	return b
+
+
 ## Botão de ação destrutiva ou de saída: vermelho.
 static func botao_perigo(texto: String, largura: float = 300.0, tam: int = 24) -> Button:
 	var b := botao(texto, largura, tam)

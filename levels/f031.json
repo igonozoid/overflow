@@ -21,13 +21,13 @@
   "amaaaaaaaaaaaaaaaama",
   "maaaaaaaaaaaaaaaaaam"
  ],
- "vagas": 5,
+ "vagas": 4,
  "gerar": {"alvo":0.74,"caixa_max":13,"caixa_min":6,"colunas":4,"secretas":0.28,"semente":311},
  "colunas": [
-  [{"cor":"a","qtd":10},{"cor":"a","qtd":13,"secreta":true},{"cor":"m","qtd":2},{"cor":"a","qtd":6,"secreta":true},{"cor":"r","qtd":7},{"cor":"a","qtd":8,"secreta":true},{"cor":"a","qtd":6},{"cor":"a","qtd":7},{"cor":"a","qtd":10,"secreta":true}],
-  [{"cor":"m","qtd":4},{"cor":"a","qtd":9,"secreta":true},{"cor":"m","qtd":3,"secreta":true},{"cor":"a","qtd":6},{"cor":"r","qtd":10,"secreta":true},{"cor":"a","qtd":10},{"cor":"a","qtd":12},{"cor":"a","qtd":10},{"cor":"a","qtd":8},{"cor":"a","qtd":11},{"cor":"a","qtd":8}],
-  [{"cor":"a","qtd":8},{"cor":"m","qtd":3},{"cor":"a","qtd":8},{"cor":"h","qtd":1},{"cor":"r","qtd":3},{"cor":"m","qtd":3},{"cor":"a","qtd":9},{"cor":"m","qtd":1},{"cor":"a","qtd":8},{"cor":"a","qtd":9},{"cor":"a","qtd":12}],
-  [{"cor":"m","qtd":1},{"cor":"a","qtd":11},{"cor":"a","qtd":12,"secreta":true},{"cor":"m","qtd":2},{"cor":"a","qtd":7,"secreta":true},{"cor":"m","qtd":8},{"cor":"m","qtd":2},{"cor":"a","qtd":10},{"cor":"m","qtd":2}]
+  [{"cor":"m","qtd":4},{"cor":"m","qtd":2},{"cor":"a","qtd":7,"secreta":true},{"cor":"m","qtd":4},{"cor":"a","qtd":6},{"cor":"r","qtd":12},{"cor":"r","qtd":8,"secreta":true},{"cor":"a","qtd":6},{"cor":"m","qtd":3},{"cor":"a","qtd":11},{"cor":"a","qtd":12,"secreta":true}],
+  [{"cor":"a","qtd":10},{"cor":"a","qtd":8},{"cor":"a","qtd":13},{"cor":"m","qtd":1},{"cor":"a","qtd":9},{"cor":"a","qtd":9},{"cor":"a","qtd":11,"secreta":true},{"cor":"m","qtd":3,"secreta":true},{"cor":"h","qtd":1},{"cor":"a","qtd":9},{"cor":"a","qtd":9}],
+  [{"cor":"a","qtd":6},{"cor":"m","qtd":2},{"cor":"a","qtd":8},{"cor":"a","qtd":9,"secreta":true},{"cor":"m","qtd":3},{"cor":"a","qtd":9},{"cor":"m","qtd":3},{"cor":"a","qtd":13},{"cor":"a","qtd":12},{"cor":"a","qtd":6}],
+  [{"cor":"m","qtd":2},{"cor":"a","qtd":7,"secreta":true},{"cor":"a","qtd":6},{"cor":"m","qtd":1},{"cor":"a","qtd":7,"secreta":true},{"cor":"m","qtd":1},{"cor":"m","qtd":2,"secreta":true},{"cor":"a","qtd":10,"secreta":true},{"cor":"a","qtd":9},{"cor":"a","qtd":6}]
  ],
- "robo": {"aleatorio":0.78,"atento":0.99,"semente":311}
+ "robo": {"aleatorio":0.71,"atento":1.0,"semente":313}
 }

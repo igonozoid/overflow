@@ -29,7 +29,7 @@ func _ready() -> void:
 	_fundo.piso_y = _tela.y - 300
 	_fundo.marca = false
 	add_child(_fundo)
-	var topo_predio := 262.0 + Config.margens_seguras(get_viewport()).x * 0.6 + Anuncios.reserva()
+	var topo_predio := 330.0 + Config.margens_seguras(get_viewport()).x * 0.6 + Anuncios.reserva()
 	_rect_predio = Rect2(_tela.x * 0.5 - 120, topo_predio, 240, _tela.y - topo_predio - 330 - Config.margens_seguras(get_viewport()).y)
 	_predio = Predio.new()
 	_predio.area = _rect_predio
@@ -37,12 +37,14 @@ func _ready() -> void:
 	_predio.compacto = true
 	add_child(_predio)
 	var logo := Logo.new()
-	logo.tamanho_fonte = 78
+	logo.tamanho_fonte = 96
 	logo.subtitulo = "VELLUM CORP"
 	var seguro := Config.margens_seguras(get_viewport())
-	logo.position = Vector2(0, 26 + seguro.x * 0.6 + Anuncios.reserva())
-	logo.size = Vector2(_tela.x, 220)
+	logo.position = Vector2(0, 40 + seguro.x * 0.6 + Anuncios.reserva())
+	logo.size = Vector2(_tela.x, 260)
 	add_child(logo)
+	if Skins.em_uso("sala").get("neve", false):
+		Fx.neve(self, Rect2(0, -20, _tela.x, 40))
 	add_child(PosProcesso.new())
 	var ui := CanvasLayer.new()
 	ui.layer = 3
@@ -75,7 +77,7 @@ func _ready() -> void:
 	linha2.alignment = BoxContainer.ALIGNMENT_CENTER
 	linha2.add_theme_constant_override("separation", 10)
 	caixa.add_child(linha2)
-	var conf := Tema.botao(tr("CONFIGURAÇÕES"), 220, 16)
+	var conf := Tema.botao_ambar(tr("CONFIGURAÇÕES"), 220, 16)
 	conf.custom_minimum_size.y = 44
 	conf.pressed.connect(func(): configuracoes.emit())
 	linha2.add_child(conf)

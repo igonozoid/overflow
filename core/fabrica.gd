@@ -102,25 +102,24 @@ static func criar(indice: int) -> Fase:
 	var pico := n % 5 == 0
 	var respiro := n % 5 == 1
 	var colunas := 4 if andar > 30 else 5
-	var vagas := 4
-	if pico and k > 0.2:
-		vagas = 3
-	elif respiro:
-		vagas = 5
 	var celulas := 0
 	for c in f.grade:
 		if c >= 0:
 			celulas += 1
 	var media := clampf(float(celulas) / (12.0 + 10.0 * k), 5.0, 40.0)
-	var caixa_min := int(media * 0.5)
-	var caixa_max := int(media * 1.3)
+	# Dente de serra: no pico, cubículos menores (mais escolhas erradas); no respiro, maiores.
+	var ajuste := 0.7 if pico and k > 0.1 else (1.4 if respiro else 1.0)
+	var caixa_min := maxi(1, int(media * 0.5 * ajuste))
+	var caixa_max := maxi(2, int(media * 1.3 * ajuste))
 	var secretas := lerpf(0.3, 0.6, k)
-	f.dados["colunas"] = Gerador.gerar(f, rng.randi(), colunas, caixa_min, caixa_max, secretas)
-	# Conferência rápida de justiça: se quem joga com atenção perde demais,
-	# a fase ganha uma vaga (até duas).
-	for extra in 3:
-		f.n_vagas = vagas + extra
-		if extra == 2 or Robo.taxa(f.regras(), 10, n, "atento") >= 0.8:
+	# Vagas fixas; a justiça é ajustada com a semente e o tamanho dos cubículos:
+	# se quem joga com atenção perde demais, tenta outra ordem e cubículos maiores.
+	f.n_vagas = Fase.VAGAS
+	var semente := rng.randi()
+	for tentativa in 4:
+		var escala := 1.0 + tentativa * 0.35
+		f.dados["colunas"] = Gerador.gerar(f, semente + tentativa, colunas, int(caixa_min * escala), int(caixa_max * escala), secretas)
+		if Robo.taxa(f.regras(), 10, n, "atento") >= 0.8:
 			break
 	f.dados["vagas"] = f.n_vagas
 	return f

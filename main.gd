@@ -8,6 +8,7 @@ const Resultado := preload("res://ui/resultado.gd")
 const Mapa := preload("res://ui/mapa.gd")
 const Loja := preload("res://ui/loja.gd")
 const Oficina := preload("res://ui/oficina.gd")
+const Rastro := preload("res://ui/rastro.gd")
 const Configuracoes := preload("res://ui/configuracoes.gd")
 
 var fases: PackedStringArray
@@ -17,6 +18,7 @@ var _resultado: CanvasLayer
 
 func _ready() -> void:
 	add_child(Oficina.new())
+	add_child(Rastro.new())
 	get_tree().set_auto_accept_quit(false)
 	get_tree().set_quit_on_go_back(false)
 	fases = PackedStringArray()

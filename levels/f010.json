@@ -30,5 +30,5 @@
   [{"cor":"k","qtd":8},{"cor":"a","qtd":14},{"cor":"w","qtd":3},{"cor":"k","qtd":10},{"cor":"a","qtd":14},{"cor":"y","qtd":8},{"cor":"y","qtd":1},{"cor":"k","qtd":7}],
   [{"cor":"a","qtd":16},{"cor":"y","qtd":13},{"cor":"k","qtd":10},{"cor":"r","qtd":14},{"cor":"y","qtd":9},{"cor":"y","qtd":15},{"cor":"k","qtd":11},{"cor":"w","qtd":2}]
  ],
- "robo": {"aleatorio":0.54,"atento":1.0,"semente":103}
+ "robo": {"aleatorio":0.53,"atento":1.0,"semente":103}
 }

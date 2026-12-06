@@ -18,7 +18,7 @@
   ".kkkkkkkkkkkkkk.",
   ".aaaaaaaaaaaaaaa"
  ],
- "vagas": 5,
+ "vagas": 4,
  "gerar": {"alvo":0.95,"caixa_max":9,"caixa_min":4,"colunas":3,"secretas":0.0,"semente":111},
  "colunas": [
   [{"cor":"w","qtd":5},{"cor":"r","qtd":5},{"cor":"k","qtd":7},{"cor":"a","qtd":5},{"cor":"r","qtd":9},{"cor":"k","qtd":6},{"cor":"r","qtd":7},{"cor":"k","qtd":9}],

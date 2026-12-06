@@ -11,6 +11,8 @@ extends RefCounted
 ##   colunas: [[{"cor": "letra", "qtd": n}, ...], ...] com a frente primeiro
 
 const PASTA := "res://levels"
+## Vagas na esteira em todas as fases; mais só com o Temporário.
+const VAGAS := 4
 
 var dados := {}
 var id := ""
@@ -59,7 +61,8 @@ func _ler(j: Dictionary) -> void:
 	andar = int(j.get("andar", 40))
 	legenda = str(j.get("legenda", ""))
 	dica = str(j.get("dica", ""))
-	n_vagas = int(j.get("vagas", 5))
+	# Vagas fixas no jogo inteiro (o Temporário compra mais durante a fase).
+	n_vagas = VAGAS
 	# Textos no idioma atual: arquivos de idioma primeiro, depois o próprio arquivo da fase.
 	var lingua: Dictionary = j.get(Textos.atual(), {})
 	titulo = Textos.fase(id, "titulo", str(lingua.get("titulo", titulo)))

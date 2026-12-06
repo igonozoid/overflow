@@ -28,13 +28,13 @@
   ".....kkkkk.....",
   "......kkk......"
  ],
- "vagas": 3,
+ "vagas": 4,
  "gerar": {"alvo":0.61,"caixa_max":15,"caixa_min":6,"colunas":4,"secretas":0.32,"semente":381},
  "colunas": [
-  [{"cor":"k","qtd":14},{"cor":"y","qtd":10},{"cor":"y","qtd":14},{"cor":"o","qtd":2,"secreta":true},{"cor":"y","qtd":6},{"cor":"y","qtd":14}],
-  [{"cor":"w","qtd":9},{"cor":"w","qtd":8},{"cor":"y","qtd":11},{"cor":"y","qtd":8},{"cor":"y","qtd":7}],
-  [{"cor":"k","qtd":4},{"cor":"y","qtd":14},{"cor":"w","qtd":9},{"cor":"o","qtd":4},{"cor":"y","qtd":6}],
-  [{"cor":"a","qtd":10},{"cor":"w","qtd":6},{"cor":"y","qtd":13},{"cor":"y","qtd":9,"secreta":true}]
+  [{"cor":"a","qtd":10},{"cor":"y","qtd":9},{"cor":"y","qtd":11},{"cor":"y","qtd":13},{"cor":"y","qtd":14}],
+  [{"cor":"w","qtd":10},{"cor":"y","qtd":14},{"cor":"y","qtd":10}],
+  [{"cor":"k","qtd":9},{"cor":"k","qtd":9,"secreta":true},{"cor":"w","qtd":9},{"cor":"y","qtd":13},{"cor":"y","qtd":17,"secreta":true}],
+  [{"cor":"w","qtd":9},{"cor":"o","qtd":2,"secreta":true},{"cor":"w","qtd":4},{"cor":"y","qtd":11},{"cor":"o","qtd":4}]
  ],
- "robo": {"aleatorio":0.67,"atento":1.0,"semente":389}
+ "robo": {"aleatorio":0.74,"atento":1.0,"semente":381}
 }

@@ -153,6 +153,8 @@ func _gera_efeitos() -> void:
 	_sfx["vitoria"] = _wav(_mix([_acorde([220.0, 261.63, 329.63, 493.88], 2.6, 0.16),
 			_atrasa(_fm(1318.51, 3.5, 1.0, 1.6, 0.2), 0.35), _atrasa(_fm(1760.0, 3.5, 1.0, 1.4, 0.14), 0.55)]))
 	_sfx["overflow"] = _wav(_mix([_queda(90.0, 30.0, 1.6, 0.9), _ruido(1.2, 0.5, 0.25), _acorde([146.83, 155.56, 207.65], 1.8, 0.12)]))
+	_sfx["tropeco"] = _wav(_mix([_ruido(0.3, 0.3, 0.45), _queda(150.0, 55.0, 0.35, 0.7), _atrasa(_varre_suave(900.0, 300.0, 0.35, 0.12), 0.05)]))
+	_sfx["quique"] = _wav(_queda(320.0, 200.0, 0.09, 0.45))
 	_sfx["elevador"] = _wav(_mix([_fm(1046.5, 3.5, 1.0, 1.4, 0.3), _atrasa(_fm(830.61, 3.5, 1.0, 1.6, 0.25), 0.4)]))
 
 
@@ -180,6 +182,19 @@ func _queda(f0: float, f1: float, dur: float, vol: float) -> PackedFloat32Array:
 		fase += lerpf(f0, f1, sqrt(k)) / RATE
 		var env := minf(1.0, k * 80.0) * pow(1.0 - k, 2.0)
 		s[i] = (sin(TAU * fase) + 0.15 * sin(TAU * fase * 2.0)) * env * vol
+	return s
+
+
+## Assobio de algo voando: seno que desce, suave.
+func _varre_suave(f0: float, f1: float, dur: float, vol: float) -> PackedFloat32Array:
+	var n := int(dur * RATE)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var k := float(i) / n
+		fase += lerpf(f0, f1, k) / RATE
+		s[i] = sin(TAU * fase) * vol * sin(PI * k)
 	return s
 
 

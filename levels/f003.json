@@ -17,7 +17,7 @@
   "...oooo...",
   "...oooo..."
  ],
- "vagas": 5,
+ "vagas": 4,
  "gerar": {"alvo":0.9,"caixa_max":7,"caixa_min":3,"colunas":2,"semente":31},
  "colunas": [
   [{"cor":"g","qtd":4},{"cor":"m","qtd":4},{"cor":"o","qtd":5},{"cor":"o","qtd":5},{"cor":"o","qtd":1}],

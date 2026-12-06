@@ -107,3 +107,30 @@ static func poeira(pai: Node, area: Rect2) -> CPUParticles2D:
 	p.material = material_aditivo()
 	pai.add_child(p)
 	return p
+
+
+## Poeira no chão quando alguém cai.
+static func poeira_queda(pai: Node, pos: Vector2) -> void:
+	explosao(pai, pos, Color(0.75, 0.75, 0.7, 0.6), 12, 70.0, 0.6, Vector2(0, -20), 4.0, Vector2(0, -1), 120.0)
+
+
+## Neve caindo devagar (tema de Natal).
+static func neve(pai: Node, area: Rect2) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.amount = 60
+	p.lifetime = 12.0
+	p.preprocess = 12.0
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = area.size * 0.5
+	p.position = area.get_center()
+	p.direction = Vector2(0.2, 1)
+	p.spread = 25.0
+	p.gravity = Vector2(4, 18)
+	p.initial_velocity_min = 25.0
+	p.initial_velocity_max = 55.0
+	p.scale_amount_min = 1.5
+	p.scale_amount_max = 3.2
+	p.color = Color(0.95, 0.97, 1.0, 0.75)
+	p.z_index = 25
+	pai.add_child(p)
+	return p
