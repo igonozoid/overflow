@@ -739,8 +739,16 @@ func _desenha_topo(ci: Node2D) -> void:
 	ci.draw_rect(Rect2(0, -120, tela.x, 212), Color(0.03, 0.035, 0.05, 0.88))
 	ci.draw_rect(Rect2(0, 92, tela.x, 2), Color("2d3442"))
 	ci.draw_string(f, Vector2(20, 38), tr("ANDAR %d") % fase.andar, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fd9c2"))
-	ci.draw_string(Config.fonte_titulo, Vector2(20, 70), tr("FASE %d") % numero, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("e9e6df"))
-	ci.draw_string(f, Vector2(150, 70), fase.titulo.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, tela.x - 250, 16, Color("8a93a6"))
+	var rotulo_fase := tr("FASE %d") % numero
+	ci.draw_string(Config.fonte_titulo, Vector2(20, 70), rotulo_fase, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("e9e6df"))
+	# O título começa depois do número da fase e diminui até caber antes do saldo de clipes.
+	var x_titulo := 20.0 + Config.fonte_titulo.get_string_size(rotulo_fase, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 14.0
+	var cabe := tela.x - 150.0 - x_titulo
+	var titulo_txt := fase.titulo.to_upper()
+	var tam_titulo := 16
+	while tam_titulo > 10 and f.get_string_size(titulo_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam_titulo).x > cabe:
+		tam_titulo -= 1
+	ci.draw_string(f, Vector2(x_titulo, 70), titulo_txt, HORIZONTAL_ALIGNMENT_LEFT, cabe, tam_titulo, Color("8a93a6"))
 	# Barra de progresso do arquivo.
 	var total := 0
 	for g in fase.grade:
@@ -751,7 +759,7 @@ func _desenha_topo(ci: Node2D) -> void:
 	ci.draw_rect(barra, Color("1d222c"))
 	ci.draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
 	if velocidade > 1.2:
-		Desenho.texto(ci, f, Vector2(tela.x * 0.5, 162), tr(">> ACELERADO"), 15, Color("8fd9c2", 0.85))
+		Desenho.texto(ci, f, Vector2(tela.x * 0.5, 170), tr(">> ACELERADO"), 15, Color("8fd9c2", 0.85))
 
 
 func _desenha_esteira() -> void:

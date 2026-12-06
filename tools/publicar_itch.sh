@@ -8,6 +8,8 @@ ITCH_USER="${ITCH_USER:-igonoz}"
 ITCH_GAME="${ITCH_GAME:-overflow}"
 [ -f .env ] && source .env
 VERSAO="${1:-$(grep -oP 'version/name="\K[^"]+' export_presets.cfg | head -1)}"
+# Não publica com tradução faltando.
+python3 tools/checar_traducoes.py
 mkdir -p build/linux build/windows build/android
 godot --headless --path . --export-release "Linux" build/linux/OverFlow.x86_64
 godot --headless --path . --export-release "Windows Desktop" build/windows/OverFlow.exe

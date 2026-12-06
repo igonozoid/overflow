@@ -12,6 +12,7 @@ func _init() -> void:
 	_teste_vantagens()
 	_teste_fases()
 	_teste_fabrica()
+	_teste_traducoes()
 	print("FALHAS: %d" % falhas if falhas else "Todos os testes passaram.")
 	quit(1 if falhas else 0)
 
@@ -127,3 +128,10 @@ func _teste_fabrica() -> void:
 		_confere(a.grade == b.grade and a.n_vagas == b.n_vagas, "fábrica %d é sempre igual" % i)
 		_confere(Robo.taxa(a.regras(), 20, 1, "atento") > 0.0, "fábrica %d tem solução" % i)
 	_confere(Fabrica.criar(999).andar == 1, "fase 1000 fica no 1º andar")
+
+
+func _teste_traducoes() -> void:
+	# Todo texto com tr() precisa existir em todos os idiomas (tools/checar_traducoes.py).
+	var saida: Array = []
+	var codigo := OS.execute("python3", [ProjectSettings.globalize_path("res://tools/checar_traducoes.py")], saida, true)
+	_confere(codigo == 0, "traduções completas:\n" + "\n".join(saida))

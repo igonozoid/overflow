@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-06
+
+- "Acelerado" não fica mais atrás da barra de extras.
+- Títulos longos de fase (como na fase 1000) diminuem para caber, sem sobrepor o número da fase.
+- Lista de idiomas abaixo do banner.
+- Checagem automática de traduções: os testes e a publicação falham se algum texto ficar sem tradução em algum idioma.
+
 ## 0.6.0 — 2026-12-06
 
 - Vestiário na loja: uniformes dos funcionários, estilos de blocos e luz da sala, comprados com clipes.

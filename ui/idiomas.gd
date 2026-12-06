@@ -10,6 +10,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var tela := get_viewport().get_visible_rect().size
 	var seguro := Config.margens_seguras(get_viewport())
+	seguro.x += Anuncios.reserva()
 	var fundo := ColorRect.new()
 	fundo.color = Color(0.02, 0.03, 0.05, 0.96)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
