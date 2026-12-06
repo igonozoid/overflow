@@ -42,6 +42,10 @@ func _ready() -> void:
 			escolheu.emit(codigo)
 			queue_free())
 		caixa.add_child(b)
+	rolagem.scroll_deadzone = 12
+	for n in caixa.find_children("*", "Control", true, false):
+		if n.mouse_filter == Control.MOUSE_FILTER_STOP:
+			n.mouse_filter = Control.MOUSE_FILTER_PASS
 	var nota := Tema.rotulo(tr("Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo."), 14, Color("8a93a6"))
 	nota.position = Vector2(30, tela.y - 150 - seguro.y)
 	nota.size = Vector2(tela.x - 60, 40)

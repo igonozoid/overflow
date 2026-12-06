@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3 — 2026-12-06
+
+- Rolagem pelo toque na loja e na lista de idiomas, mesmo arrastando sobre os botões.
+- O tropeço do último bloco passa em câmera lenta, mesmo com a fase acelerada.
+- "Acelerado" mais abaixo, longe da barra de extras, com brilho pulsando.
+
 ## 0.6.2 — 2026-12-06
 
 - Trocar o idioma durante a fase atualiza na hora o título, a dica, os botões de extras e a pausa.

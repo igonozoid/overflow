@@ -203,6 +203,12 @@ func _process(delta: float) -> void:
 			sem_fila = false
 			break
 	var alvo := 2.6 if ((_segurando and _tempo_segurando > 0.22) or sem_fila) and not fim else 1.0
+	# O tropeço do último bloco passa em câmera lenta, mesmo acelerado.
+	if not _bloco_voando.is_empty():
+		alvo = 0.6
+	for t in trabalhadores:
+		if t.get("estado", "") != "":
+			alvo = 0.6
 	velocidade = move_toward(velocidade, alvo, delta * 6.0)
 	var dt := delta * velocidade
 	_esteira = fmod(_esteira + dt * 30.0, 24.0)
@@ -777,7 +783,12 @@ func _desenha_topo(ci: Node2D) -> void:
 	ci.draw_rect(barra, Color("1d222c"))
 	ci.draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
 	if velocidade > 1.2:
-		Desenho.texto(ci, f, Vector2(tela.x * 0.5, 170), tr(">> ACELERADO"), 15, Color("8fd9c2", 0.85))
+		# Texto com brilho pulsando, abaixo da barra de extras.
+		var p_acel := Vector2(tela.x * 0.5, 186)
+		var pulso_acel := 0.6 + 0.4 * sin(_tempo * 6.0)
+		for off in [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0, 2), Vector2(-1, -1), Vector2(1, 1)]:
+			Desenho.texto(ci, f, p_acel + off, tr(">> ACELERADO"), 15, Color(0.56, 0.95, 0.8, 0.18 * pulso_acel), false)
+		Desenho.texto(ci, f, p_acel, tr(">> ACELERADO"), 15, Color(0.75, 1.0, 0.9, 0.75 + 0.25 * pulso_acel), false)
 
 
 func _desenha_esteira() -> void:

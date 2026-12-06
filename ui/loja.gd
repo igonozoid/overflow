@@ -118,6 +118,11 @@ func _ready() -> void:
 	volta.pressed.connect(func(): voltar.emit())
 	ui.add_child(volta)
 	_atualiza()
+	# Rolagem pelo toque: os itens deixam o arrasto passar para a rolagem.
+	rolagem.scroll_deadzone = 12
+	for n in caixa.find_children("*", "Control", true, false):
+		if n.mouse_filter == Control.MOUSE_FILTER_STOP:
+			n.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 func _atualiza() -> void:
