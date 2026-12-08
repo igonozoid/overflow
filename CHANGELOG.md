@@ -3,6 +3,7 @@
 ## 0.7.1 — 2026-12-07
 
 - Menos aquecimento e bateria: o jogo agora desenha no máximo 60 quadros por segundo nas fases e 30 nos menus, loja, torre e tela de fim. Em celulares com tela de 120 Hz ele desenhava o dobro do necessário.
+- Novas opções em Configurações: **Luzes piscando** (lâmpadas que tremem e falham, letreiros com falha) e **Tropeço** (a animação do último bloco). As duas começam desligadas.
 
 ## 0.7.0 — 2026-12-06
 

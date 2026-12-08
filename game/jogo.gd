@@ -374,7 +374,7 @@ func _chegou(t: Dictionary) -> void:
 			_som_coleta = 0.06
 		t["carga"] = t["depto"]
 		# O último bloco da fase: quem o leva vai tropeçar no caminho de volta.
-		if r.restantes == 0:
+		if r.restantes == 0 and Config.tropeco:
 			t["tropeca"] = true
 		t["volta"] = true
 		var pts: PackedVector2Array = t["pts"]

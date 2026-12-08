@@ -9,6 +9,11 @@ var som := true
 var vibrar := true
 var simbolos := true
 var efeitos_tela := true
+## Lâmpadas que tremem e falham, letreiros com falha (desligado por padrão:
+## incomoda algumas pessoas).
+var luzes_piscando := false
+## Animação do funcionário tropeçando no último bloco da fase.
+var tropeco := false
 ## "auto" segue o idioma do celular; senão o código de um arquivo em idiomas/
 var idioma := "auto"
 ## Índice da próxima fase a jogar (0 = primeira).
@@ -48,6 +53,8 @@ func _ready() -> void:
 		vibrar = bool(cfg.get_value("config", "vibrar", vibrar))
 		simbolos = bool(cfg.get_value("config", "simbolos", simbolos))
 		efeitos_tela = bool(cfg.get_value("config", "efeitos_tela", efeitos_tela))
+		luzes_piscando = bool(cfg.get_value("config", "luzes_piscando", luzes_piscando))
+		tropeco = bool(cfg.get_value("config", "tropeco", tropeco))
 		idioma = str(cfg.get_value("config", "idioma", idioma))
 		fase = int(cfg.get_value("progresso", "fase", 0))
 		provas = PackedStringArray(cfg.get_value("progresso", "provas", []))
@@ -65,7 +72,7 @@ func _ready() -> void:
 
 func salva() -> void:
 	var cfg := ConfigFile.new()
-	for k in ["som", "vibrar", "simbolos", "efeitos_tela", "idioma"]:
+	for k in ["som", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "idioma"]:
 		cfg.set_value("config", k, get(k))
 	cfg.set_value("progresso", "fase", fase)
 	cfg.set_value("progresso", "provas", Array(provas))

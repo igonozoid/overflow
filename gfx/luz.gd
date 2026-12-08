@@ -62,11 +62,13 @@ func _process(delta: float) -> void:
 			queue_free()
 		return
 	var e := base_energy
-	if flicker > 0.0:
+	if flicker > 0.0 and Config.luzes_piscando:
 		e *= 1.0 - flicker * (0.5 + 0.5 * sin(t * 13.0) * sin(t * 7.3 + 1.0))
 		# De vez em quando a lâmpada falha de verdade.
 		if falha <= 0.0 and _rng.randf() < delta * 0.12:
 			falha = _rng.randf_range(0.12, 0.45)
+	if not Config.luzes_piscando:
+		falha = 0.0
 	if falha > 0.0:
 		falha -= delta
 		e *= 0.15 if fmod(falha * 25.0, 1.0) < 0.5 else 0.8

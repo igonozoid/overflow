@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_proxima -= delta
-	if _proxima <= 0.0:
+	if _proxima <= 0.0 and Config.luzes_piscando:
 		_falha = _rng.randf_range(0.15, 0.5)
 		_proxima = _rng.randf_range(4.0, 11.0)
 	if _falha > 0.0:

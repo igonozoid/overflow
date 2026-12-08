@@ -96,7 +96,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	if _titulo:
 		# Letreiro com falha: treme e troca de cor por instantes.
-		var falha := fmod(_t, 1.7) < 0.12
+		var falha := Config.luzes_piscando and fmod(_t, 1.7) < 0.12
 		_titulo.position.x = randf_range(-6, 6) if falha else 0.0
 		_titulo.add_theme_color_override("font_color", Color("4fd6e0") if falha else Color("e04848"))
 

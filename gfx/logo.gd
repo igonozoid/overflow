@@ -83,7 +83,7 @@ func _rotulo(txt: String, y: float) -> Label:
 
 func _process(delta: float) -> void:
 	_t += delta
-	var falha := fmod(_t, 3.1) < 0.12
+	var falha := Config.luzes_piscando and fmod(_t, 3.1) < 0.12
 	for k in _fantasmas.size():
 		var g := _fantasmas[k]
 		g.visible = falha
