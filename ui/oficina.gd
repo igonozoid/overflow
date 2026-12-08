@@ -44,9 +44,11 @@ func _ativa() -> void:
 	_ativo = true
 	Config.vibra(80)
 	_botao = Button.new()
-	_botao.text = "·"
+	_botao.text = "•"
 	_botao.focus_mode = Control.FOCUS_NONE
-	_botao.modulate = Color(1, 1, 1, 0.35)
+	_botao.add_theme_font_size_override("font_size", 22)
+	_botao.add_theme_color_override("font_color", Color("8fd9c2"))
+	_botao.modulate = Color(1, 1, 1, 0.55)
 	_botao.custom_minimum_size = Vector2(36, 36)
 	var tela := get_viewport().get_visible_rect().size
 	_botao.position = Vector2(4, tela.y * 0.5)

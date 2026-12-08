@@ -9,11 +9,11 @@ var som := true
 var vibrar := true
 var simbolos := true
 var efeitos_tela := true
-## Lâmpadas que tremem e falham, letreiros com falha (desligado por padrão:
+## Lâmpadas que tremem e falham, letreiros com falha (pode ser desligado:
 ## incomoda algumas pessoas).
-var luzes_piscando := false
+var luzes_piscando := true
 ## Animação do funcionário tropeçando no último bloco da fase.
-var tropeco := false
+var tropeco := true
 ## "auto" segue o idioma do celular; senão o código de um arquivo em idiomas/
 var idioma := "auto"
 ## Índice da próxima fase a jogar (0 = primeira).
