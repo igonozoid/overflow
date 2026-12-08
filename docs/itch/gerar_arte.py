@@ -117,6 +117,16 @@ def main():
     cola_com_sombra(c, moldura(q("fase"), 230), (366, 40))
     c.convert("RGB").save(os.path.join(SAI, "capa_630x500.png"), optimize=True)
 
+    # Prévia social do GitHub 1280x640 (Settings > Social preview).
+    g = escurece(cobre(q("torre"), 1280, 640, fx=0.9, fy=0.5), 0.6).convert("RGBA")
+    lg = la.resize((round(la.width * 0.8), round(la.height * 0.8)), Image.LANCZOS)
+    g.alpha_composite(lg, (70, 60))
+    d = ImageDraw.Draw(g)
+    d.text((80, 450), "Puzzle de cores de uma mão só", font=ImageFont.truetype(FONTE, 36), fill=CREME)
+    d.text((80, 500), "1.000 fases · Android, Windows e Linux", font=ImageFont.truetype(FONTE_B, 26), fill=MENTA)
+    cola_com_sombra(g, moldura(q("fase"), 300), (780, 50))
+    g.convert("RGB").save(os.path.join(SAI, "github_social_1280x640.png"), optimize=True)
+
     # Emblema 512: o ícone do jogo com halo.
     icone = Image.open(os.path.join(RAIZ, "icons/icone_1024.png")).convert("RGBA")
     icone.save(os.path.join(SAI, "icone_1024.png"))

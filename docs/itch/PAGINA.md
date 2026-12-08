@@ -41,6 +41,11 @@ Endereço: <https://igonoz.itch.io/overflow> · Edite em **Dashboard → OverFlo
 Em **Edit game → Description**, troque para o modo HTML e cole `descricao.html`.
 O repositório é público, então as imagens já vêm direto do GitHub e não precisam ser enviadas.
 
+### GitHub (prévia ao compartilhar o link)
+
+Em **github.com/igonozoid/overflow → Settings → General → Social preview → Edit → Upload an image**,
+envie `imagens/github_social_1280x640.png`.
+
 ### Ícone e logo
 
 - `imagens/icone_1024.png`: ícone do jogo e avatar.
