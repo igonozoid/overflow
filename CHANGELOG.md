@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 — 2026-12-07
+
+- Menos aquecimento e bateria: o jogo agora desenha no máximo 60 quadros por segundo nas fases e 30 nos menus, loja, torre e tela de fim. Em celulares com tela de 120 Hz ele desenhava o dobro do necessário.
+
 ## 0.7.0 — 2026-12-06
 
 - Sem o número 13: a numeração das fases pula do 12 para o 14, e a torre não tem 13º andar, como nos elevadores. As 1.000 fases agora vão do 40º andar até o **térreo**.

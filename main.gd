@@ -55,6 +55,16 @@ func _voltar() -> void:
 	_menu()
 
 
+## Limita os quadros por segundo: telas de celular de 120 Hz faziam o jogo
+## desenhar o dobro do necessário e esquentar. Fase a 60, menus a 30.
+const FPS_FASE := 60
+const FPS_MENU := 30
+
+
+func _fps(n: int) -> void:
+	Engine.max_fps = n
+
+
 func _total() -> int:
 	return maxi(fases.size(), Fabrica.TOTAL)
 
@@ -71,6 +81,7 @@ func _troca(novo: Node) -> void:
 
 
 func _menu() -> void:
+	_fps(FPS_MENU)
 	Anuncios.banner(true)
 	var m := Menu.new()
 	m.total_fases = _total()
@@ -86,6 +97,7 @@ func _menu() -> void:
 
 
 func _mapa() -> void:
+	_fps(FPS_MENU)
 	Anuncios.banner(true)
 	var m := Mapa.new()
 	m.voltar.connect(_menu)
@@ -93,6 +105,7 @@ func _mapa() -> void:
 
 
 func _loja() -> void:
+	_fps(FPS_MENU)
 	Anuncios.banner(true)
 	var l := Loja.new()
 	l.voltar.connect(_menu)
@@ -100,6 +113,7 @@ func _loja() -> void:
 
 
 func _jogar(i: int) -> void:
+	_fps(FPS_FASE)
 	Anuncios.banner(false)
 	# Fases desenhadas à mão vêm dos arquivos; depois delas, da fábrica.
 	var f := Fase.carregar(fases[i]) if i < fases.size() else Fabrica.criar(i)
@@ -113,6 +127,7 @@ func _jogar(i: int) -> void:
 
 ## Joga uma fase avulsa (do editor), sem mexer no progresso.
 func jogar_fase(f: Fase) -> void:
+	_fps(FPS_FASE)
 	Anuncios.banner(false)
 	var j := Jogo.new()
 	j.iniciar(f, 0)
@@ -142,9 +157,11 @@ func _fim(i: int, f: Fase, venceu: bool) -> void:
 		if Config.gastar("temporario"):
 			_resultado.queue_free()
 			_resultado = null
+			_fps(FPS_FASE)
 			Anuncios.banner(false)
 			_tela.continuar())
 	_resultado = r
+	_fps(FPS_MENU)
 	Anuncios.banner(true)
 	add_child(r)
 
