@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.2 — 2026-12-09
+
+- As fases 51 a 1000 foram redesenhadas. Saíram as colchas, mandalas e criaturas sorteadas; no lugar, 156 objetos da Vellum Corp desenhados um a um, cada um em duas versões, com título e legenda próprios que combinam com o desenho.
+- Cada andar é um setor da empresa (TI, RH, Financeiro, Jurídico, Limpeza, Arquivo...) e mostra os objetos daquele setor. O térreo é a recepção.
+- Nos andares mais fundos, as provas aparecem fotografadas: polaroide, ficha, saco de prova ou foto de perícia com régua.
+- A última fase de cada andar é a porta do elevador, com o número do andar; a fase 1000 é a porta giratória da saída.
+
 ## 0.7.1 — 2026-12-07
 
 - Menos aquecimento e bateria: o jogo agora desenha no máximo 60 quadros por segundo nas fases e 30 nos menus, loja, torre e tela de fim. Em celulares com tela de 120 Hz ele desenhava o dobro do necessário.

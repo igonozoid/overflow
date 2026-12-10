@@ -32,10 +32,9 @@ def ler_textos():
 
 
 def ler_fabrica():
-    s = open(os.path.join(RAIZ, "core", "fabrica.gd"), encoding="utf-8").read()
-    tit = re.findall(r'\["([^"]*%s)", "([^"]*%s)"\]', s)
-    leg = re.findall(r'\["([^"]+)", "([^"]+)"\],?\n', s[s.index("const LEGENDAS"):])
-    return tit, leg
+    """Títulos e legendas das fases 51 a 1000, em pares (português, outro idioma)."""
+    t = json.load(open(os.path.join(RAIZ, "tools", "desenhos", "fabrica_textos.json"), encoding="utf-8"))
+    return t
 
 
 def ler_fases():
@@ -51,7 +50,9 @@ def main():
         return importar(sys.argv[1])
     ui_en = ler_textos()
     ui_en.update(EXTRA_EN)
-    tit, leg = ler_fabrica()
+    fab = ler_fabrica()
+    tit = list(zip(fab["pt"]["titulos"], fab["en"]["titulos"]))
+    leg = list(zip(fab["pt"]["legendas"], fab["en"]["legendas"]))
     fases = ler_fases()
     pt_ui = list(ui_en.keys())
     os.makedirs(os.path.join(RAIZ, "idiomas"), exist_ok=True)
@@ -66,7 +67,7 @@ def main():
     json.dump(en, open(os.path.join(RAIZ, "idiomas", "en.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     import idiomas_es as es_src
     es = {"codigo": "es", "nome": "Español", "prova": es_src.PROVA, "interface": es_src.UI, "fases": {},
-          "fabrica": {"titulos": es_src.TITULOS, "legendas": es_src.LEGENDAS}}
+          "fabrica": fab["es"]}
     for fid, (t, l, h) in es_src.FASES.items():
         es["fases"][fid] = {"titulo": t, "legenda": l}
         if h:

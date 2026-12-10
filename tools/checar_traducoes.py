@@ -41,6 +41,7 @@ def main():
     s = open(os.path.join(RAIZ, "core", "skins.gd"), encoding="utf-8").read()
     chaves |= set(re.findall(r'"(?:nome|descricao)": "([^"]+)"', s))
     fases = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(RAIZ, "levels", "f*.json")))]
+    cat = json.load(open(os.path.join(RAIZ, "levels", "catalogo.json"), encoding="utf-8"))
     for arq in sorted(glob.glob(os.path.join(RAIZ, "idiomas", "*.json"))):
         d = json.load(open(arq, encoding="utf-8"))
         cod = d["codigo"]
@@ -58,7 +59,7 @@ def main():
                 if campo in f and campo not in t:
                     falhas.append("[%s] fase %s sem %s" % (cod, f["id"], campo))
         fab = d.get("fabrica", {})
-        if len(fab.get("titulos", [])) < 10 or len(fab.get("legendas", [])) < 16:
+        if len(fab.get("titulos", [])) != len(cat["titulos"]) or len(fab.get("legendas", [])) != len(cat["legendas"]):
             falhas.append("[%s] listas da fábrica incompletas" % cod)
     for f in falhas:
         print(f)

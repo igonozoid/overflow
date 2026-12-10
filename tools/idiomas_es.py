@@ -151,24 +151,4 @@ FASES = {
  "f050": ("Ascensor Abierto", "Prueba 050 — El ascensor se abrió en el piso 39. Dentro, solo una luz roja.", None),
 }
 
-TITULOS = ["Credencial %s", "Archivo %s", "Informe %s", "Anexo %s", "Memorando %s", "Protocolo %s", "Ficha %s",
-           "Orden de Trabajo %s", "Inventario %s", "Auditoría %s"]
-LEGENDAS = [
- "Nadie firmó este documento. Aun así, fue aprobado.",
- "Encontrado en un cajón que no tenía fondo.",
- "La copia salió antes de que alguien pulsara el botón.",
- "RR. HH. pide que no se comente este asunto.",
- "Estaba en el escritorio de alguien que nunca fue contratado.",
- "El sello de recibido es de mañana.",
- "Las luces del piso parpadearon tres veces cuando se archivó.",
- "Figura en el inventario desde antes de la fundación del edificio.",
- "El ascensor se detuvo en este piso sin que nadie lo llamara.",
- "Tiene tu letra. No recuerdas haberlo escrito.",
- "El aire acondicionado de este sector sopla un poco tibio, como una respiración.",
- "Alguien tachó con fuerza el nombre del departamento.",
- "El plano del piso muestra una sala de más.",
- "Lo encontraron en el sótano. Todavía estaba caliente.",
- "La impresora imprimió esto sola a las 3:33.",
- "El empleado responsable renunció a mitad de la frase.",
-]
 PROVA = "Prueba"
