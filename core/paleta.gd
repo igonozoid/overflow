@@ -19,16 +19,35 @@ const DEPARTAMENTOS := {
 }
 
 
+# Cores calculadas uma vez só: estas funções rodam milhares de vezes por quadro.
+static var _cor := {}
+static var _clara := {}
+static var _escura := {}
+
+
 static func cor(depto: String) -> Color:
-	return DEPARTAMENTOS.get(depto, {"cor": Color.MAGENTA})["cor"]
+	var c = _cor.get(depto)
+	if c == null:
+		var d = DEPARTAMENTOS.get(depto)
+		c = d["cor"] if d != null else Color.MAGENTA
+		_cor[depto] = c
+	return c
 
 
 static func clara(depto: String) -> Color:
-	return cor(depto).lerp(Color.WHITE, 0.35)
+	var c = _clara.get(depto)
+	if c == null:
+		c = cor(depto).lerp(Color.WHITE, 0.35)
+		_clara[depto] = c
+	return c
 
 
 static func escura(depto: String) -> Color:
-	return cor(depto).darkened(0.42)
+	var c = _escura.get(depto)
+	if c == null:
+		c = cor(depto).darkened(0.42)
+		_escura[depto] = c
+	return c
 
 
 static func simbolo(depto: String) -> String:

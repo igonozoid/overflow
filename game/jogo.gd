@@ -134,7 +134,7 @@ func _layout() -> void:
 	_grade.regras = r
 	_grade.origem = origem
 	_grade.cel = cel
-	_grade.queue_redraw()
+	_grade.tudo()
 	var n := r.vagas.size()
 	var sw := minf(94.0, (w - 40.0) / n - 8.0)
 	var total := n * sw + (n - 1) * 8.0
@@ -364,7 +364,7 @@ func _chegou(t: Dictionary) -> void:
 	if not t["volta"]:
 		var i: int = t["alvo"]
 		r.coletar(i)
-		_grade.queue_redraw()
+		_grade.celula(i)
 		var centro := origem + Vector2(i % r.largura + 0.5, i / r.largura + 0.5) * cel
 		Fx.farelo(_particulas, centro, t["depto"], cel)
 		Fx.faiscas(_brilho, centro, t["depto"], cel)
@@ -566,7 +566,7 @@ func atualiza_idioma() -> void:
 		fase.legenda = nova.legenda
 		fase.dica = nova.dica
 	_atualiza_botoes()
-	_grade.queue_redraw()
+	_grade.tudo()
 	queue_redraw()
 
 
@@ -576,7 +576,7 @@ func _pausar() -> void:
 	var p := Pausa.new()
 	p.reiniciar.connect(func(): pediu_reinicio.emit())
 	p.menu.connect(func(): pediu_menu.emit())
-	p.mudou.connect(_grade.queue_redraw)
+	p.mudou.connect(_grade.tudo)
 	p.idioma_mudou.connect(atualiza_idioma)
 	add_child(p)
 

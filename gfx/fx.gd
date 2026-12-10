@@ -4,6 +4,11 @@ extends RefCounted
 ## papel picado, faíscas e confete de memorando.
 
 static var _aditivo: CanvasItemMaterial
+## Emissores vivos ao mesmo tempo. Com dezenas de funcionários arrancando
+## blocos, cada arranque criava três nós de partículas; acima do teto, os
+## efeitos pequenos são pulados (o olho não nota a diferença).
+static var _vivos := 0
+const TETO := 18
 
 
 ## Material que soma luz em vez de cobrir: brilhos, faíscas, cones de luz.
@@ -26,6 +31,8 @@ static func explosao(pai: Node, pos: Vector2, cor: Color, qtd: int = 12, vel: fl
 		vida: float = 0.45, grav: Vector2 = Vector2(0, 300), tam: float = 3.0,
 		dir: Vector2 = Vector2(0, -1), abre: float = 180.0, aditivo: bool = false) -> void:
 	if pai == null or not Config.efeitos_tela:
+		return
+	if _vivos >= TETO and qtd <= 8:
 		return
 	var p := CPUParticles2D.new()
 	p.one_shot = true
@@ -50,7 +57,9 @@ static func explosao(pai: Node, pos: Vector2, cor: Color, qtd: int = 12, vel: fl
 		p.material = material_aditivo()
 	pai.add_child(p)
 	p.emitting = true
+	_vivos += 1
 	p.finished.connect(p.queue_free)
+	p.tree_exited.connect(func(): _vivos -= 1)
 
 
 ## Bloco arrancado da grade: farelos da cor e lascas de papel.

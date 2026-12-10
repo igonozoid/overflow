@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3 — 2026-12-10
+
+- Menos travadas com muitos funcionários na tela. Os funcionários e o brilho deles ficaram de 3 a 4 vezes mais leves de desenhar, e arrancar um bloco agora redesenha só a faixa da grade onde ele estava, não o desenho inteiro (isso pesava nos desenhos grandes dos andares fundos).
+- Com dezenas de blocos arrancados ao mesmo tempo, os farelos e faíscas menores são poupados para não sobrecarregar celulares mais simples.
+
 ## 0.7.2 — 2026-12-09
 
 - As fases 51 a 1000 foram redesenhadas. Saíram as colchas, mandalas e criaturas sorteadas; no lugar, 156 objetos da Vellum Corp desenhados um a um, cada um em duas versões, com título e legenda próprios que combinam com o desenho.
