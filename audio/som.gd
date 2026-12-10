@@ -95,8 +95,9 @@ func _cria_barramentos() -> void:
 
 
 func _aplica() -> void:
-	AudioServer.set_bus_mute(0, not Config.som)
-	if Config.som and _ambiente.stream and not _ambiente.playing:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Efeitos"), not Config.sons)
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Musica"), not Config.musica)
+	if Config.musica and _ambiente.stream and not _ambiente.playing:
 		_ambiente.play()
 
 

@@ -5,7 +5,9 @@ const ARQUIVO := "user://overflow.cfg"
 
 signal mudou
 
-var som := true
+## Efeitos sonoros e música ligam e desligam separados.
+var sons := true
+var musica := true
 var vibrar := true
 var simbolos := true
 var efeitos_tela := true
@@ -49,7 +51,10 @@ func _ready() -> void:
 	fonte = load("res://fontes/NotoSansMono-SemiCondensedBold.ttf")
 	var cfg := ConfigFile.new()
 	if cfg.load(ARQUIVO) == OK:
-		som = bool(cfg.get_value("config", "som", som))
+		# Versões antigas tinham uma chave só, "som": vale para as duas.
+		var som_antigo := bool(cfg.get_value("config", "som", true))
+		sons = bool(cfg.get_value("config", "sons", som_antigo))
+		musica = bool(cfg.get_value("config", "musica", som_antigo))
 		vibrar = bool(cfg.get_value("config", "vibrar", vibrar))
 		simbolos = bool(cfg.get_value("config", "simbolos", simbolos))
 		efeitos_tela = bool(cfg.get_value("config", "efeitos_tela", efeitos_tela))
@@ -72,7 +77,7 @@ func _ready() -> void:
 
 func salva() -> void:
 	var cfg := ConfigFile.new()
-	for k in ["som", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "idioma"]:
+	for k in ["sons", "musica", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "idioma"]:
 		cfg.set_value("config", k, get(k))
 	cfg.set_value("progresso", "fase", fase)
 	cfg.set_value("progresso", "provas", Array(provas))

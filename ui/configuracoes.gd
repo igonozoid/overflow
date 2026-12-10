@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Configurações: idioma, som, vibração, símbolos das cores e efeitos de tela.
+## Configurações: idioma, sons, música, vibração, símbolos das cores e efeitos de tela.
 ## Abre por cima do menu ou da pausa.
 
 signal fechou(mudou_idioma: bool)
@@ -46,7 +46,7 @@ func _monta() -> void:
 			_monta.call_deferred())
 		add_child(lista))
 	_caixa.add_child(lingua)
-	for op in [["som", "SOM"], ["vibrar", "VIBRAÇÃO"], ["simbolos", "SÍMBOLOS DAS CORES"], ["efeitos_tela", "EFEITOS DE TELA"], ["luzes_piscando", "LUZES PISCANDO"], ["tropeco", "TROPEÇO"]]:
+	for op in [["sons", "SONS"], ["musica", "MÚSICA"], ["vibrar", "VIBRAÇÃO"], ["simbolos", "SÍMBOLOS DAS CORES"], ["efeitos_tela", "EFEITOS DE TELA"], ["luzes_piscando", "LUZES PISCANDO"], ["tropeco", "TROPEÇO"]]:
 		var b := Tema.botao("", 360, 18)
 		b.custom_minimum_size.y = 52
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

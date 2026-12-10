@@ -98,7 +98,9 @@
   "Natal na Vellum": "Christmas at Vellum",
   "Gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.": "Santa hats, blocks wrapped as presents, fairy lights, warm light and snow.",
   "Do 40º andar ao térreo, e 12 andares de subsolo. Você desce.": "From the 40th floor down to the lobby, and 12 basement floors. You are going down.",
-  "TÉRREO": "LOBBY"
+  "TÉRREO": "LOBBY",
+  "SONS": "SOUND EFFECTS",
+  "MÚSICA": "MUSIC"
  },
  "fases": {
   "f001": {

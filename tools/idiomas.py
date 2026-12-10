@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 EXTRA_EN = {
     "MENU": "MENU",
+    "SONS": "SOUND EFFECTS",
+    "MÚSICA": "MUSIC",
     "AUTOMÁTICO (IDIOMA DO CELULAR)": "AUTOMATIC (PHONE LANGUAGE)",
     "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "Want the game in your language? See how to translate it on the game's GitHub.",
 }

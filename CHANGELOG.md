@@ -4,6 +4,7 @@
 
 - Menos travadas com muitos funcionários na tela. Os funcionários e o brilho deles ficaram de 3 a 4 vezes mais leves de desenhar, e arrancar um bloco agora redesenha só a faixa da grade onde ele estava, não o desenho inteiro (isso pesava nos desenhos grandes dos andares fundos).
 - Com dezenas de blocos arrancados ao mesmo tempo, os farelos e faíscas menores são poupados para não sobrecarregar celulares mais simples.
+- Em Configurações, o botão **Som** virou dois: **Sons** (efeitos) e **Música**, para desligar um sem perder o outro.
 
 ## 0.7.2 — 2026-12-09
 
