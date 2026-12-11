@@ -2,6 +2,7 @@
 
 ## 0.7.3 — 2026-12-10
 
+- Versão para **macOS** (teste), para Mac Intel e Apple Silicon, no itch.io e no GitHub. Ainda sem assinatura da Apple: na primeira abertura, libere em Ajustes do Sistema → Privacidade e Segurança.
 - Menos travadas com muitos funcionários na tela. Os funcionários e o brilho deles ficaram de 3 a 4 vezes mais leves de desenhar, e arrancar um bloco agora redesenha só a faixa da grade onde ele estava, não o desenho inteiro (isso pesava nos desenhos grandes dos andares fundos).
 - Com dezenas de blocos arrancados ao mesmo tempo, os farelos e faíscas menores são poupados para não sobrecarregar celulares mais simples.
 - Em Configurações, o botão **Som** virou dois: **Sons** (efeitos) e **Música**, para desligar um sem perder o outro.

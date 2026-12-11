@@ -8,13 +8,13 @@
 
 [![Release](https://img.shields.io/github/v/release/igonozoid/overflow?include_prereleases&label=download)](https://github.com/igonozoid/overflow/releases/latest)
 ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
-![Plataformas](https://img.shields.io/badge/Android%20·%20Windows%20·%20Linux-grey)
+![Plataformas](https://img.shields.io/badge/Android%20·%20Windows%20·%20Linux%20·%20macOS-grey)
 ![Idiomas](https://img.shields.io/badge/PT%20·%20EN%20·%20ES-8fd9c2)
 [![itch.io](https://img.shields.io/badge/itch.io-jogar-fa5c5c?logo=itchdotio&logoColor=white)](https://igonoz.itch.io/overflow)
 
 <img src="docs/itch/imagens/banner_960x300.png" alt="O logo OVERFLOW ao lado de uma fase em andamento e de uma prova arquivada" width="100%">
 
-### [⬇️ Baixar para Android](https://github.com/igonozoid/overflow/releases/latest) · [Windows](https://github.com/igonozoid/overflow/releases/latest) · [Linux](https://github.com/igonozoid/overflow/releases/latest) · [itch.io](https://igonoz.itch.io/overflow)
+### [⬇️ Baixar para Android](https://github.com/igonozoid/overflow/releases/latest) · [Windows](https://github.com/igonozoid/overflow/releases/latest) · [Linux](https://github.com/igonozoid/overflow/releases/latest) · [macOS](https://github.com/igonozoid/overflow/releases/latest) · [itch.io](https://igonoz.itch.io/overflow)
 
 </div>
 
@@ -102,7 +102,7 @@ godot --headless --path . -s tests/rodar.gd        # testes das regras, das fase
 | `python3 tools/idiomas.py` | Atualiza os arquivos de idioma e o modelo de tradução |
 | `godot --path . res://tools/divulgacao.tscn` e `python3 docs/itch/gerar_arte.py` | Refaz as imagens desta página e do itch.io |
 | `tools/apk.sh instalar` | Gera o APK e instala no celular pelo USB |
-| `tools/publicar_itch.sh <versão>` | Envia Android, Windows e Linux para o itch.io |
+| `tools/publicar_itch.sh <versão>` | Envia Android, Windows, Linux e macOS para o itch.io |
 
 **Estrutura:** `core/` regras puras, fases, gerador e robô · `game/` a cena da fase ·
 `gfx/` desenho, luz e partículas · `ui/` menus e telas · `audio/` sons sintetizados ·

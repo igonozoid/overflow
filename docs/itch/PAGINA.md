@@ -10,7 +10,7 @@ Endereço: <https://igonoz.itch.io/overflow> · Edite em **Dashboard → OverFlo
 | **Project URL** | `overflow` |
 | **Short description / tagline** | Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir. 1.000 fases. |
 | **Classification** | Games |
-| **Kind of project** | Downloadable (Android, Windows e Linux) |
+| **Kind of project** | Downloadable (Android, Windows, Linux e macOS) |
 | **Release status** | In development |
 | **Pricing** | No payments (grátis) |
 | **Genre** | Puzzle |
@@ -53,9 +53,9 @@ envie `imagens/github_social_1280x640.png`.
 
 ### Arquivos para download
 
-`tools/publicar_itch.sh <versão>` envia os canais `android`, `windows` e `linux`. O canal
+`tools/publicar_itch.sh <versão>` envia os canais `android`, `windows`, `linux` e `mac`. O canal
 `modelo-de-traducao` guarda o modelo de tradução. Nomes em **Uploads**: "OverFlow — Android (APK)",
-"OverFlow — Windows (64 bits)", "OverFlow — Linux (64 bits)" e "Modelo de tradução (CSV)".
+"OverFlow — Windows (64 bits)", "OverFlow — Linux (64 bits)", "OverFlow — macOS (Intel e Apple Silicon)" e "Modelo de tradução (CSV)".
 
 ---
 
