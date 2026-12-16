@@ -7,6 +7,7 @@ signal mudou
 
 const Sobre := preload("res://ui/sobre.gd")
 const Idiomas := preload("res://ui/idiomas.gd")
+const AvisoLuzes := preload("res://ui/aviso_luzes.gd")
 
 var _mudou_idioma := false
 var _caixa: VBoxContainer
@@ -62,6 +63,18 @@ func _monta() -> void:
 				Config.vibra(60)
 			mudou.emit())
 		_caixa.add_child(b)
+	var aviso := Tema.botao(tr("AVISO DE FOTOSSENSIBILIDADE"), 360, 15)
+	aviso.custom_minimum_size.y = 52
+	aviso.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	aviso.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	aviso.pressed.connect(func():
+		var a := AvisoLuzes.new()
+		a.de_configuracoes = true
+		a.fechou.connect(func():
+			mudou.emit()
+			_monta.call_deferred())
+		add_child(a))
+	_caixa.add_child(aviso)
 	var sobre := Tema.botao(tr("SOBRE"), 360, 18)
 	sobre.custom_minimum_size.y = 52
 	sobre.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

@@ -10,6 +10,7 @@ const Loja := preload("res://ui/loja.gd")
 const Oficina := preload("res://ui/oficina.gd")
 const Rastro := preload("res://ui/rastro.gd")
 const Configuracoes := preload("res://ui/configuracoes.gd")
+const AvisoLuzes := preload("res://ui/aviso_luzes.gd")
 
 var fases: PackedStringArray
 var _tela: Node
@@ -27,6 +28,14 @@ func _ready() -> void:
 		var f := Fase.carregar(arq)
 		if f and not f.colunas_indexadas().is_empty():
 			fases.append(arq)
+	# Na primeira abertura, o aviso de fotossensibilidade vem antes do menu
+	# (que já tem letreiro com falha e lâmpadas piscando).
+	if not Config.aviso_luzes:
+		_fps(FPS_MENU)
+		var aviso := AvisoLuzes.new()
+		aviso.fechou.connect(_menu)
+		add_child(aviso)
+		return
 	_menu()
 
 
@@ -39,7 +48,7 @@ func _notification(what: int) -> void:
 
 func _voltar() -> void:
 	for filho in get_children():
-		if filho.get_script() == Configuracoes:
+		if filho.get_script() == AvisoLuzes or filho.get_script() == Configuracoes:
 			filho.fechar()
 			return
 	if _tela is Menu:

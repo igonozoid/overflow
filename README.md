@@ -70,6 +70,10 @@ na torre, fichas sigilosas que só mostram a cor quando chegam à frente.
 | 🚫 **Sem anúncio forçado** | Só um banner discreto no menu, na loja e entre fases; uma compra única tira o banner. Nunca durante a fase. |
 | 🤚 **Uma mão só** | Tudo em retrato, com botões ao alcance do polegar e vibração. |
 
+> ⚠️ **Aviso de fotossensibilidade:** o jogo tem luzes que piscam e clarões na tela. Quem tem epilepsia
+> fotossensível ou é sensível a luzes pode desligar tudo em **Configurações → Luzes piscando** e
+> **Efeitos de tela**. O jogo mostra esse aviso na primeira vez que abre.
+
 ## 🎨 Visual e som
 
 Tudo é desenhado e sintetizado por código, sem nenhuma imagem ou áudio pronto: a mesma linguagem

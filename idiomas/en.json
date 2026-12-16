@@ -100,7 +100,13 @@
   "Do 40º andar ao térreo, e 12 andares de subsolo. Você desce.": "From the 40th floor down to the lobby, and 12 basement floors. You are going down.",
   "TÉRREO": "LOBBY",
   "SONS": "SOUND EFFECTS",
-  "MÚSICA": "MUSIC"
+  "MÚSICA": "MUSIC",
+  "AVISO DE FOTOSSENSIBILIDADE": "PHOTOSENSITIVITY WARNING",
+  "Este jogo tem luzes que piscam, lâmpadas que falham e clarões na tela. Algumas pessoas podem ter convulsões ou mal-estar com luzes piscando, mesmo sem nunca ter tido epilepsia.": "This game has flickering lights, failing lamps and screen flashes. Some people may have seizures or feel unwell when exposed to flashing lights, even with no history of epilepsy.",
+  "Se você tem epilepsia ou é sensível a luzes, desligue esses efeitos antes de jogar. Se sentir tontura, visão alterada, tremores ou confusão, pare de jogar e procure um médico.": "If you have epilepsy or are sensitive to light, turn these effects off before playing. If you feel dizzy, have altered vision, twitching or confusion, stop playing and see a doctor.",
+  "Para desligar a qualquer momento:\nCONFIGURAÇÕES › LUZES PISCANDO e EFEITOS DE TELA": "To turn them off at any time:\nSETTINGS › FLICKERING LIGHTS and SCREEN EFFECTS",
+  "DESLIGAR LUZES E EFEITOS": "TURN OFF LIGHTS AND EFFECTS",
+  "ENTENDI, CONTINUAR": "GOT IT, CONTINUE"
  },
  "fases": {
   "f001": {
