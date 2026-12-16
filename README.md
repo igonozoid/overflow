@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/itch/imagens/emblema_512.png" width="128" alt="Ícone do OverFlow: a torre da Vellum Corp">
+<img src="docs/itch/imagens/icone_512.png" width="128" alt="Ícone do OverFlow: Vellum Corp: um funcionário sem rosto, de terno e gravata vermelha, diante de blocos coloridos">
 
-# OVERFLOW
+# OverFlow: Vellum Corp
 
 **Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir.**
 

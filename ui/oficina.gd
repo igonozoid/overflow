@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Ferramentas de teste.
-## Ativação: em Configurações > Sobre, toque 10 vezes no selo.
+## Ativação: em Configurações > Sobre, toque 10 vezes no logo do jogo.
 ## Mostra um botãozinho discreto no canto inferior esquerdo com atalhos de teste.
 
 var _toques := 0
@@ -32,10 +32,19 @@ func _no_adicionado(n: Node) -> void:
 			_mostra_toque(n, alvo, _toques)
 			if _toques >= 10:
 				_ativa())
-		n.ready.connect(func():
+		var ao_abrir := func():
 			var tela := n.get_viewport().get_visible_rect().size
 			alvo.position = Vector2(tela.x * 0.5 - 75, tela.y * 0.5 - 330)
-			n.add_child(alvo), CONNECT_ONE_SHOT)
+			n.add_child(alvo)
+			# O alvo invisível cobre o logo do jogo, onde quer que o layout o ponha.
+			var logo := n.find_child("LogoJogo", true, false) as Control
+			if logo:
+				logo.item_rect_changed.connect(func():
+					var r := logo.get_global_rect()
+					alvo.custom_minimum_size = r.size
+					alvo.size = r.size
+					alvo.position = r.position)
+		n.ready.connect(ao_abrir, CONNECT_ONE_SHOT)
 
 
 func _ativa() -> void:

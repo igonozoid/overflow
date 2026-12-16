@@ -6,7 +6,7 @@ Endereço: <https://igonoz.itch.io/overflow> · Edite em **Dashboard → OverFlo
 
 | Campo | Valor |
 |---|---|
-| **Title** | OverFlow |
+| **Title** | OverFlow: Vellum Corp |
 | **Project URL** | `overflow` |
 | **Short description / tagline** | Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir. 1.500 fases. |
 | **Classification** | Games |
@@ -80,7 +80,7 @@ que você conclui vira uma **prova** do que a empresa esconde.
 ### English
 
 **Welcome to Vellum Corp.** You are the new shift supervisor. Nobody remembers what the company
-makes. The shift starts on the 40th floor and only ends at the lobby.
+makes. The shift starts on the 40th floor and does not end at the lobby: below it lie 20 basement floors.
 
 - **Tap the front cubicle** of a column to send its team to the conveyor.
 - Workers only take exposed blocks of their department's color.

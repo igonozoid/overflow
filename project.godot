@@ -14,10 +14,12 @@ general/android/app_id="ca-app-pub-2652444478148644~5654047583"
 
 [application]
 
-config/name="OverFlow"
+config/name="OverFlow: Vellum Corp"
 config/description="Puzzle de cores e fila em um escritório sombrio."
 config/version="0.8.0"
 run/main_scene="res://main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="godot/app_userdata/OverFlow"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
