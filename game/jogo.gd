@@ -9,6 +9,8 @@ signal pediu_reinicio
 
 const INTERVALO_SAIDA := 0.07
 const TEMPO_VOO := 0.2
+## Zoom máximo do desenho (px por bloco). Desenhos simples ficam grandes, até aqui.
+const CEL_MAX := 60.0
 const GradeVista := preload("res://game/grade_vista.gd")
 const Fundo := preload("res://gfx/fundo.gd")
 const PosProcesso := preload("res://gfx/pos_processo.gd")
@@ -24,6 +26,9 @@ var r: Regras
 var tela := Vector2(540, 960)
 var origem := Vector2.ZERO
 var cel := 20.0
+## Área fixa da prancheta: não depende do desenho. As lâmpadas e a moldura
+## ficam sempre no mesmo lugar; só o zoom do desenho muda dentro dela.
+var area_desenho := Rect2()
 var tam_func := 20.0
 var est_y := 660.0
 var col_y := 764.0
@@ -125,8 +130,11 @@ func _layout() -> void:
 	est_y = col_y - 108.0
 	_fundo.tamanho = tela
 	_fundo.piso_y = est_y - 22.0
-	var area := Rect2(20, 176 + seguro.x, w - 40, est_y - 176 - seguro.x - 36)
-	cel = floorf(minf(minf(area.size.x / r.largura, area.size.y / r.altura), 40.0))
+	# Moldura fixa (com espaço em cima para as lâmpadas); o desenho é ampliado
+	# ou reduzido para caber dentro dela, conforme o tamanho dele.
+	area_desenho = Rect2(20, 176 + seguro.x, w - 40, est_y - 176 - seguro.x - 36)
+	var area := area_desenho.grow_individual(-12, -26, -12, -12)
+	cel = floorf(minf(minf(area.size.x / r.largura, area.size.y / r.altura), CEL_MAX))
 	tam_func = clampf(cel * 1.3, 20.0, 40.0)
 	origem = area.get_center() - Vector2(r.largura, r.altura) * cel * 0.5
 	origem = origem.floor()
@@ -134,6 +142,7 @@ func _layout() -> void:
 	_grade.regras = r
 	_grade.origem = origem
 	_grade.cel = cel
+	_grade.quadro = area_desenho
 	_grade.tudo()
 	var n := r.vagas.size()
 	var sw := minf(94.0, (w - 40.0) / n - 8.0)
@@ -147,9 +156,8 @@ func _layout() -> void:
 	rect_colunas.clear()
 	for k in nc:
 		rect_colunas.append(Rect2(w * 0.5 - totc * 0.5 + k * (cw + 14.0), col_y, cw, 84.0))
-	var centro_grade := origem + Vector2(r.largura, r.altura) * cel * 0.5
-	_luz_arquivo.position = centro_grade + Vector2(0, -20)
-	_luz_arquivo.texture_scale = maxf(r.largura, r.altura) * cel * 1.4 / 64.0
+	_luz_arquivo.position = area_desenho.get_center() + Vector2(0, -20)
+	_luz_arquivo.texture_scale = maxf(area_desenho.size.x, area_desenho.size.y) * 1.4 / 64.0
 	_luz_esteira.position = Vector2(w * 0.5, est_y + 40)
 	_luz_colunas.position = Vector2(w * 0.5, col_y + 70)
 	_luz_alerta.position = Vector2(w * 0.5, est_y + 40)
@@ -640,16 +648,17 @@ func _desenha_hud() -> void:
 func _desenha_brilho() -> void:
 	var b := _brilho
 	b.draw_set_transform(_sacode())
-	var topo_grade := origem.y - 14.0
-	var largura_grade := r.largura * cel
+	# Lâmpadas presas no teto da prancheta: lugar fixo, seja qual for o desenho.
+	var topo_grade := area_desenho.position.y + 10.0
+	var largura_grade := area_desenho.size.x
 	var luz := clampf(_luz_arquivo.energy / 1.6, 0.1, 1.2)
 	for k in 2:
-		var cx := origem.x + largura_grade * (0.27 + 0.46 * k)
+		var cx := area_desenho.position.x + largura_grade * (0.27 + 0.46 * k)
 		var tubo := Rect2(cx - 46, topo_grade - 6, 92, 5)
 		b.draw_rect(tubo, Color(0.75, 0.95, 0.88, 0.9 * luz))
 		for g in 4:
 			b.draw_rect(tubo.grow(3.0 + g * 4.0), Color(0.6, 0.9, 0.8, 0.05 * luz))
-		var base := origem.y + r.altura * cel + 30.0
+		var base := area_desenho.end.y + 30.0
 		var abre := largura_grade * 0.42
 		var cone := PackedVector2Array([Vector2(cx - 44, topo_grade), Vector2(cx + 44, topo_grade),
 				Vector2(cx + abre, base), Vector2(cx - abre, base)])
@@ -664,9 +673,9 @@ func _desenha_brilho() -> void:
 	# Pisca-pisca de Natal: lâmpadas coloridas ao longo da prancheta e da esteira.
 	if Skins.em_uso("sala").get("pisca", false):
 		var cores := [Color(1, 0.25, 0.2), Color(0.3, 1, 0.4), Color(1, 0.85, 0.3), Color(0.35, 0.6, 1)]
-		var y_fio := origem.y - 8.0
-		var x0 := origem.x - 6.0
-		var x1 := origem.x + largura_grade + 6.0
+		var y_fio := area_desenho.position.y + 2.0
+		var x0 := area_desenho.position.x + 4.0
+		var x1 := area_desenho.end.x - 4.0
 		var n_luz := int((x1 - x0) / 18.0)
 		for k2 in n_luz + 1:
 			var x := lerpf(x0, x1, float(k2) / maxf(1, n_luz))

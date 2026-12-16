@@ -9,6 +9,8 @@ var fase: Fase
 var regras: Regras
 var origem := Vector2.ZERO
 var cel := 20.0
+## Moldura fixa da prancheta (definida pelo jogo). Vazia = abraça o desenho.
+var quadro := Rect2()
 var _faixas: Array[Node2D] = []
 
 
@@ -41,12 +43,13 @@ func celula(i: int) -> void:
 func _draw() -> void:
 	if regras == null:
 		return
-	var tam := Vector2(regras.largura, regras.altura) * cel
-	var quadro := Rect2(origem, tam).grow(10)
+	var q := quadro
+	if q.size == Vector2.ZERO:
+		q = Rect2(origem, Vector2(regras.largura, regras.altura) * cel).grow(10)
 	# Prancheta de fundo, com moldura de metal.
-	draw_rect(quadro.grow(4), Color("0b0d12"))
-	draw_rect(quadro, Color("1a1f29"))
-	draw_rect(Rect2(quadro.position, Vector2(quadro.size.x, 2)), Color("3b4454"))
+	draw_rect(q.grow(4), Color("0b0d12"))
+	draw_rect(q, Color("1a1f29"))
+	draw_rect(Rect2(q.position, Vector2(q.size.x, 2)), Color("3b4454"))
 
 
 func _desenha_faixa(ci: Node2D, k: int) -> void:

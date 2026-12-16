@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4 — 2026-12-16
+
+- A prancheta do desenho agora tem tamanho e lugar fixos na tela, e as lâmpadas do teto ficam sempre no mesmo ponto, em todas as fases. Só o desenho muda: desenhos simples aparecem com zoom maior (blocos maiores) e os complexos são reduzidos para caber.
+
 ## 0.7.3 — 2026-12-10
 
 - Versão para **macOS** (teste), para Mac Intel e Apple Silicon, no itch.io e no GitHub. Ainda sem assinatura da Apple: na primeira abertura, libere em Ajustes do Sistema → Privacidade e Segurança.
