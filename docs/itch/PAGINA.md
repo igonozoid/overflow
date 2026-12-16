@@ -8,7 +8,7 @@ Endereço: <https://igonoz.itch.io/overflow> · Edite em **Dashboard → OverFlo
 |---|---|
 | **Title** | OverFlow |
 | **Project URL** | `overflow` |
-| **Short description / tagline** | Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir. 1.000 fases. |
+| **Short description / tagline** | Puzzle de cores e fila, de uma mão só, num escritório que não deveria existir. 1.500 fases. |
 | **Classification** | Games |
 | **Kind of project** | Downloadable (Android, Windows, Linux e macOS) |
 | **Release status** | In development |
@@ -72,7 +72,7 @@ que você conclui vira uma **prova** do que a empresa esconde.
 - **Toque no cubículo da frente** de uma coluna: ele vai para uma vaga da esteira.
 - Os funcionários levam só os blocos **da cor do departamento** que estão expostos.
 - Quatro vagas cheias e ninguém trabalhando: **OVERFLOW**. Segure o dedo para acelerar.
-- **1.000 fases**, 25 por andar, com dificuldade que sobe devagar. Todas têm solução.
+- **1.500 fases**, 25 por andar, do 40º andar ao 20º subsolo, com dificuldade que sobe devagar. Todas têm solução.
 - Almoxarifado com vantagens, Vestiário com uniformes e o tema **Natal na Vellum**.
 - **Sem anúncio forçado**: vídeos são opcionais e dão clipes.
 - Português, inglês e espanhol. Tudo desenhado e sintetizado por código.
@@ -85,7 +85,7 @@ makes. The shift starts on the 40th floor and only ends at the lobby.
 - **Tap the front cubicle** of a column to send its team to the conveyor.
 - Workers only take exposed blocks of their department's color.
 - Four slots full and nobody working: **OVERFLOW**. Hold your finger to speed up.
-- **1,000 levels**, 25 per floor, with a gentle difficulty curve. Every level is solvable.
+- **1,500 levels**, 25 per floor, from the 40th floor down to the 20th basement, with a gentle difficulty curve. Every level is solvable.
 - Supply room power-ups, a wardrobe and the **Christmas at Vellum** theme.
 - **No forced ads**: videos are optional and give paper clips.
 - Portuguese, English and Spanish. Everything drawn and synthesized in code.
