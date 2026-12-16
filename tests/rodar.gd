@@ -127,7 +127,13 @@ func _teste_fabrica() -> void:
 		_confere(a.consistente() == "", "fábrica %d consistente: %s" % [i, a.consistente()])
 		_confere(a.grade == b.grade and a.n_vagas == b.n_vagas, "fábrica %d é sempre igual" % i)
 		_confere(Robo.taxa(a.regras(), 20, 1, "atento") > 0.0, "fábrica %d tem solução" % i)
-	_confere(Fabrica.criar(999).andar == 0, "a última fase fica no térreo")
+	_confere(Fabrica.criar(999).andar == 0, "a fase 1000 fica no térreo")
+	_confere(Fabrica.criar(1000).andar == -1, "depois do térreo vem o 1º subsolo")
+	_confere(Fabrica.criar(Fabrica.TOTAL - 1).andar == -20, "a última fase fica no 20º subsolo")
+	for i in [1000, 1137, 1299, 1499]:
+		var s := Fabrica.criar(i)
+		_confere(s.consistente() == "", "subsolo %d consistente: %s" % [i, s.consistente()])
+		_confere(Robo.taxa(s.regras(), 20, 1, "atento") > 0.0, "subsolo %d tem solução" % i)
 	# O 13 não existe: nem fase 13, nem 13º andar.
 	for i in Fabrica.TOTAL:
 		if Fase.numero_exibido(i) == 13 or Fase.andar_de(i) == 13:

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — 2026-12-16
+
+- **Subsolo**: depois do térreo, o expediente continua por **20 andares de subsolo**, com 25 fases cada. São 500 fases novas (da 1002 à 1501), e o jogo passa a ter 1.500.
+- O subsolo tem **121 objetos novos**, que não aparecem nos andares de cima, em cinco setores: Casa de Máquinas, Arquivo Morto, Alojamento, Laboratório e O Fundo. A última fase é **A Última Porta**.
+- A dificuldade continua subindo no subsolo. Todas as fases foram conferidas e têm solução.
+- A torre mostra os 20 andares de subsolo e o elevador desce até eles.
+- **Nenhuma fase repete o desenho de outra**: das fases 51 a 1000, 408 repetiam o desenho de outra fase; agora ganham outra moldura ou outra cor de fundo.
+
 ## 0.7.4 — 2026-12-16
 
 - A prancheta do desenho agora tem tamanho e lugar fixos na tela, e as lâmpadas do teto ficam sempre no mesmo ponto, em todas as fases. Só o desenho muda: desenhos simples aparecem com zoom maior (blocos maiores) e os complexos são reduzidos para caber.

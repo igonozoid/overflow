@@ -1,5 +1,5 @@
 extends SceneTree
-## Confere as 950 fases da fábrica: consistentes, com solução, e mede o tempo.
+## Confere as fases da fábrica (51 até a última do subsolo): consistentes, com solução, e mede o tempo.
 ## Uso: godot --headless --path . -s tools/checar_fabrica.gd
 
 

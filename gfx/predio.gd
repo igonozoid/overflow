@@ -1,11 +1,11 @@
 extends Node2D
 ## A torre da Vellum Corp em silhueta: do 40º andar ao térreo (sem 13º,
-## como nos elevadores) e 12 andares de subsolo.
+## como nos elevadores) e 20 andares de subsolo.
 ## Os andares já vencidos ficam com as janelas acesas; o andar atual pisca
 ## com o elevador parado nele; o fundo do poço respira em vermelho.
 
 const ANDARES_ACIMA := 40
-const ANDARES_ABAIXO := 12
+const ANDARES_ABAIXO := 20
 const FASES_POR_ANDAR := 25
 
 ## Retângulo onde a cena inteira (céu, cidade e torre) é desenhada.
@@ -40,9 +40,11 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-## Faixa do andar atual na torre: 0 é o topo (40º), 39 é o térreo.
+## Faixa do andar atual na torre: 0 é o topo (40º), 39 é o térreo,
+## -1 a -12 são os subsolos.
 func faixa_atual() -> int:
-	return clampi(indice_fase / FASES_POR_ANDAR, 0, ANDARES_ACIMA - 1)
+	var f := clampi(indice_fase / FASES_POR_ANDAR, 0, ANDARES_ACIMA + ANDARES_ABAIXO - 1)
+	return f if f < ANDARES_ACIMA else ANDARES_ACIMA - 1 - f
 
 
 func _draw() -> void:
@@ -117,7 +119,8 @@ func _desenha_torre(a: Rect2, chao_y: float) -> void:
 		var corpo := Color("141922") if acima else Color("120f10")
 		draw_rect(Rect2(tx, y, tw, fh), corpo)
 		draw_rect(Rect2(tx, y + fh - 1, tw, 1), Color(0, 0, 0, 0.6))
-		var vencido := acima and faixa < atual
+		# No subsolo, todos os andares de cima já foram vencidos.
+		var vencido := (acima and (atual < 0 or faixa < atual)) or (not acima and atual < 0 and faixa > atual)
 		var e_atual := faixa == atual
 		var jan: Array = _janelas[andar]
 		var n := 7
@@ -141,10 +144,10 @@ func _desenha_torre(a: Rect2, chao_y: float) -> void:
 	# Poço do elevador ao lado da torre, com a cabine no andar atual.
 	var poco_x := tx + tw + 6.0
 	draw_line(Vector2(poco_x, topo_y), Vector2(poco_x, fundo_y - 4), Color("232935"), 3.0)
-	var cab_y := topo_y + atual * h_acima
-	draw_rect(Rect2(poco_x - 5, cab_y, 10, maxf(h_acima, 6.0)), Color("8fd9c2"))
+	var cab_y := topo_y + atual * h_acima if atual >= 0 else chao_y + 3.0 + (-atual - 1) * h_abaixo
+	draw_rect(Rect2(poco_x - 5, cab_y, 10, maxf(h_acima if atual >= 0 else h_abaixo, 6.0)), Color("8fd9c2"))
 	if not compacto and Config.fonte:
-		var txt := Fase.nome_andar(Fase.ANDARES[atual])
+		var txt := Fase.nome_andar(Fase.andar_de(indice_fase))
 		var lx := poco_x + 16.0
 		draw_line(Vector2(poco_x + 6, cab_y + 3), Vector2(lx - 4, cab_y + 3), Color("8fd9c2"), 1.0)
 		draw_string(Config.fonte_titulo, Vector2(lx, cab_y + 8), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("e9e6df"))

@@ -16,9 +16,11 @@ const VAGAS := 4
 ## O número 13 não existe no jogo: não há fase 13 nem 13º andar (como nos
 ## elevadores que pulam o 13). As fases são contadas por índice (0, 1, 2...);
 ## estas funções dão o número e o andar que o jogador vê.
+## Abaixo do térreo vêm 20 andares de subsolo, com números negativos (-1 a -20).
 const FASES_POR_ANDAR := 25
 const ANDARES := [40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17,
-		16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+		16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+		-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20]
 
 
 ## Número da fase que o jogador vê: pula o 13.
@@ -27,13 +29,15 @@ static func numero_exibido(indice: int) -> int:
 	return n + 1 if n >= 13 else n
 
 
-## Andar da fase: 40º ao 14º, 12º ao 1º e o térreo (0).
+## Andar da fase: 40º ao 14º, 12º ao 1º, o térreo (0) e o subsolo (-1 a -20).
 static func andar_de(indice: int) -> int:
 	return ANDARES[clampi(indice / FASES_POR_ANDAR, 0, ANDARES.size() - 1)]
 
 
-## "40º ANDAR", "TÉRREO"... no idioma atual.
+## "40º ANDAR", "TÉRREO", "SUBSOLO 3"... no idioma atual.
 static func nome_andar(andar: int, formato: String = "%dº ANDAR") -> String:
+	if andar < 0:
+		return TranslationServer.translate("SUBSOLO %d") % -andar
 	return TranslationServer.translate("TÉRREO") if andar == 0 else TranslationServer.translate(formato) % andar
 
 var dados := {}

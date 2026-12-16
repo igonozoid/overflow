@@ -23,13 +23,13 @@
 ## 📖 A história
 
 Você é o novo supervisor de turno da **Vellum Corp**. Ninguém lembra o que a empresa produz.
-Ninguém lembra quando foi contratado. O expediente começa no **40º andar** e só termina no **térreo**.
+Ninguém lembra quando foi contratado. O expediente começa no **40º andar** e não termina no **térreo**: abaixo dele há **20 andares de subsolo**.
 
 Cada fase é um arquivo da empresa, guardado em pixels. Sua equipe desmonta o arquivo bloco a bloco,
 e cada um que você conclui vira uma **prova**: o mascote que sorri igual em todas as fotos, o vaso
 da recepção que ninguém rega, o calendário em que todo dia é 29 de fevereiro.
 
-Abaixo do térreo ainda há doze andares de subsolo. Melhor não perguntar.
+No subsolo, ninguém sabe o que a empresa guarda. Melhor não perguntar.
 
 ## 🖼️ Telas
 
@@ -40,7 +40,7 @@ Abaixo do térreo ainda há doze andares de subsolo. Melhor não perguntar.
     <td><img src="docs/itch/imagens/tela_3_prova.png" alt="Expediente concluído com a prova arquivada"><br><sub>Cada fase concluída vira uma prova arquivada</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/itch/imagens/tela_4_torre.png" alt="A torre inteira, do 40º andar ao subsolo"><br><sub>Do 40º andar ao térreo: 1.000 fases</sub></td>
+    <td><img src="docs/itch/imagens/tela_4_torre.png" alt="A torre inteira, do 40º andar ao subsolo"><br><sub>Do 40º andar ao 20º subsolo: 1.500 fases</sub></td>
     <td><img src="docs/itch/imagens/tela_5_loja.png" alt="Almoxarifado com vantagens e vestiário"><br><sub>Almoxarifado: vantagens e o Vestiário</sub></td>
     <td><img src="docs/itch/imagens/tela_6_natal.png" alt="Menu com o tema de Natal"><br><sub>Tema Natal na Vellum: gorros, presentes e neve</sub></td>
   </tr>
@@ -61,7 +61,7 @@ na torre, fichas sigilosas que só mostram a cor quando chegam à frente.
 
 | | |
 |---|---|
-| 🏢 **1.000 fases** | 25 por andar, do 40º ao térreo. As 50 primeiras desenhadas à mão, as outras montadas pelo jogo, todas com solução garantida. |
+| 🏢 **1.500 fases** | 25 por andar, do 40º andar ao 20º subsolo. As 50 primeiras desenhadas à mão, as outras montadas pelo jogo, todas com solução garantida. O subsolo tem objetos só dele. |
 | 📎 **Clipes** | 1 clipe por fase nova. Vídeos de patrocinador são **opcionais** e dão 10. |
 | 🧰 **Almoxarifado** | Temporário (uma vaga a mais), Arquivo Morto (devolve os cubículos parados) e Reestruturação (reorganiza as colunas). |
 | 👔 **Vestiário** | Uniformes, estilos de blocos, luz da sala e o tema **Natal na Vellum**. |

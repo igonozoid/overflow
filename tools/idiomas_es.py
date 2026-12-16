@@ -23,7 +23,7 @@ UI = {
  "Desenvolvido por": "Desarrollado por",
  "SUPORTE E CONTATO": "SOPORTE Y CONTACTO",
  "TORRE CENTRAL": "TORRE CENTRAL",
- "Do 40º andar ao térreo, e 12 andares de subsolo. Você desce.": "Del piso 40 a la planta baja, y 12 pisos de sótano. Tú bajas.",
+ "Do 40º andar ao térreo, e 20 andares de subsolo. Você desce.": "Del piso 40 a la planta baja, y 20 pisos de sótano. Tú bajas.",
  "TÉRREO": "PLANTA BAJA",
  "VOLTAR": "VOLVER",
  "ALMOXARIFADO": "ALMACÉN",

@@ -28,15 +28,21 @@ from registro import CORES, OBJETOS, escreve  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 POR_ANDAR = 25
-TOTAL = 1000
+SUBSOLOS = 20
+TOTAL = 1000 + SUBSOLOS * POR_ANDAR
 PRIMEIRA = 50
+# A curva de dificuldade vai de 0 (fase 51) a 1 (térreo) e segue subindo no subsolo.
+FIM_CURVA = 1000
 ANDARES = [40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17,
-           16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+           16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0] + [-n for n in range(1, SUBSOLOS + 1)]
+# Subsolo: cada quatro andares são um setor, só com objetos próprios do subsolo.
+SETORES_SUBSOLO = ["maquinas", "arquivo_morto", "alojamento", "laboratorio", "fundo"]
 ORDEM_SETORES = ["ti", "rh", "financeiro", "limpeza", "juridico", "marketing", "almoxarifado", "pesquisa",
                  "diretoria", "operacoes", "arquivo", "seguranca"]
 COR_SETOR = {"ti": "s", "rh": "h", "financeiro": "g", "limpeza": "w", "juridico": "b", "marketing": "o",
              "almoxarifado": "m", "pesquisa": "p", "diretoria": "r", "operacoes": "y", "arquivo": "a",
-             "seguranca": "k", "recepcao": "b"}
+             "seguranca": "k", "recepcao": "b", "maquinas": "y", "arquivo_morto": "a", "alojamento": "m",
+             "laboratorio": "p", "fundo": "r"}
 FUNDOS_RESERVA = ["k", "a", "b", "m", "g", "p", "s", "h", "o", "y", "r", "w"]
 LADO_MAX = 30
 # Ordem em que as combinações (variante, legenda) de um objeto aparecem.
@@ -69,6 +75,10 @@ LEGENDAS_PORTA = [
      "The doors close themselves at exactly 6 p.m.",
      "Las puertas se cierran solas a las 18 h en punto."),
 ]
+FINAL = ("A Última Porta", "The Last Door", "La Última Puerta")
+LEGENDA_FINAL = ("Não tem número, nem maçaneta. Do outro lado, alguém bate o ponto por você.",
+                 "No number, no handle. On the other side, someone clocks in for you.",
+                 "Sin número ni picaporte. Del otro lado, alguien ficha por ti.")
 SAIDA = ("Porta Giratória", "Revolving Door", "Puerta Giratoria")
 LEGENDA_SAIDA = ("A saída do prédio. Ela gira, gira e sempre devolve você para dentro.",
                  "The way out of the building. It spins and spins and always lets you back in.",
@@ -171,6 +181,64 @@ def porta_giratoria():
     return i
 
 
+def porta_final():
+    i = Img(24, 28)
+    i.ret(0, 0, 23, 27, "k").ret(3, 3, 20, 27, "r").ret(5, 5, 18, 27, "k")
+    i.ret(6, 6, 17, 26, "r").ret(11, 6, 12, 26, "k")
+    for y in range(9, 26, 4):
+        i.px(8, y, "k").px(15, y, "k")
+    i.ret(9, 0, 14, 1, "y").ret(10, 1, 13, 1, "o")
+    i.ret(2, 27, 21, 27, "w")
+    return i
+
+
+# ------------------------------------------------------------- desenho único
+
+def chave_desenho(img):
+    return "\n".join(img.linhas())
+
+
+def espelho(img):
+    i = Img(img.w, img.h)
+    for y, linha in enumerate(img.linhas()):
+        for x, ch in enumerate(linha):
+            if ch != ".":
+                i.px(img.w - 1 - x, y, ch)
+    return i
+
+
+def unico(img_base, img, k, setor, vistos):
+    """Devolve um desenho que nenhuma fase anterior usou.
+
+    Se o objeto já apareceu igual (mesma variante, mesma moldura, mesmas
+    cores), troca a moldura ou a cor do fundo; só em último caso espelha.
+    Não sorteia nada, para as outras fases continuarem iguais."""
+    if chave_desenho(img) not in vistos:
+        return img
+    usadas = img_base.cores_usadas()
+    fundos = [COR_SETOR[setor]] + [c for c in FUNDOS_RESERVA if c != COR_SETOR[setor]]
+    fundos = [c for c in fundos if c not in usadas] or fundos
+    permitidas = [m for m in MOLDURAS if k >= m[1]]
+    outras = [m for m in MOLDURAS if k < m[1]]
+    for grupo in (permitidas, outras):
+        for _, _, f in grupo:
+            for fundo in fundos:
+                nova = f(img_base, fundo)
+                if max(nova.w, nova.h) <= LADO_MAX and chave_desenho(nova) not in vistos:
+                    return nova
+    # Objetos altos demais para as molduras: só um fundo de cor, com 1 de margem.
+    for fundo in fundos:
+        nova = Img(img_base.w + 2, img_base.h + 2)
+        nova.ret(0, 0, nova.w - 1, nova.h - 1, fundo)
+        cola(nova, img_base, 1, 1)
+        if max(nova.w, nova.h) <= LADO_MAX and chave_desenho(nova) not in vistos:
+            return nova
+    for cand in (espelho(img_base), espelho(img)):
+        if chave_desenho(cand) not in vistos:
+            return cand
+    raise RuntimeError("sem desenho único: %dx%d\n%s" % (img_base.w, img_base.h, chave_desenho(img_base)))
+
+
 # ------------------------------------------------------------- montagem
 
 def montar():
@@ -185,11 +253,16 @@ def montar():
         return lista.index(trio)
 
     fases = []
+    vistos = set()
     for a_idx in range(PRIMEIRA // POR_ANDAR, TOTAL // POR_ANDAR):
         andar = ANDARES[a_idx]
-        setor = "recepcao" if andar == 0 else ORDEM_SETORES[(a_idx - 2) % len(ORDEM_SETORES)]
+        subsolo = andar < 0
+        if subsolo:
+            setor = SETORES_SUBSOLO[min((-andar - 1) * len(SETORES_SUBSOLO) // SUBSOLOS, len(SETORES_SUBSOLO) - 1)]
+        else:
+            setor = "recepcao" if andar == 0 else ORDEM_SETORES[(a_idx - 2) % len(ORDEM_SETORES)]
         base = a_idx * POR_ANDAR
-        k = (base - PRIMEIRA) / (TOTAL - PRIMEIRA)
+        k = (base - PRIMEIRA) / (FIM_CURVA - PRIMEIRA)
         maxc = 4 + int(k * 6)
 
         def chave(o):
@@ -197,10 +270,11 @@ def montar():
             ncores = len(o["fn"](v).cores_usadas())
             return (ncores > maxc, usos[id(o)], rng.random())
 
-        livres = [o for o in OBJETOS if ultimo_andar[id(o)] < a_idx - 1 and (o["setor"] != "recepcao" or andar <= 1)]
+        livres = [o for o in OBJETOS if ultimo_andar[id(o)] < a_idx - 1 and (o["setor"] != "recepcao" or andar <= 1)
+                  and (o["setor"] in SETORES_SUBSOLO) == subsolo]
         proprios = sorted([o for o in livres if o["setor"] == setor], key=chave)
         outros = sorted([o for o in livres if o["setor"] != setor], key=chave)
-        n_proprios = min(len(proprios), 11)
+        n_proprios = min(len(proprios), 14 if subsolo else 11)
         escolha = proprios[:n_proprios] + outros[:24 - n_proprios]
         itens = []
         for o in escolha:
@@ -215,6 +289,9 @@ def montar():
             usadas = img.cores_usadas()
             fundo = livre(usadas, [COR_SETOR[setor]] + FUNDOS_RESERVA)
             prob = 0.0 if k < 0.06 else 0.25 + 0.7 * k
+            if subsolo:
+                # Objetos novos: metade aparece sem moldura, para serem vistos.
+                prob = 0.5
             if rng.random() < prob:
                 opcoes = [m for m in MOLDURAS if k >= m[1]]
                 rng.shuffle(opcoes)
@@ -223,6 +300,24 @@ def montar():
                     if max(nova.w, nova.h) <= LADO_MAX:
                         img = nova
                         break
+            # No subsolo, objeto pequeno ou com poucas cores sempre ganha moldura:
+            # a dificuldade não pode cair abaixo da dos andares de cima.
+            if subsolo and img.w * img.h == o["fn"](v).w * o["fn"](v).h:
+                celulas = sum(ch != "." for linha in img.linhas() for ch in linha)
+                if celulas < 260 or len(img.cores_usadas()) < 5:
+                    for _, _, f in sorted(MOLDURAS, key=lambda m: (len(o["nome"]) + MOLDURAS.index(m)) % len(MOLDURAS)):
+                        nova = f(img, fundo)
+                        if max(nova.w, nova.h) <= LADO_MAX:
+                            img = nova
+                            break
+                    else:
+                        # Alto demais para as molduras: placa de fundo com 3 de margem.
+                        nova = Img(img.w + 6, img.h + 4)
+                        nova.ret(0, 0, nova.w - 1, nova.h - 1, fundo).borda(0, 0, nova.w - 1, nova.h - 1, "k" if fundo != "k" else "a")
+                        img = cola(nova, img, 3, 2)
+            # Nenhuma fase repete o desenho de outra.
+            img = unico(o["fn"](v), img, k, setor, vistos)
+            vistos.add(chave_desenho(img))
             desenhos.append((img, o, v, lg))
         # Dente de serra: os desenhos com mais cores nos picos (fases 5, 10...),
         # os mais simples logo depois deles.
@@ -241,7 +336,11 @@ def montar():
             var = o["var"][v]
             fases.append(dict(t=idx(titulos, var["t"]), l=idx(legendas, var["l"][lg]), img=img, nome=o["nome"],
                               setor=setor, andar=andar))
-        if andar == 0:
+        if andar == -SUBSOLOS:
+            img = porta_final()
+            fases.append(dict(t=idx(titulos, FINAL), l=idx(legendas, LEGENDA_FINAL), img=img, nome="final",
+                              setor=setor, andar=andar))
+        elif andar == 0:
             img = porta_giratoria()
             fases.append(dict(t=idx(titulos, SAIDA), l=idx(legendas, LEGENDA_SAIDA), img=img, nome="saida",
                               setor=setor, andar=andar))
@@ -256,6 +355,8 @@ def montar():
 def main():
     fases, titulos, legendas, usos = montar()
     assert len(fases) == TOTAL - PRIMEIRA, len(fases)
+    n_sub = sum(1 for f in fases if f["andar"] < 0)
+    print("subsolo: %d fases" % n_sub)
     saida = {
         "titulos": [t[0] for t in titulos],
         "legendas": [l[0] for l in legendas],
