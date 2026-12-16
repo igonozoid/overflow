@@ -103,6 +103,15 @@ ui:Natal na Vellum,Natal na Vellum,Christmas at Vellum,
 ui:TÉRREO,TÉRREO,LOBBY,
 ui:SONS,SONS,SOUND EFFECTS,
 ui:MÚSICA,MÚSICA,MUSIC,
+ui:AVISO DE FOTOSSENSIBILIDADE,AVISO DE FOTOSSENSIBILIDADE,PHOTOSENSITIVITY WARNING,
+"ui:Este jogo tem luzes que piscam, lâmpadas que falham e clarões na tela. Algumas pessoas podem ter convulsões ou mal-estar com luzes piscando, mesmo sem nunca ter tido epilepsia.","Este jogo tem luzes que piscam, lâmpadas que falham e clarões na tela. Algumas pessoas podem ter convulsões ou mal-estar com luzes piscando, mesmo sem nunca ter tido epilepsia.","This game has flickering lights, failing lamps and screen flashes. Some people may have seizures or feel unwell when exposed to flashing lights, even with no history of epilepsy.",
+"ui:Se você tem epilepsia ou é sensível a luzes, desligue esses efeitos antes de jogar. Se sentir tontura, visão alterada, tremores ou confusão, pare de jogar e procure um médico.","Se você tem epilepsia ou é sensível a luzes, desligue esses efeitos antes de jogar. Se sentir tontura, visão alterada, tremores ou confusão, pare de jogar e procure um médico.","If you have epilepsy or are sensitive to light, turn these effects off before playing. If you feel dizzy, have altered vision, twitching or confusion, stop playing and see a doctor.",
+"ui:Para desligar a qualquer momento:
+CONFIGURAÇÕES › LUZES PISCANDO e EFEITOS DE TELA","Para desligar a qualquer momento:
+CONFIGURAÇÕES › LUZES PISCANDO e EFEITOS DE TELA","To turn them off at any time:
+SETTINGS › FLICKERING LIGHTS and SCREEN EFFECTS",
+ui:DESLIGAR LUZES E EFEITOS,DESLIGAR LUZES E EFEITOS,TURN OFF LIGHTS AND EFFECTS,
+"ui:ENTENDI, CONTINUAR","ENTENDI, CONTINUAR","GOT IT, CONTINUE",
 fase:f001:titulo,Caneca do Mês,Mug of the Month,
 fase:f001:legenda,Prova 001 — A caneca do Funcionário do Mês. Ele não volta desde março.,Exhibit 001 — The Employee of the Month's mug. He hasn't been back since March.,
 fase:f001:dica,Toque num cubículo para despachar a equipe. Cada um só leva blocos da sua cor.,Tap a cubicle to dispatch its team. Each team only takes blocks of its own color.,

@@ -16,6 +16,8 @@ var efeitos_tela := true
 var luzes_piscando := true
 ## Animação do funcionário tropeçando no último bloco da fase.
 var tropeco := true
+## O aviso de fotossensibilidade já foi mostrado (aparece na primeira abertura).
+var aviso_luzes := false
 ## "auto" segue o idioma do celular; senão o código de um arquivo em idiomas/
 var idioma := "auto"
 ## Índice da próxima fase a jogar (0 = primeira).
@@ -60,6 +62,7 @@ func _ready() -> void:
 		efeitos_tela = bool(cfg.get_value("config", "efeitos_tela", efeitos_tela))
 		luzes_piscando = bool(cfg.get_value("config", "luzes_piscando", luzes_piscando))
 		tropeco = bool(cfg.get_value("config", "tropeco", tropeco))
+		aviso_luzes = bool(cfg.get_value("config", "aviso_luzes", aviso_luzes))
 		idioma = str(cfg.get_value("config", "idioma", idioma))
 		fase = int(cfg.get_value("progresso", "fase", 0))
 		provas = PackedStringArray(cfg.get_value("progresso", "provas", []))
@@ -77,7 +80,7 @@ func _ready() -> void:
 
 func salva() -> void:
 	var cfg := ConfigFile.new()
-	for k in ["sons", "musica", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "idioma"]:
+	for k in ["sons", "musica", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "aviso_luzes", "idioma"]:
 		cfg.set_value("config", k, get(k))
 	cfg.set_value("progresso", "fase", fase)
 	cfg.set_value("progresso", "provas", Array(provas))

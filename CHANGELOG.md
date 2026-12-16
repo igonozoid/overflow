@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.4 — 2026-12-16
+
+- **Aviso de fotossensibilidade** na primeira vez que o jogo abre, antes do menu: avisa que o jogo tem luzes piscando e clarões na tela, orienta quem tem epilepsia ou é sensível a luzes e mostra onde desligar (**Configurações → Luzes piscando** e **Efeitos de tela**). Um botão desliga os dois na hora.
+- O aviso pode ser lido de novo a qualquer momento em **Configurações → Aviso de fotossensibilidade**.
+
 ## 0.7.3 — 2026-12-10
 
 - Versão para **macOS** (teste), para Mac Intel e Apple Silicon, no itch.io e no GitHub. Ainda sem assinatura da Apple: na primeira abertura, libere em Ajustes do Sistema → Privacidade e Segurança.
