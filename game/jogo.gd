@@ -11,6 +11,10 @@ const INTERVALO_SAIDA := 0.07
 const TEMPO_VOO := 0.2
 ## Zoom máximo do desenho (px por bloco). Desenhos simples ficam grandes, até aqui.
 const CEL_MAX := 60.0
+## Faixas fixas do topo: botões de vantagem terminam em y=154, a faixa do
+## "ACELERADO" fica logo abaixo e a prancheta (com as lâmpadas) começa depois.
+const Y_ACELERADO := 173.0
+const TOPO_PRANCHETA := 190.0
 const GradeVista := preload("res://game/grade_vista.gd")
 const Fundo := preload("res://gfx/fundo.gd")
 const PosProcesso := preload("res://gfx/pos_processo.gd")
@@ -132,7 +136,7 @@ func _layout() -> void:
 	_fundo.piso_y = est_y - 22.0
 	# Moldura fixa (com espaço em cima para as lâmpadas); o desenho é ampliado
 	# ou reduzido para caber dentro dela, conforme o tamanho dele.
-	area_desenho = Rect2(20, 176 + seguro.x, w - 40, est_y - 176 - seguro.x - 36)
+	area_desenho = Rect2(20, TOPO_PRANCHETA + seguro.x, w - 40, est_y - TOPO_PRANCHETA - seguro.x - 36)
 	var area := area_desenho.grow_individual(-12, -26, -12, -12)
 	cel = floorf(minf(minf(area.size.x / r.largura, area.size.y / r.altura), CEL_MAX))
 	tam_func = clampf(cel * 1.3, 20.0, 40.0)
@@ -527,7 +531,9 @@ func _unhandled_input(e: InputEvent) -> void:
 			var c := _coluna_em(e.position)
 			if c >= 0:
 				_tocar_coluna(c)
-			else:
+			elif e.position.y < col_y - 10.0:
+				# Segurar o dedo acelera, mas só fora da área dos cubículos:
+				# a fila embaixo dos botões não responde a toque.
 				_segurando = true
 				_tempo_segurando = 0.0
 		else:
@@ -537,8 +543,8 @@ func _unhandled_input(e: InputEvent) -> void:
 func _coluna_em(p: Vector2) -> int:
 	for c in rect_colunas.size():
 		var rc := rect_colunas[c]
-		var area := Rect2(rc.position - Vector2(7, 10), Vector2(rc.size.x + 14, tela.y - rc.position.y + 10))
-		if area.has_point(p):
+		# Só o próprio botão (com uma folga pequena), não a fila abaixo dele.
+		if rc.grow(6).has_point(p):
 			return c
 	return -1
 
@@ -797,7 +803,7 @@ func _desenha_topo(ci: Node2D) -> void:
 	ci.draw_rect(Rect2(barra.position, Vector2(barra.size.x * feito, barra.size.y)), Color("8fd9c2"))
 	if velocidade > 1.2:
 		# Texto com brilho pulsando, abaixo da barra de extras.
-		var p_acel := Vector2(tela.x * 0.5, 186)
+		var p_acel := Vector2(tela.x * 0.5, Y_ACELERADO)
 		var pulso_acel := 0.6 + 0.4 * sin(_tempo * 6.0)
 		for off in [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0, 2), Vector2(-1, -1), Vector2(1, 1)]:
 			Desenho.texto(ci, f, p_acel + off, tr(">> ACELERADO"), 15, Color(0.56, 0.95, 0.8, 0.18 * pulso_acel), false)

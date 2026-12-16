@@ -3,6 +3,8 @@
 ## 0.7.4 — 2026-12-16
 
 - A prancheta do desenho agora tem tamanho e lugar fixos na tela, e as lâmpadas do teto ficam sempre no mesmo ponto, em todas as fases. Só o desenho muda: desenhos simples aparecem com zoom maior (blocos maiores) e os complexos são reduzidos para caber.
+- O topo ganhou faixas fixas: botões de vantagem, depois o aviso **ACELERADO**, depois as lâmpadas. Nada mais se sobrepõe.
+- Embaixo, só o botão do cubículo responde ao toque. A fila de próximos cubículos abaixo dele não despacha nem acelera mais.
 
 ## 0.7.3 — 2026-12-10
 
