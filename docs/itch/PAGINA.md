@@ -53,8 +53,8 @@ envie `imagens/github_social_1280x640.png`.
 
 ### Arquivos para download
 
-`tools/publicar_itch.sh <versão>` envia os canais `android`, `windows`, `linux` e `mac`. O canal
-`modelo-de-traducao` guarda o modelo de tradução. Nomes em **Uploads**: "OverFlow — Android (APK)",
+`tools/publicar_itch.sh <versão>` envia os canais `android`, `windows`, `linux`, `mac` e
+`modelo-de-traducao` (o modelo de tradução, `docs/traducao/modelo.csv`). Nomes em **Uploads**: "OverFlow — Android (APK)",
 "OverFlow — Windows (64 bits)", "OverFlow — Linux (64 bits)", "OverFlow — macOS (Intel e Apple Silicon)" e "Modelo de tradução (CSV)".
 
 ---
@@ -64,7 +64,7 @@ envie `imagens/github_social_1280x640.png`.
 ### Português
 
 **Bem-vindo à Vellum Corp.** Você é o novo supervisor de turno. Ninguém lembra o que a empresa
-produz. O expediente começa no 40º andar e só termina no térreo.
+produz. O expediente começa no 40º andar e não termina no térreo: abaixo dele há 20 andares de subsolo.
 
 Cada fase é um arquivo guardado em pixels. Sua equipe desmonta o arquivo bloco a bloco, e cada um
 que você conclui vira uma **prova** do que a empresa esconde.

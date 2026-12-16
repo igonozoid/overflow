@@ -29,4 +29,6 @@ butler push build/linux "$ITCH_USER/$ITCH_GAME:linux" --userversion "$VERSAO"
 butler push build/windows "$ITCH_USER/$ITCH_GAME:windows" --userversion "$VERSAO"
 butler push build/android/OverFlow.apk "$ITCH_USER/$ITCH_GAME:android" --userversion "$VERSAO"
 butler push build/macos/OverFlow.zip "$ITCH_USER/$ITCH_GAME:mac" --userversion "$VERSAO"
+# Modelo de tradução para a comunidade, sempre junto com a versão do jogo.
+butler push docs/traducao/modelo.csv "$ITCH_USER/$ITCH_GAME:modelo-de-traducao" --userversion "$VERSAO"
 butler status "$ITCH_USER/$ITCH_GAME"
