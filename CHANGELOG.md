@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 — 2026-12-16
+
+- O jogo passa a se chamar **OverFlow: Vellum Corp**.
+- **Ícone novo**: o funcionário sem rosto, de terno e gravata vermelha, diante dos blocos coloridos. No Android, o ícone acompanha o formato do launcher (redondo, quadrado arredondado...).
+- A tela **Sobre** mostra o ícone, o logo do jogo e o logo da IGNF Lab.
+- O progresso continua onde estava: no computador, os dados salvos ficam na mesma pasta de antes.
+
 ## 0.8.0 — 2026-12-16
 
 - **Subsolo**: depois do térreo, o expediente continua por **20 andares de subsolo**, com 25 fases cada. São 500 fases novas (da 1002 à 1501), e o jogo passa a ter 1.500.
