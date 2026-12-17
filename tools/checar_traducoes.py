@@ -11,7 +11,7 @@ Uso: python3 tools/checar_traducoes.py   (sai com erro se faltar algo)
 import glob, json, os, re, sys
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-IGNORA = ("addons/", "tools/", "tests/", "ui/editor.gd", "ui/oficina.gd")
+IGNORA = ("addons/", "tools/", "tests/", "ui/oficina.gd")
 
 
 def arquivos():

@@ -16,7 +16,6 @@
 - [ ] Memorando curto ao trocar de andar
 
 ## M3 — Conteúdo
-- [ ] Editor de fases
 - [ ] 60 fases (capítulos 40º a 38º andar)
 - [ ] Ficha Sigilosa (fase 15), Crachá (40), Reunião (80), Câmera de Vigilância (130)
 

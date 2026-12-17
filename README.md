@@ -110,7 +110,7 @@ godot --headless --path . -s tests/rodar.gd        # testes das regras, das fase
 
 **Estrutura:** `core/` regras puras, fases, gerador e robô · `game/` a cena da fase ·
 `gfx/` desenho, luz e partículas · `ui/` menus e telas · `audio/` sons sintetizados ·
-`levels/` fases em JSON · `addons/editor_pixel/` editor de pixel reutilizável.
+`levels/` fases em JSON.
 
 iPhone: [docs/IOS.md](docs/IOS.md) · Documentos: [CANON](CANON.md) · [ART_BIBLE](ART_BIBLE.md) ·
 [SCOPE](SCOPE.md) · [DECISIONS](DECISIONS.md) · [CHANGELOG](CHANGELOG.md)

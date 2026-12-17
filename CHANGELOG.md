@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2 — 2026-12-17
+
+- **Abertura nova**: depois do ícone do sistema, uma única tela com o logo da IGNF Lab e o logo do jogo, por uns 3 segundos. Um toque pula. Saiu a imagem repetida que aparecia antes do menu.
+- Na primeira vez que o jogo abre, o aviso de fotossensibilidade vem antes da abertura.
+- A tela **Sobre** ficou só com o logo do jogo e o logo da IGNF Lab, agora sem fundo, com um brilho branco que pulsa devagar (fica parado com **Luzes piscando** desligado).
+- No Android, o fundo da tela de abertura do sistema ficou cinza escuro.
+
 ## 0.8.1 — 2026-12-16
 
 - O jogo passa a se chamar **OverFlow: Vellum Corp**.
