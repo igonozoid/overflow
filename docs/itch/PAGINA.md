@@ -74,7 +74,7 @@ que você conclui vira uma **prova** do que a empresa esconde.
 - Quatro vagas cheias e ninguém trabalhando: **OVERFLOW**. Segure o dedo para acelerar.
 - **1.500 fases**, 25 por andar, do 40º andar ao 20º subsolo, com dificuldade que sobe devagar. Todas têm solução.
 - Almoxarifado com vantagens, Vestiário com uniformes e o tema **Natal na Vellum**.
-- **Sem anúncio forçado**: vídeos são opcionais e dão clipes.
+- **Sem anúncio forçado**: vídeos são opcionais e dão clipes. No computador, nenhum anúncio.
 - Português, inglês e espanhol. Tudo desenhado e sintetizado por código.
 
 ### English
@@ -87,7 +87,7 @@ makes. The shift starts on the 40th floor and does not end at the lobby: below i
 - Four slots full and nobody working: **OVERFLOW**. Hold your finger to speed up.
 - **1,500 levels**, 25 per floor, from the 40th floor down to the 20th basement, with a gentle difficulty curve. Every level is solvable.
 - Supply room power-ups, a wardrobe and the **Christmas at Vellum** theme.
-- **No forced ads**: videos are optional and give paper clips.
+- **No forced ads**: videos are optional and give paper clips. No ads at all on desktop.
 - Portuguese, English and Spanish. Everything drawn and synthesized in code.
 
 ### Rodapé
