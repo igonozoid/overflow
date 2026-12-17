@@ -102,6 +102,7 @@ UI = {
  "Gorros, blocos embrulhados como presente, pisca-pisca, luz quente e neve.": "Gorros, bloques envueltos como regalo, luces de colores, luz cálida y nieve.",
  "Arquivar devolve às colunas os cubículos parados (luz vermelha) e libera as vagas. Agora não há nenhum parado.": "Archivar devuelve a las columnas los cubículos parados (luz roja) y libera las plazas. Ahora no hay ninguno parado.",
  "Cada fase nova concluída dá %d clipe. Vídeos dão %d.": "Cada nivel nuevo completado da %d clip. Los videos dan %d.",
+ "Cada fase nova concluída dá %d clipe.": "Cada nivel nuevo completado da %d clip.",
  "AUTOMÁTICO (IDIOMA DO CELULAR)": "AUTOMÁTICO (IDIOMA DEL MÓVIL)",
  "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "¿Quieres el juego en tu idioma? Mira cómo traducirlo en el GitHub del juego.",
 }

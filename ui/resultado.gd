@@ -56,6 +56,7 @@ func _ready() -> void:
 				Som.tocar("livre", -4.0)
 				video.disabled = true
 			queue_redraw_clipes()))
+		video.visible = Anuncios.ativo()
 		caixa.add_child(video)
 		_saldo_txt = Tema.rotulo("", 14, Color("8a93a6"))
 		caixa.add_child(_saldo_txt)

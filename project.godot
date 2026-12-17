@@ -42,6 +42,7 @@ window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
+window/stretch/aspect.pc="keep_width"
 
 [editor_plugins]
 

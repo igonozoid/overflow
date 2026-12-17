@@ -63,9 +63,15 @@ func encerrar() -> void:
 	_real = false
 
 
+## Há anúncios nesta plataforma? Só no celular (no editor também, para testar).
+## No computador não há banner nem vídeo de patrocinador.
+func ativo() -> bool:
+	return _real or OS.has_feature("mobile") or OS.has_feature("editor")
+
+
 ## Espaço que as telas com banner devem reservar no topo, abaixo da margem da câmera.
 func reserva() -> float:
-	return ALTURA if _quer_banner and not Config.sem_anuncios else 0.0
+	return ALTURA if _quer_banner and ativo() and not Config.sem_anuncios else 0.0
 
 
 func banner(mostrar: bool) -> void:
@@ -78,7 +84,7 @@ func banner(mostrar: bool) -> void:
 		elif _banner_real:
 			_banner_real.hide()
 		return
-	_faixa.visible = mostrar and not Config.sem_anuncios
+	_faixa.visible = mostrar and ativo() and not Config.sem_anuncios
 	_faixa.queue_redraw()
 
 

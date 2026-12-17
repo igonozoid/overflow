@@ -30,7 +30,10 @@ func _ready() -> void:
 	cabecalho.add_theme_constant_override("separation", 10)
 	ui.add_child(cabecalho)
 	cabecalho.add_child(Tema.rotulo(tr("ALMOXARIFADO"), 32, Color("8fd9c2"), Config.fonte_titulo))
-	cabecalho.add_child(Tema.rotulo(tr("Cada fase nova concluída dá %d clipe. Vídeos dão %d.") % [Config.PREMIO_PRIMEIRA, Config.PREMIO_VIDEO], 15, Color("8a93a6")))
+	if Anuncios.ativo():
+		cabecalho.add_child(Tema.rotulo(tr("Cada fase nova concluída dá %d clipe. Vídeos dão %d.") % [Config.PREMIO_PRIMEIRA, Config.PREMIO_VIDEO], 15, Color("8a93a6")))
+	else:
+		cabecalho.add_child(Tema.rotulo(tr("Cada fase nova concluída dá %d clipe.") % Config.PREMIO_PRIMEIRA, 15, Color("8a93a6")))
 	var video := Tema.botao(tr("ASSISTIR VÍDEO · +%d CLIPES") % Config.PREMIO_VIDEO, 380, 17)
 	video.custom_minimum_size.y = 52
 	video.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -41,8 +44,9 @@ func _ready() -> void:
 			Config.salva()
 			Som.tocar("livre", -4.0)
 		_atualiza()))
+	video.visible = Anuncios.ativo()
 	cabecalho.add_child(video)
-	var altura_cab := 160.0
+	var altura_cab := 160.0 if Anuncios.ativo() else 96.0
 	var rolagem := ScrollContainer.new()
 	rolagem.position = Vector2(30, topo + altura_cab)
 	rolagem.size = Vector2(_tela.x - 60, _tela.y - 110 - topo - altura_cab - seguro.y)
@@ -103,6 +107,7 @@ func _ready() -> void:
 	est.border_width_left = 6
 	est.set_content_margin_all(14)
 	vit.add_theme_stylebox_override("panel", est)
+	vit.visible = Anuncios.ativo()
 	caixa.add_child(vit)
 	var vv := VBoxContainer.new()
 	vit.add_child(vv)

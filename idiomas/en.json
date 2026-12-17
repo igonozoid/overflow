@@ -78,6 +78,7 @@
   "Quer ver o jogo no seu idioma? Veja como traduzir no GitHub do jogo.": "Want the game in your language? See how to translate it on the game's GitHub.",
   "%d clipes": "%d clips",
   "Cada fase nova concluída dá %d clipe. Vídeos dão %d.": "Each new level you finish gives %d clip. Videos give %d.",
+  "Cada fase nova concluída dá %d clipe.": "Each new level you finish gives %d clip.",
   "Arquivar devolve às colunas os cubículos parados (luz vermelha) e libera as vagas. Agora não há nenhum parado.": "Archive sends idle cubicles (red light) back to the columns and frees their slots. None are idle right now.",
   "VESTIÁRIO": "WARDROBE",
   "EM USO": "IN USE",
