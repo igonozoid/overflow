@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.3 — 2026-12-17
+
+- **Computador**: o jogo fica sempre em pé, como uma coluna no meio da tela, com faixas escuras dos lados, em janela ou tela cheia, de qualquer tamanho. O cenário não fica mais preso à esquerda.
+- No computador não há anúncios: saíram a faixa de propaganda, o botão de vídeo e o Contrato Vitalício.
+- No celular nada muda.
+
 ## 0.8.2 — 2026-12-17
 
 - **Abertura nova**: depois do ícone do sistema, uma única tela com o logo da IGNF Lab e o logo do jogo, por uns 3 segundos. Um toque pula. Saiu a imagem repetida que aparecia antes do menu.
