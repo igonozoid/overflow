@@ -1,12 +1,12 @@
 extends CanvasLayer
 ## Sobre: versão do jogo e dados da empresa desenvolvedora, com atalhos de contato.
 ## Marcas: logo do jogo (gfx/logo.gd, sem mudança) e logo da IGNF Lab, preta e
-## azul, com um contorno branco suave (gfx/marca/ignf_lab_glow.png) para ler no escuro.
+## azul, com um contorno branco que pulsa (gfx/marca_ignf.gd) para ler no escuro.
 
 signal fechou
 
 const Logo := preload("res://gfx/logo.gd")
-const IGNF := preload("res://gfx/marca/ignf_lab_glow.png")
+const MarcaIgnf := preload("res://gfx/marca_ignf.gd")
 
 
 func _ready() -> void:
@@ -42,13 +42,7 @@ func _ready() -> void:
 	esp.custom_minimum_size = Vector2(0, 10)
 	caixa.add_child(esp)
 	caixa.add_child(Tema.rotulo(tr("Desenvolvido por"), 14, Color("8a93a6")))
-	var marca := TextureRect.new()
-	marca.texture = IGNF
-	marca.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	marca.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var larg := 260.0 if alto else 220.0
-	marca.custom_minimum_size = Vector2(larg, larg * IGNF.get_height() / IGNF.get_width())
-	marca.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var marca := MarcaIgnf.new(260.0 if alto else 220.0)
 	caixa.add_child(marca)
 	caixa.add_child(Tema.rotulo("CNPJ %s" % Empresa.CNPJ, 14, Color("a7aebb")))
 	var end := Tema.rotulo(Empresa.CIDADE, 14, Color("8a93a6"))

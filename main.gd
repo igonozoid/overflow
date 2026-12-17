@@ -16,6 +16,7 @@ const Abertura := preload("res://ui/abertura.gd")
 var fases: PackedStringArray
 var _tela: Node
 var _resultado: CanvasLayer
+var _sem_abertura := false
 
 
 func _ready() -> void:
@@ -29,8 +30,22 @@ func _ready() -> void:
 		var f := Fase.carregar(arq)
 		if f and not f.colunas_indexadas().is_empty():
 			fases.append(arq)
-	# Abertura (IGNF Lab + logo do jogo), sem nada piscando.
 	_fps(FPS_MENU)
+	# Na primeira vez, o aviso de fotossensibilidade vem antes de tudo (o letreiro
+	# da abertura e do menu tem falha de cor e lâmpadas piscando).
+	if not Config.aviso_luzes:
+		var aviso := AvisoLuzes.new()
+		aviso.fechou.connect(_abrir)
+		add_child(aviso)
+		return
+	_abrir()
+
+
+## Abertura: IGNF Lab + logo do jogo; depois, o menu.
+func _abrir() -> void:
+	if _sem_abertura:
+		_depois_da_abertura()
+		return
 	var abertura := Abertura.new()
 	abertura.acabou.connect(_depois_da_abertura)
 	add_child(abertura)
@@ -38,6 +53,7 @@ func _ready() -> void:
 
 ## Para as ferramentas de captura e teste: tira a abertura e vai ao menu.
 func pular_abertura() -> void:
+	_sem_abertura = true
 	for filho in get_children():
 		if filho.get_script() == Abertura:
 			remove_child(filho)
@@ -47,16 +63,8 @@ func pular_abertura() -> void:
 
 
 func _depois_da_abertura() -> void:
-	if _tela != null:
-		return
-	# Na primeira vez, o aviso de fotossensibilidade vem antes do menu
-	# (que já tem letreiro com falha e lâmpadas piscando).
-	if not Config.aviso_luzes:
-		var aviso := AvisoLuzes.new()
-		aviso.fechou.connect(_menu)
-		add_child(aviso)
-		return
-	_menu()
+	if _tela == null:
+		_menu()
 
 
 func _notification(what: int) -> void:

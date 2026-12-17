@@ -1,12 +1,12 @@
 extends CanvasLayer
-## Abertura: logo da IGNF Lab e logo do jogo numa tela só, por uns 2,5 s.
+## Abertura: logo da IGNF Lab e logo do jogo numa tela só, por uns 3,5 s.
 ## Um toque pula. Vem logo depois do splash do sistema (ícone do app).
 
 signal acabou
 
 const Logo := preload("res://gfx/logo.gd")
-const IGNF := preload("res://gfx/marca/ignf_lab_glow.png")
-const DURACAO := 2.6
+const MarcaIgnf := preload("res://gfx/marca_ignf.gd")
+const DURACAO := 3.6
 
 var _saindo := false
 
@@ -29,14 +29,7 @@ func _ready() -> void:
 	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	caixa.modulate.a = 0.0
 	fundo.add_child(caixa)
-	var marca := TextureRect.new()
-	marca.texture = IGNF
-	marca.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	marca.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var larg := 250.0
-	marca.custom_minimum_size = Vector2(larg, larg * IGNF.get_height() / IGNF.get_width())
-	marca.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	marca.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var marca := MarcaIgnf.new(250.0)
 	caixa.add_child(marca)
 	var tam := 86
 	var area := Control.new()
@@ -48,9 +41,6 @@ func _ready() -> void:
 	logo.tamanho_fonte = tam
 	logo.subtitulo = "VELLUM CORP"
 	logo.size = Vector2(540, area.custom_minimum_size.y)
-	# Começa fora da janela da falha de cor do letreiro: nada pisca na abertura,
-	# que pode vir antes do aviso de fotossensibilidade.
-	logo._t = 0.3
 	area.add_child(logo)
 	area.resized.connect(func(): logo.position.x = (area.size.x - logo.size.x) * 0.5)
 	var tw := create_tween()

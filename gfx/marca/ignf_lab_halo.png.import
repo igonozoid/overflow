@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0rtsb4kh82tl"
-path="res://.godot/imported/ignf_lab_glow.png-44e0d0ecc7d13f4bdcc620268a3f24e9.ctex"
+uid="uid://pv0ux6vacmx3"
+path="res://.godot/imported/ignf_lab_halo.png-c5008f522d7cb6690e5f30ee2914786f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://gfx/marca/ignf_lab_glow.png"
-dest_files=["res://.godot/imported/ignf_lab_glow.png-44e0d0ecc7d13f4bdcc620268a3f24e9.ctex"]
+source_file="res://gfx/marca/ignf_lab_halo.png"
+dest_files=["res://.godot/imported/ignf_lab_halo.png-c5008f522d7cb6690e5f30ee2914786f.ctex"]
 
 [params]
 
