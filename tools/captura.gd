@@ -13,6 +13,8 @@ func _ready() -> void:
 		Textos.aplicar(args[3])
 	main = load("res://main.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(main)
+	await _espera(2)
+	main.pular_abertura()
 	await _espera(40)
 	await _foto(pref + "_menu")
 	main._mapa()

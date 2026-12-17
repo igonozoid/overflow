@@ -13,6 +13,7 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(main)
 	for k in 30:
 		await get_tree().process_frame
+	main.pular_abertura()
 	main._jogar(fase - 1)
 	for k in 30:
 		await get_tree().process_frame

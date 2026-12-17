@@ -19,6 +19,8 @@ func _ready():
 	Anuncios.banner(false)
 	main = load("res://main.tscn").instantiate()
 	vp.add_child(main)
+	await _q(2)
+	main.pular_abertura()
 	await _q(20)
 	await _f("menu")
 	main._mapa(); await _q(15); await _f("torre")

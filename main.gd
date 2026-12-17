@@ -11,6 +11,7 @@ const Oficina := preload("res://ui/oficina.gd")
 const Rastro := preload("res://ui/rastro.gd")
 const Configuracoes := preload("res://ui/configuracoes.gd")
 const AvisoLuzes := preload("res://ui/aviso_luzes.gd")
+const Abertura := preload("res://ui/abertura.gd")
 
 var fases: PackedStringArray
 var _tela: Node
@@ -28,10 +29,29 @@ func _ready() -> void:
 		var f := Fase.carregar(arq)
 		if f and not f.colunas_indexadas().is_empty():
 			fases.append(arq)
-	# Na primeira abertura, o aviso de fotossensibilidade vem antes do menu
+	# Abertura (IGNF Lab + logo do jogo), sem nada piscando.
+	_fps(FPS_MENU)
+	var abertura := Abertura.new()
+	abertura.acabou.connect(_depois_da_abertura)
+	add_child(abertura)
+
+
+## Para as ferramentas de captura e teste: tira a abertura e vai ao menu.
+func pular_abertura() -> void:
+	for filho in get_children():
+		if filho.get_script() == Abertura:
+			remove_child(filho)
+			filho.queue_free()
+	if _tela == null:
+		_menu()
+
+
+func _depois_da_abertura() -> void:
+	if _tela != null:
+		return
+	# Na primeira vez, o aviso de fotossensibilidade vem antes do menu
 	# (que já tem letreiro com falha e lâmpadas piscando).
 	if not Config.aviso_luzes:
-		_fps(FPS_MENU)
 		var aviso := AvisoLuzes.new()
 		aviso.fechou.connect(_menu)
 		add_child(aviso)
@@ -48,6 +68,9 @@ func _notification(what: int) -> void:
 
 func _voltar() -> void:
 	for filho in get_children():
+		if filho.get_script() == Abertura:
+			filho._sair()
+			return
 		if filho.get_script() == AvisoLuzes or filho.get_script() == Configuracoes:
 			filho.fechar()
 			return
