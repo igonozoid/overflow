@@ -1,25 +1,12 @@
 extends CanvasLayer
 ## Sobre: versão do jogo e dados da empresa desenvolvedora, com atalhos de contato.
-## Marcas: ícone D, logo do jogo (gfx/logo.gd, sem mudança) e logo da IGNF Lab,
-## que é preta e azul e por isso fica num cartão claro.
+## Marcas: logo do jogo (gfx/logo.gd, sem mudança) e logo da IGNF Lab, preta e
+## azul, com um contorno branco suave (gfx/marca/ignf_lab_glow.png) para ler no escuro.
 
 signal fechou
 
 const Logo := preload("res://gfx/logo.gd")
-const ICONE := preload("res://icone.png")
-const IGNF := preload("res://gfx/marca/ignf_lab.png")
-
-## Cantos arredondados do ícone, como no launcher.
-const CANTOS := """
-shader_type canvas_item;
-uniform float raio = 0.2;
-void fragment() {
-	vec2 q = abs(UV - 0.5) - (0.5 - raio);
-	float d = length(max(q, 0.0)) - raio;
-	COLOR = texture(TEXTURE, UV);
-	COLOR.a *= 1.0 - smoothstep(-0.004, 0.004, d);
-}
-"""
+const IGNF := preload("res://gfx/marca/ignf_lab_glow.png")
 
 
 func _ready() -> void:
@@ -36,20 +23,7 @@ func _ready() -> void:
 	caixa.alignment = BoxContainer.ALIGNMENT_CENTER
 	caixa.add_theme_constant_override("separation", 10)
 	fundo.add_child(caixa)
-	var icone := TextureRect.new()
-	icone.texture = ICONE
-	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var lado := 130.0 if alto else 104.0
-	icone.custom_minimum_size = Vector2(lado, lado)
-	icone.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var m := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = CANTOS
-	m.shader = sh
-	icone.material = m
-	caixa.add_child(icone)
-	var tam := 72 if alto else 58
+	var tam := 86 if alto else 66
 	var area := Control.new()
 	area.name = "LogoJogo"
 	area.custom_minimum_size = Vector2(300, tam * 2.0 + tam * 0.22 + 30)
@@ -68,24 +42,14 @@ func _ready() -> void:
 	esp.custom_minimum_size = Vector2(0, 10)
 	caixa.add_child(esp)
 	caixa.add_child(Tema.rotulo(tr("Desenvolvido por"), 14, Color("8a93a6")))
-	var cartao := PanelContainer.new()
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color("f4f3ee")
-	estilo.set_corner_radius_all(10)
-	estilo.content_margin_left = 22
-	estilo.content_margin_right = 22
-	estilo.content_margin_top = 14
-	estilo.content_margin_bottom = 14
-	cartao.add_theme_stylebox_override("panel", estilo)
-	cartao.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var marca := TextureRect.new()
 	marca.texture = IGNF
 	marca.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	marca.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var larg := 230.0 if alto else 190.0
+	var larg := 260.0 if alto else 220.0
 	marca.custom_minimum_size = Vector2(larg, larg * IGNF.get_height() / IGNF.get_width())
-	cartao.add_child(marca)
-	caixa.add_child(cartao)
+	marca.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	caixa.add_child(marca)
 	caixa.add_child(Tema.rotulo("CNPJ %s" % Empresa.CNPJ, 14, Color("a7aebb")))
 	var end := Tema.rotulo(Empresa.CIDADE, 14, Color("8a93a6"))
 	end.custom_minimum_size = Vector2(440, 0)
