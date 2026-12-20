@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.4 — 2026-12-20
+
+- **A tela apaga sozinha**: depois de 2 minutos sem nenhum toque, o jogo deixa a tela apagar no tempo das configurações do celular. Quem dorme jogando não gasta mais a bateria.
+- Nova opção em Configurações: **Tela sempre acesa** (desligada por padrão), para quem quer a tela ligada mesmo sem mexer.
+
 ## 0.8.3 — 2026-12-17
 
 - **Computador**: o jogo fica sempre em pé, como uma coluna no meio da tela, com faixas escuras dos lados, em janela ou tela cheia, de qualquer tamanho. O cenário não fica mais preso à esquerda.

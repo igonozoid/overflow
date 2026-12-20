@@ -16,6 +16,9 @@ var efeitos_tela := true
 var luzes_piscando := true
 ## Animação do funcionário tropeçando no último bloco da fase.
 var tropeco := true
+## Tela sempre acesa, mesmo sem ninguém mexer. Desligado, a tela apaga no tempo
+## do celular depois de TELA_ACESA_SEG segundos sem toque.
+var tela_acesa := false
 ## O aviso de fotossensibilidade já foi mostrado (aparece na primeira abertura).
 var aviso_luzes := false
 ## "auto" segue o idioma do celular; senão o código de um arquivo em idiomas/
@@ -62,6 +65,7 @@ func _ready() -> void:
 		efeitos_tela = bool(cfg.get_value("config", "efeitos_tela", efeitos_tela))
 		luzes_piscando = bool(cfg.get_value("config", "luzes_piscando", luzes_piscando))
 		tropeco = bool(cfg.get_value("config", "tropeco", tropeco))
+		tela_acesa = bool(cfg.get_value("config", "tela_acesa", tela_acesa))
 		aviso_luzes = bool(cfg.get_value("config", "aviso_luzes", aviso_luzes))
 		idioma = str(cfg.get_value("config", "idioma", idioma))
 		fase = int(cfg.get_value("progresso", "fase", 0))
@@ -76,11 +80,47 @@ func _ready() -> void:
 		for k in vantagens:
 			vantagens[k] = int(v.get(k, vantagens[k]))
 	Textos.aplicar(idioma)
+	get_tree().root.window_input.connect(_mexeu)
+	_mexeu(null)
+
+
+## Tela acesa: o jogo segura a tela ligada só enquanto alguém mexe nele. Depois de
+## TELA_ACESA_SEG segundos sem nenhum toque, solta, e o celular apaga a tela no
+## tempo das configurações dele: quem dorme jogando não gasta a bateria.
+## Com a opção "Tela sempre acesa" ligada, segura sempre.
+const TELA_ACESA_SEG := 120.0
+var _ultimo_toque := 0.0
+var _tela_presa := false
+
+
+func _mexeu(_evento: InputEvent) -> void:
+	_ultimo_toque = Time.get_ticks_msec() / 1000.0
+	if not _tela_presa:
+		_segura_tela(true)
+
+
+func _process(_delta: float) -> void:
+	if tela_acesa:
+		if not _tela_presa:
+			_segura_tela(true)
+	elif _tela_presa and Time.get_ticks_msec() / 1000.0 - _ultimo_toque > TELA_ACESA_SEG:
+		_segura_tela(false)
+
+
+func _segura_tela(sim: bool) -> void:
+	_tela_presa = sim
+	DisplayServer.screen_set_keep_on(sim)
+
+
+func _notification(what: int) -> void:
+	# Voltou do fundo ou a tela foi religada: conta de novo do zero.
+	if what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_mexeu(null)
 
 
 func salva() -> void:
 	var cfg := ConfigFile.new()
-	for k in ["sons", "musica", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "aviso_luzes", "idioma"]:
+	for k in ["sons", "musica", "vibrar", "simbolos", "efeitos_tela", "luzes_piscando", "tropeco", "tela_acesa", "aviso_luzes", "idioma"]:
 		cfg.set_value("config", k, get(k))
 	cfg.set_value("progresso", "fase", fase)
 	cfg.set_value("progresso", "provas", Array(provas))
