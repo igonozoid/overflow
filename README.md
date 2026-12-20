@@ -68,6 +68,7 @@ na torre, fichas sigilosas que só mostram a cor quando chegam à frente.
 | 🗂️ **Provas** | Cada fase concluída fica arquivada com a sua história. |
 | 🌐 **Três idiomas** | Português, inglês e espanhol, com troca no meio da fase. |
 | 🚫 **Sem anúncio forçado** | Só um banner discreto no menu, na loja e entre fases; uma compra única tira o banner. Nunca durante a fase. No computador, nenhum anúncio. |
+| 🔋 **Poupa a bateria** | Sem nenhum toque por 2 minutos, a tela apaga no tempo do celular. Quem quiser pode deixar sempre acesa em **Configurações → Tela sempre acesa**. |
 | 🤚 **Uma mão só** | Tudo em retrato, com botões ao alcance do polegar e vibração. |
 
 > ⚠️ **Aviso de fotossensibilidade:** o jogo tem luzes que piscam e clarões na tela. Quem tem epilepsia
